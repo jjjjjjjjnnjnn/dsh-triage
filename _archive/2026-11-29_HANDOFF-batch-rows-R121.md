@@ -1,0 +1,6 @@
+# HANDOFF §2 批次行归档：R121
+
+> **逐行原文，未改一字**：用脚本从 docs/HANDOFF.md 的表格里按行取原字节（不是重打）。
+> 归档理由：入口只保留最近十轮；R131 加进来之后，R121 出界。
+
+| **上游转正到 0.2.2-rc.5 + 新一天的外部读数（R121，2026-11-19）** | **升级日 + 采证轮：两个 tag 合到 rc.5，先把「我们这套会不会坏」量出来，再取当天的外部读数（判据/阈值一字未动）**。① **上游**：`next` rc.3 → **rc.5**、`latest` rc.1 → **rc.5**，产物记 `change_latest.state = promoted`（两个 tag 相同是**转正**，不是没变）。② **本机已经跑上它**：`status` 读作 **`0.2.2-rc.5 (kernel-asar)`**、**0 项需要处理 · 79 项判不了**；`audit-2026-11-19T09-25-00.000Z.json`。③ **隔离装一遍**：`bootstrap_upstream --version 0.2.2-rc.5` **10/10**，沙盒 `sandbox/upstream/0.2.2-rc.5`。④ **升级日卡片（真机）**：`--to latest` **14/14**，201 单元（2 bundle + 199 行）→ **0 拒 / 80 判不了 / 0 变好 / 121 像没事**。⑤ **准入探针**：五个 `dsh-mcp-client` 构建里**只有精确钉到 `0.2.2-rc.5`** 的 admitted，rc.1/rc.3/rc.4 全 denied —— 每跳 rc 都要重新钉。⑥ **外部读数（新一天）**：**58 浏览 / 22 唯一**（+3 唯一）、clone 1,363/312、npm 31 天 **3,179**、star 1；**来源第一次出现 `t.co`**（X 线程，2 次 / 1 唯一）与 `dsh.so` 1 次；市场条目已跟到 **0.3.11** 且带 icon；dev.to 文章 **2 reactions / 2 comments**（两条都是实质评论，回复被 dev.to 凭据挡住，见下）。⑦ **文档同步**：AGENTS / ROADMAP / HANDOFF / 07-environment / 两份 README / 两份 listing / 两份提交包统一到 **measured on 0.2.2-rc.5**；`upstream-baseline.test.ts` 的守卫从「两 tag 必须不同」改成「相同必须在产物里写成 promoted」，并加一条负对照。**判据/阈值一字未动**；**1003 测试 / 10 门 / 10-10** |

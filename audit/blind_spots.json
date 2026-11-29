@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "stand": "R127 (2026-11-21)",
+  "stand": "R131 (2026-11-29)",
   "why": "对抗性审核的常驻产物：每个盲区都必须有 mitigations 与 owner，禁只记不修",
   "blind_spots": [
     {
@@ -626,6 +626,14 @@
       "cannot_see": "回复 `#13730`（macOS）时依据全部来自本机 Windows 的 `app.asar`：`manageDesktopProfile`、`plugin add`、`allow-version` 都在同一份 JS 里，所以「这些路径存在」是可读的。但「在 macOS 上 `plugin add` 会不会因为 profile 是 app-managed 而被拒」，我们既**没有第二台机器**，也**不能写别人的 profile**，一个字都没测。同理 `#13748` 的 Windows 成功是**他**的读数，不是我们的复现。",
       "mitigation": "① 回复里把边界写成句子（\"read out of the archive … not run on macOS\"），不当成验证；② 只陈述「代码面存在 + 守卫形状」，不陈述「你执行会成功」；③ 真要跨平台，最小代价是在 `sandbox/upstream/0.2.2-rc.5` 里造一个「官方 pin 落后一跳」的 profile 跑一次 `plugin add`（沙盒，不碰本机 profile）—— 本轮**没做**，写在这里是为了记住它有成本，而不是假装已经验证。",
       "owner": "process (cross-platform readings)"
+    },
+    {
+      "id": "BS-78",
+      "area": "inferred 布局的 nested root 只在构造布局上验证（R130）",
+      "cannot_see": "报告者（issue #1 的 CyrusCCSY）是 Linux 全局安装 + DSH 0.2.3-alpha.2；本机是 Windows 桌面壳 kernel-asar，WSL 只有挂载的 Windows npm、没有 Node 工具链。M18 的修复只在构造的 <shared>/@deepseek-ai/dsh/node_modules 布局、N1–N5 单测与 30/30 变异对照上验过，没有在真实 Linux 全局安装上跑过 dsht why。",
+      "mitigation": "① 构造布局的 before/after 两份 audit 产物保留（audit-2026-11-29T18-30-00.000Z.json 红 / audit-2026-11-29T19-05-00.000Z.json 绿）；② N1–N5 与 mutation-controls-2026-11-29T19-15-00.000Z.json 30/30 钉住代码分支；③ 发版后请报告者复跑 dsht why，不替他说「已修复」；④ 若将来 CI 有 Linux runner，把构造布局做成一条 e2e。",
+      "owner": "process (cross-platform readings)",
+      "status": "open (R130)"
     }
   ]
 }

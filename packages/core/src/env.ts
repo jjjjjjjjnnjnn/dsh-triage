@@ -93,6 +93,13 @@ export function kernelAnchorRoots(anchor: KernelAnchor): readonly string[] {
   return roots
 }
 
+/** Two spellings of the same directory are the same root; a trailing separator is not a location. */
+function sameRoot(left: string | null, right: string): boolean {
+  if (left === null) return false
+  const normalize = (value: string): string => value.replace(/[\\/]+$/, '').toLowerCase()
+  return normalize(left) === normalize(right)
+}
+
 async function hasDshPackage(nodeModules: string): Promise<boolean> {
   const reading = await readPackageJson(join(nodeModules, '@deepseek-ai', 'dsh'))
   return reading.ok && reading.value.version !== null
@@ -268,9 +275,24 @@ export async function loadEnv(input: LoadEnvInput = {}): Promise<Result<EnvFinge
    * Only a `kernel` anchor yields kernel roots. An `inferred` anchor points at the profile or the
    * shared layer, which are already searched below — calling those "kernel" would let the
    * diagnostic claim a bundle was host-provided when it was really just a cached copy.
+   *
+   * M18 (R130, issue #1's second report): a cached `dsh` package still has its own nested
+   * `node_modules`, and an npm-global install puts the kernel's bundles there. That root is added
+   * as its own entry, with the cache provenance (`profile`/`shared`) it actually came from — not as
+   * a kernel root, and not as a fourth provenance value (M16-C5). It is absent for kernel and
+   * unresolved anchors, so those fingerprints keep their exact old shape (M18-C2).
    */
   const kernelRoots = anchor.source === 'kernel' ? kernelAnchorRoots(anchor) : []
-  const paths = [...kernelRoots, profileNodeModules, sharedNodeModules]
+  const inferredRoots: { root: string; provenance: 'profile' | 'shared' }[] =
+    anchor.source === 'inferred' && anchor.dshDir !== null
+      ? [
+          {
+            root: join(anchor.dshDir, 'node_modules'),
+            provenance: sameRoot(anchor.nodeModules, profileNodeModules) ? 'profile' : 'shared',
+          },
+        ]
+      : []
+  const paths = [...kernelRoots, ...inferredRoots.map((entry) => entry.root), profileNodeModules, sharedNodeModules]
 
   const runtime = kernelVersion !== null ? kernelVersion : await readRuntimeVersion(paths)
   const installed = await readInstalledVersions(manifest.value, paths)
@@ -298,6 +320,7 @@ export async function loadEnv(input: LoadEnvInput = {}): Promise<Result<EnvFinge
     installed,
     dshSource: source,
     kernelRoots,
+    ...(inferredRoots.length === 0 ? {} : { inferredRoots }),
     kernelProbe: kernel.probe,
     kernelManifests: kernelVersion !== null ? kernel.packages : undefined,
   })

@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "produced_by": "scripts/record_publish.mjs",
+  "generated_at": "2026-11-29T18:09:45.273Z",
+  "release": {
+    "package": "dsh-triage",
+    "version": "0.3.13",
+    "version_source": "manifest",
+    "git_head": "1ab1d43a5d27d4daaf7debafaecfd73caa6e7e7f",
+    "git_dirty": true
+  },
+  "registry": {
+    "url": "https://registry.npmjs.org",
+    "tier": "measured-registry",
+    "fetched_at": "2026-11-29T18:09:45.273Z"
+  },
+  "dist_tags": {
+    "expected": "0.3.13",
+    "latest": {
+      "@dsh-triage/core": "0.3.13",
+      "@dsh-triage/signals": "0.3.13",
+      "@dsh-triage/probe": "0.3.13",
+      "dsh-triage": "0.3.13"
+    },
+    "agree": true,
+    "unreachable": [],
+    "dangling": [],
+    "extra": []
+  },
+  "published": [
+    {
+      "name": "@dsh-triage/core",
+      "ok": true,
+      "version": "0.3.13",
+      "latest": "0.3.13",
+      "published_at": "2026-11-29T18:10:53.407Z",
+      "integrity": "sha512-dgDyFD3KLtJkKwn2fjY++AWHlaTAgeLZxNsHfD+0OZS3HSUYpJ5azYmwY/e1wUbTuYqb+h7qtCJd2lltLplfFQ==",
+      "shasum": "d79deff3ed1bff579d4c7166a3a08df888b35b85",
+      "file_count": 91,
+      "unpacked_size": 518943,
+      "dependencies": {
+        "yaml": "^2.8.1",
+        "semver": "^7.7.3"
+      },
+      "engines": {
+        "node": ">=22.19"
+      },
+      "dist_tags": {
+        "latest": "0.3.13"
+      },
+      "local_tarball": null
+    },
+    {
+      "name": "@dsh-triage/signals",
+      "ok": true,
+      "version": "0.3.13",
+      "latest": "0.3.13",
+      "published_at": "2026-11-29T18:11:16.409Z",
+      "integrity": "sha512-vbdBkHF9CKPuEnA/S4VmKcLpGwQ3Vyg3E4k1b+/2PvXzPv59Xv3Y6Zpjuv92P80iSDN7/EfZN6e9hy3AmUP3WA==",
+      "shasum": "2ec0a6ff5860949360d8c5ca1604eccd88567a11",
+      "file_count": 19,
+      "unpacked_size": 37169,
+      "dependencies": {
+        "@dsh-triage/core": "0.3.13"
+      },
+      "engines": {
+        "node": ">=22.19"
+      },
+      "dist_tags": {
+        "latest": "0.3.13"
+      },
+      "local_tarball": null
+    },
+    {
+      "name": "@dsh-triage/probe",
+      "ok": true,
+      "version": "0.3.13",
+      "latest": "0.3.13",
+      "published_at": "2026-11-29T18:10:53.680Z",
+      "integrity": "sha512-TiuIUdtwF5Ay/KiMZKGgH21F2ZF1D8370usXp/0WR5CKPun+tkxKi0ciqDBa/or5hpxU73k6gQEQClpdzu8vMw==",
+      "shasum": "a792c62fef34d4f746034b2b4b7d12fae79b834f",
+      "file_count": 27,
+      "unpacked_size": 342976,
+      "dependencies": {
+        "@dsh-triage/core": "0.3.13"
+      },
+      "engines": {
+        "node": ">=22.19"
+      },
+      "dist_tags": {
+        "latest": "0.3.13"
+      },
+      "local_tarball": null
+    },
+    {
+      "name": "dsh-triage",
+      "ok": true,
+      "version": "0.3.13",
+      "latest": "0.3.13",
+      "published_at": "2026-11-29T18:11:17.393Z",
+      "integrity": "sha512-l1PJ1eh74qQg9bvUVuBQuQ+ZCMK3WgWHiGyM9moTutL9zEUfuIGgpFv1kWoIpgAGXaaxYjyi7Bc23kbEGYtYyQ==",
+      "shasum": "4329268fcab423f7fcf4c9e0cb153d2ebfdfbc39",
+      "file_count": 93,
+      "unpacked_size": 774527,
+      "dependencies": {
+        "@dsh-triage/core": "0.3.13",
+        "@dsh-triage/probe": "0.3.13",
+        "@dsh-triage/signals": "0.3.13"
+      },
+      "engines": {
+        "dsh": ">=0.2.0-rc.1 <0.3.0-0",
+        "node": ">=22.19"
+      },
+      "dist_tags": {
+        "latest": "0.3.13"
+      },
+      "local_tarball": null
+    }
+  ],
+  "install": {
+    "anonymous": true,
+    "npm_config_userconfig": "<empty file under the scratch dir>",
+    "command": "npm install dsh-triage@0.3.13",
+    "exit_code": 0,
+    "attempts": 1,
+    "waited_ms": 2158,
+    "wait_budget_ms": 300000,
+    "tail": "added 6 packages in 2s",
+    "client_bundle": {
+      "entry": "./client.js",
+      "bytes": 39911,
+      "facts": {
+        "declared": true,
+        "platform": "web",
+        "present": true,
+        "loader": true,
+        "slot": true
+      },
+      "ok": true
+    },
+    "dependency_trees": [
+      {
+        "name": "@dsh-triage/core",
+        "present": true,
+        "version": "0.3.13",
+        "expected": "0.3.13"
+      },
+      {
+        "name": "@dsh-triage/signals",
+        "present": true,
+        "version": "0.3.13",
+        "expected": "0.3.13"
+      },
+      {
+        "name": "@dsh-triage/probe",
+        "present": true,
+        "version": "0.3.13",
+        "expected": "0.3.13"
+      }
+    ],
+    "cli": {
+      "exit_code": 0,
+      "first_lines": "dsh-triage · 本地插件兼容分诊台 — DeepSeek Harness 插件兼容性判定层\n\n用法 (Usage)",
+      "commands": "dsh-triage · 本地插件兼容分诊台 — DeepSeek Harness 插件兼容性判定层\n  dsh-triage                         一屏速览：当前配置是否存在异常、受影响条目及修复建议\n  dsh-triage status                  输出与无参相同的一屏诊断结论\n  dsh-triage env                     查看当前环境指纹（DSH 版本、Profile、已装 Bundle）\n  dsh-triage why                     排查插件静默失效根因，进行逐行准入归因\n  dsh-triage check <包名[@版本]>      在安装前预检候选插件是否满足当前环境准入\n  dsh-triage audit                   全量兼容性台账（配合 --all 查看完整清单）\n  dsh-triage probe <包名[@版本]>      生成隔离沙盒实测方案（默认 dry-run，--execute 真跑）\n  dsh-triage serve                   启动本地可视化诊断面板（127.0.0.1，Token 鉴权）\n  dsh-triage badge <包名[@版本]>      基于真实证据生成 shields 风格 SVG 状态徽章\n  dsh-triage index                   导出本地实测为 \"go\" 的格式 1 兼容索引\n  dsh-triage outcomes                回流层本地存储：status / --enable / --disable / --purge\n  dsh-triage upgrade --to <目标版本>  预检目标 DSH 版本会拦截当前哪些插件，并输出修复建议\n  dsh-triage upgrade --to next|latest 预检升级至 npm 远端 next/latest 版本的兼容影响\n  dsh-triage fix                     自动修复计划；--apply 实际写入，--undo 依日志撤销\n  dsh-triage rescue                  救援计划：哪些第三方 bundle 可以先裁掉（只读，不写盘）"
+    },
+    "module_exports": "apply,default,loadBundleLayers,loadComposition,loadPatchText,name",
+    "scratch": "<path>"
+  },
+  "checks": [
+    {
+      "id": "registry-visibility",
+      "ok": true,
+      "detail": "the packument did not carry the version on 7 read(s); it appeared after 105990ms",
+      "attempts": 8,
+      "waited_ms": 105990
+    },
+    {
+      "id": "rewritten:@dsh-triage/core",
+      "ok": true,
+      "detail": "no workspace: protocol on the registry"
+    },
+    {
+      "id": "latest:@dsh-triage/core",
+      "ok": true,
+      "detail": "latest=0.3.13"
+    },
+    {
+      "id": "rewritten:@dsh-triage/signals",
+      "ok": true,
+      "detail": "no workspace: protocol on the registry"
+    },
+    {
+      "id": "latest:@dsh-triage/signals",
+      "ok": true,
+      "detail": "latest=0.3.13"
+    },
+    {
+      "id": "rewritten:@dsh-triage/probe",
+      "ok": true,
+      "detail": "no workspace: protocol on the registry"
+    },
+    {
+      "id": "latest:@dsh-triage/probe",
+      "ok": true,
+      "detail": "latest=0.3.13"
+    },
+    {
+      "id": "rewritten:dsh-triage",
+      "ok": true,
+      "detail": "no workspace: protocol on the registry"
+    },
+    {
+      "id": "latest:dsh-triage",
+      "ok": true,
+      "detail": "latest=0.3.13"
+    },
+    {
+      "id": "dist-tags-agree",
+      "ok": true,
+      "detail": "all 4 package(s) point latest at 0.3.13"
+    },
+    {
+      "id": "scratch-init",
+      "ok": true,
+      "detail": "npm init -y exit 0"
+    },
+    {
+      "id": "anonymous-install",
+      "ok": true,
+      "detail": "npm install dsh-triage@0.3.13 exit 0 · added 6 packages in 2s"
+    },
+    {
+      "id": "installed-tree",
+      "ok": true,
+      "detail": "node_modules/dsh-triage exists"
+    },
+    {
+      "id": "dependency:@dsh-triage/core",
+      "ok": true,
+      "detail": "@dsh-triage/core@0.3.13 (declared 0.3.13)"
+    },
+    {
+      "id": "dependency:@dsh-triage/signals",
+      "ok": true,
+      "detail": "@dsh-triage/signals@0.3.13 (declared 0.3.13)"
+    },
+    {
+      "id": "dependency:@dsh-triage/probe",
+      "ok": true,
+      "detail": "@dsh-triage/probe@0.3.13 (declared 0.3.13)"
+    },
+    {
+      "id": "cli-runs",
+      "ok": true,
+      "detail": "exit 0 · 16 command line(s) · dsh-triage · 本地插件兼容分诊台 — DeepSeek Harness 插件兼容性判定层"
+    },
+    {
+      "id": "module-resolves",
+      "ok": true,
+      "detail": "import('dsh-triage') → apply,default,loadBundleLayers,loadComposition,loadPatchText,name"
+    },
+    {
+      "id": "client-bundle",
+      "ok": true,
+      "detail": "./client.js resolves (39911B) · loader=yes · slot=settings.plugins.tab"
+    }
+  ],
+  "ok": true,
+  "limits": [
+    "this proves the registry accepts the package and an anonymous npm install runs the CLI; it does not prove the DSH Host loads the bundle (that needs `probe` / `record_client_serve`)",
+    "the three scoped packages are implementation detail published so the plugin resolves; their own behaviour is covered by the repository tests, not by this artifact",
+    "a registry can serve different bytes to different regions; the integrity check compares against the copy fetched here, at this timestamp"
+  ]
+}

@@ -127,6 +127,19 @@ export interface EnvFingerprint {
    */
   readonly kernelRoots?: readonly string[]
   /**
+   * The cached `dsh` package's own `node_modules`, when the anchor is `inferred` (M18, R130).
+   *
+   * An npm-global install puts the kernel's bundles under
+   * `<prefix>/node_modules/@deepseek-ai/dsh/node_modules/`, not beside `dsh`. The anchor is still
+   * `inferred` (it resolved through the shared/profile cache, not the running kernel), so this root
+   * is carried separately with the cache provenance it actually came from. Absent on kernel and
+   * unresolved fingerprints, which keeps those shapes byte-identical (M18-C2).
+   */
+  readonly inferredRoots?: readonly {
+    readonly root: string
+    readonly provenance: 'profile' | 'shared'
+  }[]
+  /**
    * How the kernel probe went (M14). Absent on hand-built fingerprints, which keeps every existing
    * caller byte-identical.
    */

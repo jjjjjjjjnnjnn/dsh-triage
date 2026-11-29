@@ -6,6 +6,28 @@ All notable public changes to `dsh-triage`. The project's internal round log liv
 Versions follow semver. `0.x` means the CLI flags and the verdict contract can still change;
 when they do, the change is written here with the reason, not just the diff.
 
+## [0.3.13] — 2026-11-29
+
+> **Behaviour.** This is a real runtime change, not a documentation release. On an `inferred`
+> anchor (an npm-global install where `dsh` resolves through the shared/profile cache), the cached
+> `dsh` package's own `node_modules` is now searched for the bundles the kernel ships. The admission
+> engine, the four upgrade buckets, the D5 thresholds and `data/gold/` are untouched.
+
+- **The kernel's own bundles are no longer reported "not found" on an npm-global install**
+  (issue #1's second report). The three packages the reporter named — `@deepseek-ai/dsh-base`,
+  `@deepseek-ai/dsh-web-app`, `@deepseek-ai/dsh-experimental-session-search` — live under
+  `<prefix>/node_modules/@deepseek-ai/dsh/node_modules/`, not beside `dsh`. An inferred anchor now
+  adds that directory as an explicit search root.
+- **The source stays honest.** `dshSource` remains `inferred`; the new root carries the cache
+  provenance it came from (`profile` / `shared`), never `kernel`. A kernel/desktop layout keeps the
+  exact same roots and verdicts as before.
+- **The missing-bundle sentence stopped claiming a check it did not make.** With no kernel root
+  searched, it now says the kernel root is unresolved instead of ending in "or the kernel".
+- **Verified on a constructed layout, not on the reporter's machine.** Before: 0 bundles, three
+  false warnings. After: 3 bundles / 3 rows / 0 errors, `dshSource: inferred`. The suite is
+  **1016 tests / 10 gates**; N1–N5 and 30/30 mutation controls pin the branch. A real Linux global
+  install remains `unmeasured`; the reporter is asked to re-run `dsht why` on 0.3.13.
+
 ## [0.3.12] — 2026-11-21
 
 > **Documentation and evidence only.** No file under `packages/*/src` changed: no admission rule,

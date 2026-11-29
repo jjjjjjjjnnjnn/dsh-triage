@@ -1,0 +1,5 @@
+# HANDOFF §2 批次行归档：R119
+
+> **逐行原文，未改一字。** 用脚本从 docs/HANDOFF.md 的表格里按行取原字节（不是重打）。
+> 归档理由：入口只保留最近十轮；R129 加进来之后，R119 出界。
+| **宣发流程落地（R119，2026-11-18）** | **分发/流程轮：把 sibling 项目（`ai-terminal-pet`）的宣发 playbook 适配成本仓可执行的流程，并补上缺的那块资产（判据/阈值一字未动，没有新增产品功能）**。① **保留的方法**：事实卡现取、渠道逐条验证、去 AI 化写作、24h/1w 测量。② **换掉的**：渠道矩阵按我们的生态重写（上游回答位优先，市场 / npm / dev.to 其次；**HN / V2EX 禁 AI 文本，只交事实卡**；Reddit 先读版规与 karma）。③ **新资产**：`docs/market/social-preview-1280x640.png`（手写 SVG → 本机 Chrome 渲染；GitHub 社交预览没有 API，**Settings 里仍需人手点一次**）。④ **新流程文档**：`docs/distribution/promotion-playbook.md`（流程 + 验证命令）与 `promotion.md`（本项目事实卡 + 资产 + 渠道状态）。⑤ **锁住事实卡**：新增 `tests/governance/promotion-fact-card.test.ts` **7 条**（版本 / 徽章 / 产物指针 / playbook 章节 / npm 缺口，含 `N1` 版本与 `N2` 测试数两条负对照）；套件 **995 → 1002**，徽章 / 规模行 / `check_listing --tests 1002` 同轮跟上。⑥ **一条诚实的减法**：sibling 方案里的 `latest share`（最新两版下载 / 全部下载）**搬不过来** —— npm 公开 API 不提供按版本下载量（`/point/last-week/<pkg>@<ver>` 实测 404，`/range` 只有按天）。playbook 写明「不要引用」，不造近似值。**判据/阈值一字未动**；**1002 测试 / 10 门 / 10-10** |

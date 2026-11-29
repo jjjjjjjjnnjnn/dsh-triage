@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "produced_by": "scripts/record_audit.mjs",
+  "generated_at": "2026-11-29T18:12:44.101Z",
+  "command": "audit",
+  "env": {
+    "dsh": "0.2.3-alpha.2",
+    "node": "24.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "profile": "desktop",
+    "profileDir": "~\\profiles\\desktop",
+    "bundles": [
+      "@deepseek-ai/dsh-base",
+      "@deepseek-ai/dsh-web-app",
+      "@deepseek-ai/dsh-experimental-session-search"
+    ],
+    "installed": [
+      {
+        "name": "@deepseek-ai/dsh",
+        "version": "0.2.3-alpha.2"
+      },
+      {
+        "name": "@deepseek-ai/dsh-base",
+        "version": null
+      },
+      {
+        "name": "@deepseek-ai/dsh-experimental-session-search",
+        "version": null
+      },
+      {
+        "name": "@deepseek-ai/dsh-web-app",
+        "version": null
+      }
+    ],
+    "dshSource": "inferred",
+    "kernelRoots": [],
+    "kernelProbe": {
+      "state": "absent",
+      "path": null,
+      "detail": "the home is not this account's default, so the desktop archive is not probed",
+      "runtimeJsonVersion": null,
+      "disagrees": false
+    }
+  },
+  "scanned": {
+    "bundles": 0,
+    "rows": 0,
+    "import_targets": 0
+  },
+  "rows": [],
+  "duplicates": [],
+  "duplicates_summary": {
+    "groups": 0,
+    "findings": 0,
+    "downgraded": 0,
+    "unstated_surface": 0,
+    "different_versions": 0
+  },
+  "verdicts": [],
+  "errors": [
+    "bundle @deepseek-ai/dsh-base is listed in dsh.profile.bundles but no copy was found in the profile, the shared layer, or the kernel",
+    "bundle @deepseek-ai/dsh-web-app is listed in dsh.profile.bundles but no copy was found in the profile, the shared layer, or the kernel",
+    "bundle @deepseek-ai/dsh-experimental-session-search is listed in dsh.profile.bundles but no copy was found in the profile, the shared layer, or the kernel"
+  ]
+}

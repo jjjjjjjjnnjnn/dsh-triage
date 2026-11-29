@@ -60,6 +60,15 @@ export function redactEnv(env: EnvFingerprint, roots: readonly string[]): EnvFin
     ...(env.kernelRoots === undefined
       ? {}
       : { kernelRoots: env.kernelRoots.map((root) => redactPath(root, roots)) }),
+    /* R130/M18: the nested root is an absolute path too; same rule as `kernelRoots`. */
+    ...(env.inferredRoots === undefined
+      ? {}
+      : {
+          inferredRoots: env.inferredRoots.map((entry) => ({
+            ...entry,
+            root: redactPath(entry.root, roots),
+          })),
+        }),
     /*
      * R101/M14: `kernelProbe.path` is an absolute path by construction (it names the desktop archive),
      * and `results-privacy` caught it in `audit --json` on the first attempt. Same rule as `kernelRoots`:

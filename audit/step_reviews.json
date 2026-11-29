@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "stand": "R127 (2026-11-21)",
+  "stand": "R131 (2026-11-29)",
   "rule": "每一步有产出的改动完成后，必须①四轴审核（正确性/可复现/合规许可/SSOT 一致）+ 对抗性反例，②真跑一次并落可重算的产物。由 scripts/gate_step_review.mjs 重算 sha256；禁事后补写。",
   "axes": [
     "correctness",
@@ -17856,6 +17856,251 @@
         "licence": "PASS：只读 registry 与匿名安装；未写第三方系统。",
         "ssot": "PASS：红产物 + .sha256 落 data/results/ 并有本步 real_test.artifact 引用，不 orphan。",
         "adversary": "反例：把红产物删掉「保持绿色」——那会让下一轮重新学错「发布紧跟取证读到旧版本 = 发布失败」；R103/R98 的教训就是保留它并注明读早了。"
+      }
+    },
+    {
+      "id": "R127-S6",
+      "batch": "R127",
+      "step": "把含 0.3.12 发版取证的子树切到公开仓，并复读它是同一棵树",
+      "changed": [
+        "data/results/public-cut-2026-11-21T22-28-51.628Z.json",
+        "data/results/public-cut-2026-11-21T22-28-51.628Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "tree=$(git rev-parse HEAD:dsh-triage) ; git commit-tree $tree -p origin/main -m \"chore: sync dsh-triage at 0.3.12 release (R127)\" ; git push origin <new>:refs/heads/main ; git fetch origin ; node scripts/record_public_cut.mjs --stamp 2026-11-21T22:28:51.628Z",
+        "outcome": "快进推送 21e05c5..ee7d29d，零 force push；切后 in-sync / trees-equal true / cut at a45239a / behind 0（public ee7d29d）。公开仓现在带着 0.3.12 的版本字段、CHANGELOG、对外文件与 publish/usability 取证。",
+        "artifact": "data/results/public-cut-2026-11-21T22-28-51.628Z.json",
+        "sha256": "578f898d5ef9c5bae895a58e93dd38c8e1acafa206b97f129dad04784145b77c"
+      },
+      "review": {
+        "correctness": "PASS：子树取 HEAD:dsh-triage（a45239a），父提交是推送前 origin/main（21e05c5），结果为快进；trees-equal true 由两棵 tree 的 sha 比出。",
+        "reproducibility": "PASS：record_public_cut 由容器提交与公开仓父提交重算；behind 0 是这一刻读数，不是承诺。",
+        "licence": "PASS：只切 dsh-triage/ 子树；容器里 dsh-remedy 的未提交改动未参与、未推送。",
+        "ssot": "PASS：public-cut-2026-11-21T22-28-51.628Z.json + .sha256 落 data/results/；规模行 682 产物 / 733 步与磁盘实算一致。",
+        "adversary": "反例：这条记录一提交，公开仓又落后一个提交（切面装不下自己）。behind 在两次切之间非零是构造，不为归零再切。"
+      }
+    },
+    {
+      "id": "R128-S1",
+      "batch": "R128",
+      "step": "周度流量复跑 + 上游/外部线程/工单巡检（采证轮，不发帖）",
+      "changed": [
+        "data/results/traffic-2026-11-25T08-12-54-816Z.json",
+        "data/results/traffic-2026-11-25T08-12-54-816Z.json.sha256",
+        "_archive/2026-11-25_HANDOFF-batch-rows-R118.md",
+        "docs/HANDOFF.md",
+        "INDEX.md",
+        "docs/ROADMAP.md",
+        "_archive/ARCHIVE_MANIFEST.md",
+        "audit/blind_spots.json"
+      ],
+      "real_test": {
+        "command": "node scripts/record_traffic.mjs --stamp 2026-11-25T08:12:54.816Z ; npm view @deepseek-ai/dsh dist-tags --json ; gh api .../discussions/{11813,13608,13730,14013} ; gh api .../issues/1 ; kb promo status",
+        "outcome": "traffic 产物 unmeasured=[]：views 26/9 unique、clones 1017/246（39.12x）、npm 31d 3640（较 11-19 +461）、last7 396、star 1；referrers 中 t.co 消失、Google 2/2 为新来源；两市场版本均已跟到 0.3.12。上游 latest=next=0.2.2-rc.5 未变、alpha 0.2.2-alpha.3→0.2.3-alpha.2（不判不引用）。#14013 仍 2 评论、作者 luciomerlo 未回 → TSK-20261123-019 触发条件未满足、待命。所有上游线程无新动静。kb promo status：dsh-triage 事实卡 v0.3.12、待发 0、欠回复 0。R118 批次行逐字节归档，§2 仍恰好 10 行。",
+        "artifact": "data/results/traffic-2026-11-25T08-12-54-816Z.json",
+        "sha256": "1e138c3b5623dae74466f51c5ee670cb5d829c60db5dcc0f5efa66bfd70e7e7f"
+      },
+      "review": {
+        "correctness": "PASS：流量数字由 record_traffic 从 GitHub/npm 公开 API 现算，unmeasured 为空说明没有把读不到写成 0；alpha 升级按 BS-65 口径只记录不判；工单触发条件由 #14013 的实际评论数（2 条、作者未回）判定，不是凭感觉。",
+        "reproducibility": "PASS：同一 stamp 可重放；产物带 produced_by / generated_at / .sha256；上游版本与线程评论数由公开 API 现读。R118 行按原字节抽取且双向验证相等。",
+        "licence": "PASS：全程只读公开 API 与总线状态，没有发帖、没有写总线、没有复制他人正文；工单文件是本仓收到的派发包，原样保留待命。",
+        "ssot": "PASS：traffic-2026-11-25T08-12-54-816Z.json + .sha256 落 data/results/；规模行 683 产物 / 734 步与磁盘实算一致；stand 在四份入口与两份台账一致。",
+        "adversary": "反例一：把 views 26/9 读成「访客从 22 跌到 9 是产品衰退」——14 天滚动窗口不同（11-19 覆盖 11-05..11-18），不可直接比；要看的是趋势与来源。反例二：把 Google 2 次读成「SEO 有效」——2 次访问什么都不能证明，只记为新来源待观察。反例三：把 alpha 0.2.3 读成「升级日到了」——latest/next 仍 rc.5，alpha 不判。"
+      }
+    },
+    {
+      "id": "R129-S1",
+      "batch": "R129",
+      "step": "核实 issue #1 第二次报告，写 M18 判据草案与事实包（不改代码、不回帖）",
+      "changed": [
+        "docs/specs/M18-nested-kernel-root.md",
+        "docs/copy/facts/2026-11-29-issue1-nested-kernel-root.md",
+        "_archive/2026-11-29_HANDOFF-batch-rows-R119.md",
+        "docs/HANDOFF.md",
+        "INDEX.md",
+        "docs/ROADMAP.md",
+        "_archive/ARCHIVE_MANIFEST.md",
+        "audit/blind_spots.json"
+      ],
+      "real_test": {
+        "command": "gh api repos/jjjjjjjjnnjnn/dsh-triage/issues/1/comments ; rg -n \"kernelRoots|kernelAnchorRoots|source === 'kernel'\" packages/core/src/env.ts ; rg -n \"no copy was found\" packages/plugin/src/load.ts",
+        "outcome": "issue #1 两条新评论（7259013684 / 7259068041）指到 env.ts:272 的 kernelRoots 条件，逐行核实成立；kernelAnchorRoots()（env.ts:89-94）含 join(dshDir,'node_modules') 但 inferred 下被排除；load.ts:173 文案在 kernelRoots 为空时说 'or the kernel'（假话）。M18 spec（C1-C6/N1-N5）与事实包落盘；本机 kernel-asar 布局无法直接复现（audit-2026-11-19 79 unknown/0 denied 为边界）。R119 批次行逐字节归档，§2 仍 10 行。",
+        "artifact": "data/results/audit-2026-11-19T09-25-00.000Z.json",
+        "sha256": "b422401440711e1a7d7944c417024bb01fc29882fe40e9718c77a7b18df38c86"
+      },
+      "review": {
+        "correctness": "PASS：报告的每条代码主张都对着 env.ts / load.ts 的实际行核实，没有复述未验证的结论；性质判为判据轮（会改三个包的 verdict），并按 BS-65 区分「alpha 版本不作基线」与「目录布局成立」。",
+        "reproducibility": "PASS：issue 评论与代码行可直接重读；事实包引用 audit-2026-11-19T09-25-00.000Z.json（带 sha256）作为本机布局边界；spec 的 N1-N5 给出可构造的负对照。",
+        "licence": "PASS：只读本仓 issue 与源码，没有复制第三方正文进仓（事实包只写摘要与 URL）；没有回帖（回帖权归 agent-promotion）。",
+        "ssot": "PASS：spec 与事实包是文档，不改 data/results 数字；规模行 683 产物 / 735 步与磁盘实算一致（本步复用已有 audit 产物，不新增孤儿）。",
+        "adversary": "反例一：把「报告者用 alpha」读成「报告无效」——布局分析与版本号无关，且 alpha 只影响版本基线不影响目录结构。反例二：把「本机能跑通」读成「bug 不存在」——本机是 kernel-asar 布局，走的是另一条分支。反例三：顺手在未签字时改 env.ts——那会让 verdict 变化却没有判据轮的四轴与负对照，本轮明确不做。"
+      }
+    },
+    {
+      "id": "R130-S1",
+      "batch": "R130",
+      "step": "构造 inferred 布局的修前红产物（真实时钟重录）",
+      "changed": [
+        "data/results/audit-2026-11-29T18-12-44.101Z.json",
+        "data/results/audit-2026-11-29T18-12-44.101Z.json.sha256",
+        "docs/specs/M18-nested-kernel-root.md"
+      ],
+      "real_test": {
+        "command": "git checkout 0ff9ad3^ -- packages/core/src/env.ts packages/core/src/types.ts packages/core/src/redact.ts packages/plugin/src/load.ts ; pnpm run build ; node scripts/record_audit.mjs --dsh-home %TEMP%/opencode/m18-layout/home --profile desktop --stamp <real UTC>",
+        "outcome": "构造布局（shared 里放 @deepseek-ai/dsh，三个 bundle 嵌在 dsh/node_modules）修复前：dshSource inferred、kernelRoots []、scanned.bundles 0、3 条 \"no copy was found … or the kernel\"。这是 issue #1 第二次报告在构造布局上的复现。第一次录这份时用了手填的未来 stamp（18:30），发现后按真实时钟重录；本条与 R130-S2 是同一构造布局的 before/after。",
+        "artifact": "data/results/audit-2026-11-29T18-12-44.101Z.json",
+        "sha256": "85c3d3ec4126f54f8766cb427432fe05c36497c8d27d831221ba743953d1c55a"
+      },
+      "review": {
+        "correctness": "PASS：构造布局与报告者的目录形状一致（dsh 在 shared、三个 bundle 嵌在 dsh/node_modules）；修前产物逐项显示 0 bundle 与三条假 warn，证明缺陷不是只存在于报告者机器。",
+        "reproducibility": "PASS：record_audit 由脚本现跑，产物带 produced_by / generated_at / .sha256；同一构造布局可用测试夹具重建，命令写在台账里。",
+        "licence": "PASS：构造布局是合成目录，不含第三方代码或真实凭据；没有读取报告者的机器。",
+        "ssot": "PASS：audit-2026-11-29T18-12-44.101Z.json + .sha256 落 data/results；修前红产物保留，不删。",
+        "adversary": "反例：把「构造布局复现」说成「在报告者机器上复现」——两者不同；本条只证明目录形状，真实 Linux 全局安装仍记 BS-78 的 unmeasured。"
+      }
+    },
+    {
+      "id": "R130-S2",
+      "batch": "R130",
+      "step": "N1–N5 先写真红、实现 inferredRoots 与诚实文案、落修后绿产物",
+      "changed": [
+        "packages/core/src/types.ts",
+        "packages/core/src/env.ts",
+        "packages/core/src/redact.ts",
+        "packages/plugin/src/load.ts",
+        "tests/unit/kernel-resolution.test.ts",
+        "data/results/audit-2026-11-29T18-12-55.423Z.json",
+        "data/results/audit-2026-11-29T18-12-55.423Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node --test tests/unit/kernel-resolution.test.ts ; pnpm run build ; node --test tests/unit/kernel-resolution.test.ts ; node scripts/record_audit.mjs --dsh-home %TEMP%/opencode/m18-layout/home --profile desktop --stamp <real UTC>",
+        "outcome": "实现前 N1/N3/N4 真红（inferredRoots 不存在 / provenance / 文案），N2/N5 作为 kernel 零变化与防合成守卫通过；实现后 19/19。修复后构造布局：3 bundle / 3 行 / 0 error，inferredRoots provenance shared，dshSource 仍 inferred。",
+        "artifact": "data/results/audit-2026-11-29T18-12-55.423Z.json",
+        "sha256": "5663e587db411b1d862421389810683c809681788a4aef6bd5fe6da74447cfaa"
+      },
+      "review": {
+        "correctness": "PASS：只做加法 —— kernel/unresolved 不新增 key；inferred 的 nested root 按其所在缓存标 shared；dshSource 不升格。N1–N5 分别钉住搜索、零变化、不升格、文案、不合成。",
+        "reproducibility": "PASS：测试夹具在 tests/unit/kernel-resolution.test.ts 内可重跑；修后 audit 由脚本现跑并带 .sha256；paths 与 moduleRoots 顺序由代码与测试同时钉住。",
+        "licence": "PASS：只改本仓源码与测试；构造布局是合成 package.json，不含第三方正文或凭据。",
+        "ssot": "PASS：audit-2026-11-29T18-12-55.423Z.json + .sha256 落 data/results；修前 18:12:44 红产物仍在。",
+        "adversary": "反例：把 nested root 标成 kernel —— N3 会红；把 inferred root 也加给 kernel —— N2 会红；找不到时直接返回目录 —— N5 会红。三条都已有变异对照。"
+      }
+    },
+    {
+      "id": "R130-S3",
+      "batch": "R130",
+      "step": "新增 M18 变异对照；三条陈旧 M11 控制被抓到后修正，30/30",
+      "changed": [
+        "scripts/record_mutation_controls.mjs",
+        "data/results/mutation-controls-2026-11-29T18-13-01.900Z.json",
+        "data/results/mutation-controls-2026-11-29T18-13-01.900Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/record_mutation_controls.mjs --stamp <real UTC>",
+        "outcome": "第一次跑 27/30：M18-N1..N5 各自真红，但 M11-N1、M11-N1/N7、M11-N6 三条 from 字符串被本轮的 paths / 文案改动弄陈旧，报 SETUP-FAIL。修正三条控制后 30/30 NEGATIVE CONTROL PASSED。27/30 的红是控制字符串陈旧，不是新控制没红；这一轮的教训是「控制字符串也是会被改动的代码」。",
+        "artifact": "data/results/mutation-controls-2026-11-29T18-13-01.900Z.json",
+        "sha256": "de7fd8f8940e0c042dc1d4690f2325d40137a8d5bc81713222ed595f5b73f6c0"
+      },
+      "review": {
+        "correctness": "PASS：30/30 说明每个判据都有能真红的控制；M18 五条覆盖搜索、零变化、不升格、文案、不合成。",
+        "reproducibility": "PASS：record_mutation_controls 每次从 dist 读原字节、改、跑测试、还原并校验；产物带 produced_by / generated_at / .sha256。",
+        "licence": "PASS：只改本仓 dist 的临时副本，跑完逐字节还原；没有外部代码。",
+        "ssot": "PASS：30/30 绿产物落 data/results 并在此步引用；27/30 中间态在 outcome 里如实写，未伪造成一份独立红产物。",
+        "adversary": "反例：把 SETUP-FAIL 当成「控制通过」——那会让门禁空转；本条把 27/30 的成因写清，并给出修正后的 30/30。"
+      }
+    },
+    {
+      "id": "R130-S4",
+      "batch": "R130",
+      "step": "文档收口：spec 实施记录、SIGNOFF、HANDOFF/INDEX/ROADMAP/AGENTS、规模行与 listing 复算",
+      "changed": [
+        "docs/specs/M18-nested-kernel-root.md",
+        "audit/SIGNOFF.md",
+        "audit/blind_spots.json",
+        "docs/HANDOFF.md",
+        "INDEX.md",
+        "docs/ROADMAP.md",
+        "AGENTS.md",
+        "README.md",
+        "README.zh-CN.md",
+        "packages/plugin/README.md",
+        "docs/OPERATIONS.md",
+        "docs/distribution/promotion.md",
+        "_archive/2026-11-29_HANDOFF-batch-rows-R120.md",
+        "_archive/ARCHIVE_MANIFEST.md",
+        "data/results/listing-2026-11-29T18-13-54.037Z.json",
+        "data/results/listing-2026-11-29T18-13-54.037Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/check_listing.mjs --stamp <real UTC> --tests 1016 ; pnpm run verify ; node scripts/gate.mjs --mutate ; node scripts/handover_check.mjs",
+        "outcome": "check_listing 17/17（11 文档、版本 0.3.13、tests 1016、22 条证据路径）；规模行与 §2 十行同步；Stand 在 HANDOFF/INDEX/ROADMAP/两份台账一致。第一次用了手填的未来 stamp（19:20），发现后按真实时钟重录为 18:13:54。",
+        "artifact": "data/results/listing-2026-11-29T18-13-54.037Z.json",
+        "sha256": "902f0148d071c78557b3b7ae10066b6af03bbd2a6fe42323929eaef999fd2997"
+      },
+      "review": {
+        "correctness": "PASS：spec 记录实施形状与边界；SIGNOFF 记 HUMAN 原话；HANDOFF 把 R130 放在当前批次并把 R120 归档。",
+        "reproducibility": "PASS：check_listing 的 17 条断言与整数都来自文档与产物；规模行由 handoff-scale-line 测试复算；归档行按原字节抽取并双向验证。",
+        "licence": "PASS：只改本仓文档与公开事实，不复制第三方正文；外部读数仍只给 URL 与摘要。",
+        "ssot": "PASS：listing-2026-11-29T18-13-54.037Z.json + .sha256 落 data/results；规模行由磁盘实算；BS-78 写清真实 Linux 仍 unmeasured。",
+        "adversary": "反例：把 1011 的旧数字留在 README 或 npm 页 —— handoff-scale-line 与 check_listing 会红；把 R120 留在 §2 —— handover_check 的「§2 恰好 10 行」会红。"
+      }
+    },
+    {
+      "id": "R131-S1",
+      "batch": "R131",
+      "step": "四包升 0.3.13、CHANGELOG Behaviour、预检与发布取证",
+      "changed": [
+        "packages/core/package.json",
+        "packages/signals/package.json",
+        "packages/probe/package.json",
+        "packages/plugin/package.json",
+        "CHANGELOG.md",
+        "docs/market/listing_zh.md",
+        "docs/market/listing_en.md",
+        "docs/market/submissions/README.md",
+        "docs/distribution/promotion.md",
+        "AGENTS.md",
+        "data/results/publish-2026-11-29T18-09-45.273Z.json",
+        "data/results/publish-2026-11-29T18-09-45.273Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "pnpm run verify ; node scripts/gate.mjs --mutate ; node scripts/release_preflight.mjs ; pnpm -r publish --no-git-checks ; node scripts/record_publish.mjs",
+        "outcome": "四包 0.3.13 发布成功（core / probe / signals / dsh-triage）。preflight 四项全绿；record_publish 全绿：四包 latest=0.3.13、dist-tags-agree、匿名安装 exit 0、CLI 16 命令、import 6 导出、client-bundle 39911B。",
+        "artifact": "data/results/publish-2026-11-29T18-09-45.273Z.json",
+        "sha256": "824e503b7a70d46ade1da9b082005875935ec806a882287e7b18c8b4ea8d36a7"
+      },
+      "review": {
+        "correctness": "PASS：0.3.13 是行为修复，CHANGELOG 首句写 Behaviour，并逐条写明 inferred 布局、dshSource 不升格、文案修正与构造布局的边界。",
+        "reproducibility": "PASS：preflight 与 record_publish 都由脚本现跑；产物带 produced_by / generated_at / .sha256；四包 latest 与匿名安装可复读。",
+        "licence": "PASS：只发布本仓 MIT 代码；没有把第三方代码打进 tarball；发布命令 --no-git-checks 是因为容器仓 dsh-remedy 有未提交改动。",
+        "ssot": "PASS：publish-2026-11-29T18-09-45.273Z.json + .sha256 落 data/results；README/listing 的测试数与版本在同一轮更新。",
+        "adversary": "反例：把「发布成功」当成「修复已在报告者机器上生效」——没有；真实 Linux 仍 BS-78 unmeasured。"
+      }
+    },
+    {
+      "id": "R131-S2",
+      "batch": "R131",
+      "step": "发布后可用性 smoke、listing 复算与交接收口",
+      "changed": [
+        "data/results/usability-2026-11-29T18-12-07.988Z.json",
+        "data/results/usability-2026-11-29T18-12-07.988Z.json.sha256",
+        "docs/HANDOFF.md",
+        "INDEX.md",
+        "docs/ROADMAP.md",
+        "docs/distribution/promotion.md"
+      ],
+      "real_test": {
+        "command": "node scripts/record_usability_smoke.mjs --stamp <real UTC> ; node scripts/check_listing.mjs --stamp <real UTC> --tests 1016 ; node scripts/handover_check.mjs",
+        "outcome": "匿名安装 0.3.13 四条命令 6/6：install、cli-present、help、status（dsh 0.2.2-rc.5 kernel-asar / profile web）、audit、upgrade card。check_listing 17/17；handover 10/10。",
+        "artifact": "data/results/usability-2026-11-29T18-12-07.988Z.json",
+        "sha256": "a048194c9b657aebdaa3d4d31733bb40f68edb5e3b2e5f18664c3698d2f0cde2"
+      },
+      "review": {
+        "correctness": "PASS：发布后的包真的能装、能跑四条命令；status 与 audit 读作本机 0.2.2-rc.5 kernel-asar，不是从记忆抄的。",
+        "reproducibility": "PASS：record_usability_smoke 从 npm 匿名安装并现跑；产物带 produced_by / generated_at / .sha256；listing 与 handover 都可复算。",
+        "licence": "PASS：只安装已发布的 MIT 包；没有写真实 profile；sandbox 跑完即删。",
+        "ssot": "PASS：usability-2026-11-29T18-12-07.988Z.json + .sha256 落 data/results；交接快照 snapshot-0.3.13-handoff-R131-final.json 带 .sha256。",
+        "adversary": "反例：把 usability 6/6 读成「Linux 全局安装也修好了」——不是；它只证明本机 kernel-asar 上已发布包能跑，Linux 仍是 BS-78 unmeasured。"
       }
     }
   ]

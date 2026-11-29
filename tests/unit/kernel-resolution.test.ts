@@ -280,6 +280,102 @@ test('N10: an entry that resolves through the profile or shared cache is still "
   assert.equal(runtimeLabel(env), '0.1.0-rc.6 (inferred)', 'the CLI must not claim a measurement it did not make')
 })
 
+/* ── M18: the inferred anchor's nested root (issue #1, second report) ───────── */
+
+/** The reporter's shape: `dsh` is only in the shared cache; its own deps are nested under it. */
+function inferredNestedLayout(home: string, profile = 'desktop'): string {
+  const dshDir = join(shared(home), '@deepseek-ai', 'dsh')
+  writeJson(join(dshDir, 'package.json'), pkg('@deepseek-ai/dsh', '0.2.3-alpha.2'))
+  return dshDir
+}
+
+test('M18-N1: an inferred anchor searches the cached dsh package own node_modules', async () => {
+  const { home, profileDir } = sandbox()
+  const dshDir = inferredNestedLayout(home)
+  const names = [
+    '@deepseek-ai/dsh-base',
+    '@deepseek-ai/dsh-web-app',
+    '@deepseek-ai/dsh-experimental-session-search',
+  ]
+  for (const name of names) {
+    writeJson(join(dshDir, 'node_modules', ...name.split('/'), 'package.json'), pkg(name, '0.2.3-alpha.2'))
+  }
+  writeJson(join(profileDir, 'package.json'), profileManifest(names))
+
+  const env = await loaded({ dshHome: home, profile: 'desktop', anchorEntry: null })
+  assert.equal(env.dshSource, 'inferred', 'M18-C6: resolving the nested root does not upgrade the source')
+  assert.deepEqual(env.kernelRoots, [], 'M18-C1: the nested root is not a kernel root')
+  assert.deepEqual(env.inferredRoots, [{ root: join(dshDir, 'node_modules'), provenance: 'shared' }])
+
+  const errors: string[] = []
+  const { layers } = await loadBundleLayers(env, home, errors)
+  assert.deepEqual(errors, [], 'the three bundles the reporter named are no longer "missing"')
+  assert.deepEqual(
+    layers.map((layer) => [layer.name, layer.provenance]),
+    names.map((name) => [name, 'shared']),
+  )
+})
+
+test('M18-N2: a kernel anchor keeps the exact same roots — no inferred root is added', async () => {
+  const { root, home, profileDir } = sandbox()
+  const entry = desktopLayout(root)
+  writeJson(join(root, 'kernel', 'node_modules', '@deepseek-ai', 'dsh-base', 'package.json'), pkg('@deepseek-ai/dsh-base', '0.2.2-rc.1'))
+  writeJson(join(profileDir, 'package.json'), profileManifest(['@deepseek-ai/dsh-base']))
+
+  const env = await loaded({ dshHome: home, profile: 'desktop', anchorEntry: entry })
+  assert.equal(env.dshSource, 'kernel')
+  assert.equal(env.inferredRoots, undefined, 'M18-C2: a kernel fingerprint must not grow a new key')
+  assert.deepEqual(moduleRoots(env).map((root) => root.provenance), ['kernel', 'kernel', 'profile', 'shared'])
+})
+
+test('M18-N3: a bundle found under the inferred anchor is not labelled kernel', async () => {
+  const { home, profileDir } = sandbox()
+  const dshDir = inferredNestedLayout(home)
+  writeJson(join(dshDir, 'node_modules', '@deepseek-ai', 'dsh-base', 'package.json'), pkg('@deepseek-ai/dsh-base', '0.2.3-alpha.2'))
+  writeJson(join(profileDir, 'package.json'), profileManifest(['@deepseek-ai/dsh-base']))
+
+  const env = await loaded({ dshHome: home, profile: 'desktop', anchorEntry: null })
+  const { layers } = await loadBundleLayers(env, home, [])
+  assert.equal(layers.length, 1)
+  assert.equal(layers[0]?.provenance, 'shared', 'a cached copy stays a cached copy')
+  assert.notEqual(layers[0]?.provenance, 'kernel')
+  assert.equal(env.dshSource, 'inferred')
+})
+
+test('M18-N4: with no kernel root, a missing bundle does not claim the kernel was searched', async () => {
+  const { home, profileDir } = sandbox()
+  inferredNestedLayout(home)
+  writeJson(join(profileDir, 'package.json'), profileManifest(['@deepseek-ai/dsh-experimental-forge-bundle']))
+
+  const env = await loaded({ dshHome: home, profile: 'desktop', anchorEntry: null })
+  assert.deepEqual(env.kernelRoots, [])
+  const errors: string[] = []
+  const { layers } = await loadBundleLayers(env, home, errors)
+  assert.equal(layers.length, 0)
+  assert.equal(errors.length, 1)
+  assert.doesNotMatch(errors[0] ?? '', /or the kernel/, 'M18-C4: the message may not name a root it never searched')
+  assert.match(errors[0] ?? '', /kernel root is unresolved/)
+})
+
+test('M18-N5: a missing nested node_modules is a miss, not a synthesized path', async () => {
+  const { home, profileDir } = sandbox()
+  inferredNestedLayout(home)
+  writeJson(join(profileDir, 'package.json'), profileManifest(['@deepseek-ai/dsh-base']))
+
+  const env = await loaded({ dshHome: home, profile: 'desktop', anchorEntry: null })
+  const errors: string[] = []
+  const { layers } = await loadBundleLayers(env, home, errors)
+  assert.equal(layers.length, 0)
+  assert.equal(errors.length, 1)
+  assert.match(errors[0] ?? '', /no copy was found/, 'M18-C3: a miss stays a miss')
+  assert.doesNotMatch(errors[0] ?? '', /has no readable package\.json at/)
+  assert.equal(
+    env.installed.find((row) => row.name === '@deepseek-ai/dsh-base')?.version,
+    null,
+    'M18-C3: no version is synthesized from a directory that does not exist',
+  )
+})
+
 test('C6: the version is printed with the source that produced it', () => {
   assert.equal(runtimeLabel({ dsh: '0.2.2-rc.1', dshSource: 'kernel' }), '0.2.2-rc.1 (kernel)')
   assert.equal(runtimeLabel({ dsh: '0.1.0-rc.6', dshSource: 'inferred' }), '0.1.0-rc.6 (inferred)')

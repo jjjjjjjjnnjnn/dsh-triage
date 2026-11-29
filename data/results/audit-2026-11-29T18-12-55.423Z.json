@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "produced_by": "scripts/record_audit.mjs",
+  "generated_at": "2026-11-29T18:12:55.423Z",
+  "command": "audit",
+  "env": {
+    "dsh": "0.2.3-alpha.2",
+    "node": "24.15.0",
+    "platform": "win32",
+    "arch": "x64",
+    "profile": "desktop",
+    "profileDir": "~\\profiles\\desktop",
+    "bundles": [
+      "@deepseek-ai/dsh-base",
+      "@deepseek-ai/dsh-web-app",
+      "@deepseek-ai/dsh-experimental-session-search"
+    ],
+    "installed": [
+      {
+        "name": "@deepseek-ai/dsh",
+        "version": "0.2.3-alpha.2"
+      },
+      {
+        "name": "@deepseek-ai/dsh-base",
+        "version": "0.2.3-alpha.2"
+      },
+      {
+        "name": "@deepseek-ai/dsh-experimental-session-search",
+        "version": "0.2.3-alpha.2"
+      },
+      {
+        "name": "@deepseek-ai/dsh-web-app",
+        "version": "0.2.3-alpha.2"
+      }
+    ],
+    "dshSource": "inferred",
+    "kernelRoots": [],
+    "inferredRoots": [
+      {
+        "root": "~\\profiles\\node_modules\\@deepseek-ai\\dsh\\node_modules",
+        "provenance": "shared"
+      }
+    ],
+    "kernelProbe": {
+      "state": "absent",
+      "path": null,
+      "detail": "the home is not this account's default, so the desktop archive is not probed",
+      "runtimeJsonVersion": null,
+      "disagrees": false
+    }
+  },
+  "scanned": {
+    "bundles": 3,
+    "rows": 3,
+    "import_targets": 3
+  },
+  "rows": [
+    {
+      "row_id": "dsh-base-row",
+      "module": "@deepseek-ai/dsh-base/host",
+      "source": "bundle:@deepseek-ai/dsh-base",
+      "version": "0.2.3-alpha.2",
+      "declared_by": []
+    },
+    {
+      "row_id": "dsh-web-app-row",
+      "module": "@deepseek-ai/dsh-web-app/host",
+      "source": "bundle:@deepseek-ai/dsh-web-app",
+      "version": "0.2.3-alpha.2",
+      "declared_by": []
+    },
+    {
+      "row_id": "dsh-experimental-session-search-row",
+      "module": "@deepseek-ai/dsh-experimental-session-search/host",
+      "source": "bundle:@deepseek-ai/dsh-experimental-session-search",
+      "version": "0.2.3-alpha.2",
+      "declared_by": []
+    }
+  ],
+  "duplicates": [],
+  "duplicates_summary": {
+    "groups": 0,
+    "findings": 0,
+    "downgraded": 0,
+    "unstated_surface": 0,
+    "different_versions": 0
+  },
+  "verdicts": [
+    {
+      "schemaVersion": 1,
+      "subject": {
+        "name": "@deepseek-ai/dsh-base/host",
+        "version": "0.2.3-alpha.2",
+        "kind": "entry"
+      },
+      "env": {
+        "dsh": "0.2.3-alpha.2",
+        "node": "24.15.0",
+        "platform": "win32",
+        "arch": "x64",
+        "profile": "desktop",
+        "profileDir": "~\\profiles\\desktop",
+        "bundles": [
+          "@deepseek-ai/dsh-base",
+          "@deepseek-ai/dsh-web-app",
+          "@deepseek-ai/dsh-experimental-session-search"
+        ],
+        "installed": [
+          {
+            "name": "@deepseek-ai/dsh",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-base",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-experimental-session-search",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-web-app",
+            "version": "0.2.3-alpha.2"
+          }
+        ],
+        "dshSource": "inferred",
+        "kernelRoots": [],
+        "inferredRoots": [
+          {
+            "root": "~\\profiles\\node_modules\\@deepseek-ai\\dsh\\node_modules",
+            "provenance": "shared"
+          }
+        ],
+        "kernelProbe": {
+          "state": "absent",
+          "path": null,
+          "detail": "the home is not this account's default, so the desktop archive is not probed",
+          "runtimeJsonVersion": null,
+          "disagrees": false
+        }
+      },
+      "conclusion": "unknown",
+      "confidence": {
+        "level": "low",
+        "basis": "declared"
+      },
+      "reasons": [
+        {
+          "code": "admission-row-scope",
+          "severity": "info",
+          "messageId": "admission.row-scope",
+          "params": {
+            "rows": "dsh-base-row",
+            "module": "@deepseek-ai/dsh-base/host",
+            "source": "bundle:@deepseek-ai/dsh-base"
+          }
+        },
+        {
+          "code": "admission-row-unconstrained",
+          "severity": "warn",
+          "messageId": "admission.row-unconstrained",
+          "params": {
+            "rows": "dsh-base-row",
+            "module": "@deepseek-ai/dsh-base/host"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "row",
+          "tier": "declared",
+          "source": "bundle:@deepseek-ai/dsh-base",
+          "method": "patch-parse",
+          "at": "2026-11-29T18:12:55.423Z",
+          "detail": "row(s) dsh-base-row"
+        },
+        {
+          "id": "runtime",
+          "tier": "measured-local",
+          "source": "~\\profiles\\desktop",
+          "method": "profile-scan",
+          "at": "2026-11-29T18:12:55.423Z",
+          "detail": "dsh 0.2.3-alpha.2"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "report",
+          "messageId": "remediation.declare-peer",
+          "params": {
+            "module": "@deepseek-ai/dsh-base/host"
+          },
+          "note": "row(s) dsh-base-row import @deepseek-ai/dsh-base/host, which declares no @deepseek-ai/dsh* range; behaviour on 0.2.3-alpha.2 is unproven"
+        }
+      ],
+      "missingEvidence": [
+        "missing.peer-declaration"
+      ],
+      "generatedAt": "2026-11-29T18:12:55.423Z"
+    },
+    {
+      "schemaVersion": 1,
+      "subject": {
+        "name": "@deepseek-ai/dsh-experimental-session-search/host",
+        "version": "0.2.3-alpha.2",
+        "kind": "entry"
+      },
+      "env": {
+        "dsh": "0.2.3-alpha.2",
+        "node": "24.15.0",
+        "platform": "win32",
+        "arch": "x64",
+        "profile": "desktop",
+        "profileDir": "~\\profiles\\desktop",
+        "bundles": [
+          "@deepseek-ai/dsh-base",
+          "@deepseek-ai/dsh-web-app",
+          "@deepseek-ai/dsh-experimental-session-search"
+        ],
+        "installed": [
+          {
+            "name": "@deepseek-ai/dsh",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-base",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-experimental-session-search",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-web-app",
+            "version": "0.2.3-alpha.2"
+          }
+        ],
+        "dshSource": "inferred",
+        "kernelRoots": [],
+        "inferredRoots": [
+          {
+            "root": "~\\profiles\\node_modules\\@deepseek-ai\\dsh\\node_modules",
+            "provenance": "shared"
+          }
+        ],
+        "kernelProbe": {
+          "state": "absent",
+          "path": null,
+          "detail": "the home is not this account's default, so the desktop archive is not probed",
+          "runtimeJsonVersion": null,
+          "disagrees": false
+        }
+      },
+      "conclusion": "unknown",
+      "confidence": {
+        "level": "low",
+        "basis": "declared"
+      },
+      "reasons": [
+        {
+          "code": "admission-row-scope",
+          "severity": "info",
+          "messageId": "admission.row-scope",
+          "params": {
+            "rows": "dsh-experimental-session-search-row",
+            "module": "@deepseek-ai/dsh-experimental-session-search/host",
+            "source": "bundle:@deepseek-ai/dsh-experimental-session-search"
+          }
+        },
+        {
+          "code": "admission-row-unconstrained",
+          "severity": "warn",
+          "messageId": "admission.row-unconstrained",
+          "params": {
+            "rows": "dsh-experimental-session-search-row",
+            "module": "@deepseek-ai/dsh-experimental-session-search/host"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "row",
+          "tier": "declared",
+          "source": "bundle:@deepseek-ai/dsh-experimental-session-search",
+          "method": "patch-parse",
+          "at": "2026-11-29T18:12:55.423Z",
+          "detail": "row(s) dsh-experimental-session-search-row"
+        },
+        {
+          "id": "runtime",
+          "tier": "measured-local",
+          "source": "~\\profiles\\desktop",
+          "method": "profile-scan",
+          "at": "2026-11-29T18:12:55.423Z",
+          "detail": "dsh 0.2.3-alpha.2"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "report",
+          "messageId": "remediation.declare-peer",
+          "params": {
+            "module": "@deepseek-ai/dsh-experimental-session-search/host"
+          },
+          "note": "row(s) dsh-experimental-session-search-row import @deepseek-ai/dsh-experimental-session-search/host, which declares no @deepseek-ai/dsh* range; behaviour on 0.2.3-alpha.2 is unproven"
+        }
+      ],
+      "missingEvidence": [
+        "missing.peer-declaration"
+      ],
+      "generatedAt": "2026-11-29T18:12:55.423Z"
+    },
+    {
+      "schemaVersion": 1,
+      "subject": {
+        "name": "@deepseek-ai/dsh-web-app/host",
+        "version": "0.2.3-alpha.2",
+        "kind": "entry"
+      },
+      "env": {
+        "dsh": "0.2.3-alpha.2",
+        "node": "24.15.0",
+        "platform": "win32",
+        "arch": "x64",
+        "profile": "desktop",
+        "profileDir": "~\\profiles\\desktop",
+        "bundles": [
+          "@deepseek-ai/dsh-base",
+          "@deepseek-ai/dsh-web-app",
+          "@deepseek-ai/dsh-experimental-session-search"
+        ],
+        "installed": [
+          {
+            "name": "@deepseek-ai/dsh",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-base",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-experimental-session-search",
+            "version": "0.2.3-alpha.2"
+          },
+          {
+            "name": "@deepseek-ai/dsh-web-app",
+            "version": "0.2.3-alpha.2"
+          }
+        ],
+        "dshSource": "inferred",
+        "kernelRoots": [],
+        "inferredRoots": [
+          {
+            "root": "~\\profiles\\node_modules\\@deepseek-ai\\dsh\\node_modules",
+            "provenance": "shared"
+          }
+        ],
+        "kernelProbe": {
+          "state": "absent",
+          "path": null,
+          "detail": "the home is not this account's default, so the desktop archive is not probed",
+          "runtimeJsonVersion": null,
+          "disagrees": false
+        }
+      },
+      "conclusion": "unknown",
+      "confidence": {
+        "level": "low",
+        "basis": "declared"
+      },
+      "reasons": [
+        {
+          "code": "admission-row-scope",
+          "severity": "info",
+          "messageId": "admission.row-scope",
+          "params": {
+            "rows": "dsh-web-app-row",
+            "module": "@deepseek-ai/dsh-web-app/host",
+            "source": "bundle:@deepseek-ai/dsh-web-app"
+          }
+        },
+        {
+          "code": "admission-row-unconstrained",
+          "severity": "warn",
+          "messageId": "admission.row-unconstrained",
+          "params": {
+            "rows": "dsh-web-app-row",
+            "module": "@deepseek-ai/dsh-web-app/host"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "row",
+          "tier": "declared",
+          "source": "bundle:@deepseek-ai/dsh-web-app",
+          "method": "patch-parse",
+          "at": "2026-11-29T18:12:55.423Z",
+          "detail": "row(s) dsh-web-app-row"
+        },
+        {
+          "id": "runtime",
+          "tier": "measured-local",
+          "source": "~\\profiles\\desktop",
+          "method": "profile-scan",
+          "at": "2026-11-29T18:12:55.423Z",
+          "detail": "dsh 0.2.3-alpha.2"
+        }
+      ],
+      "remediation": [
+        {
+          "kind": "report",
+          "messageId": "remediation.declare-peer",
+          "params": {
+            "module": "@deepseek-ai/dsh-web-app/host"
+          },
+          "note": "row(s) dsh-web-app-row import @deepseek-ai/dsh-web-app/host, which declares no @deepseek-ai/dsh* range; behaviour on 0.2.3-alpha.2 is unproven"
+        }
+      ],
+      "missingEvidence": [
+        "missing.peer-declaration"
+      ],
+      "generatedAt": "2026-11-29T18:12:55.423Z"
+    }
+  ],
+  "errors": []
+}

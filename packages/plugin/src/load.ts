@@ -108,6 +108,29 @@ export async function loadComposition(env: EnvFingerprint, dshHome: string): Pro
 }
 
 /**
+ * The sentence a missing bundle gets (M18-C4).
+ *
+ * The old sentence always ended in "or the kernel", including on an `inferred` anchor where no
+ * kernel root was searched. That is the same kind of lie as a made-up version: it names evidence the
+ * reading never took. This helper is pure so the inference case and the kernel case can both be
+ * pinned by a unit test.
+ */
+export function missingBundleMessage(
+  name: string,
+  searched: { readonly kernel: boolean; readonly inferred: boolean },
+): string {
+  const roots = ['the profile', 'the shared layer']
+  if (searched.inferred) roots.push('the inferred anchor root')
+  if (searched.kernel) roots.push('the kernel')
+  const list =
+    roots.length === 2
+      ? `${roots[0]} or ${roots[1]}`
+      : `${roots.slice(0, -1).join(', ')}, or ${roots[roots.length - 1]}`
+  const tail = searched.kernel ? '' : ' (the kernel root is unresolved)'
+  return `bundle ${name} is listed in dsh.profile.bundles but no copy was found in ${list}${tail}`
+}
+
+/**
  * Every `node_modules` a profile resolves through, in the order Node would search them (M11).
  *
  * Kernel roots first: a stale shared copy of a kernel package must never answer for the kernel
@@ -126,6 +149,11 @@ export function moduleRoots(
     roots.push({ root, provenance })
   }
   for (const root of env.kernelRoots ?? []) add(root, 'kernel')
+  /*
+   * R130/M18: an `inferred` anchor's nested root. It is searched with the cache provenance it came
+   * from, so a bundle found there is never reported as host-provided (M18-C1).
+   */
+  for (const entry of env.inferredRoots ?? []) add(entry.root, entry.provenance)
   add(join(env.profileDir, 'node_modules'), 'profile')
   // `profileDir` is `<dshHome>/profiles/<name>`, so the shared pnpm root a profile actually
   // resolves through is its *parent* `node_modules`.
@@ -168,9 +196,11 @@ export async function loadBundleLayers(
     }
     const found = await resolvePackageDir(name, roots)
     if (found === null) {
-      // The old sentence said "under the profile"; once the kernel is searched that is no longer true.
       errors.push(
-        `bundle ${name} is listed in dsh.profile.bundles but no copy was found in the profile, the shared layer, or the kernel`,
+        missingBundleMessage(name, {
+          kernel: (env.kernelRoots ?? []).length > 0,
+          inferred: (env.inferredRoots ?? []).length > 0,
+        }),
       )
       continue
     }
