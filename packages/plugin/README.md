@@ -112,7 +112,7 @@ dsh-triage serve                      # 本地 Web 面板
 |---|---|
 | `DSH_HOME` | 覆盖默认的 `~/.dsh`（与 `--dsh-home` 等价） |
 | `DSH_TRIAGE_LOCALE` | 输出语言，`en` / `zh`（与 `--locale` 等价） |
-| `DSH_TRIAGE_ASAR` | 桌面版装在**非默认位置**时，指向它的 `resources/app.asar`（只读，不安装任何东西）。默认只探测 `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` 与 `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`；自定义安装路径的自动发现尚未实现，所以这是当前的手动后备。 |
+| `DSH_TRIAGE_ASAR` | 桌面版装在**非默认位置**时，指向它的 `resources/app.asar`（只读，不安装任何东西）。默认先探测 `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` 与 `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`；0.3.14 起，Windows 上若两处都不存在，还会从卸载注册表项（`DisplayName` 含 `DeepSeek Harness`）与 `where dsh` / `dsh.cmd` 祖先（最多 3 层）自动发现；仍找不到时用这个变量手动指定。 |
 
 ---
 

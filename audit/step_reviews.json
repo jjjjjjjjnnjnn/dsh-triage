@@ -18373,6 +18373,158 @@
         "ssot": "PASS：699 份产物 / 752 步 / 80 条盲区由磁盘实算；gates-mutate 产物 + .sha256 落在 data/results/。",
         "adversary": "反例：把「1026 测试通过」读成「报告者的自定义安装已验证」——没有；E:\\deepseekharness 的默认读数仍是 unmeasured，BS-79 仍是 partially closed。"
       }
+    },
+    {
+      "id": "R133-S10",
+      "batch": "R133",
+      "step": "第二次公开仓切面：把发版证据与最终 HANDOFF 送出去，并记录 in-sync",
+      "changed": [
+        "data/results/public-cut-2026-11-30T13-31-32.143Z.json",
+        "data/results/public-cut-2026-11-30T13-31-32.143Z.json.sha256",
+        "docs/HANDOFF.md",
+        "docs/OPERATIONS.md",
+        "audit/step_reviews.json"
+      ],
+      "real_test": {
+        "command": "git rev-parse HEAD:dsh-triage ; git commit-tree <tree> -p origin/main -m \"chore: sync dsh-triage at 0.3.14 (R133 final)\" ; git push origin <new>:refs/heads/main ; git fetch origin ; node scripts/record_public_cut.mjs --stamp 2026-11-30T13:31:32.143Z",
+        "outcome": "快进 1e1e767..fa5a990，零 force push；切后 in-sync / trees-equal true / cut at 5515b11 / behind 0。公开仓现在包含 0.3.14 的 publish / usability / gates 取证与最终 HANDOFF。",
+        "artifact": "data/results/public-cut-2026-11-30T13-31-32.143Z.json",
+        "sha256": "349535845081d51b144b70f8df70de88798c585381cdf6fb285ea99d3b68a12a"
+      },
+      "review": {
+        "correctness": "PASS：子树取自 5515b11:dsh-triage（52c8752），父提交是推送前的 origin/main（1e1e767），结果为快进；trees-equal true 由两棵 tree 的 sha 比出。",
+        "reproducibility": "PASS：record_public_cut 由容器提交与公开仓父提交重算；behind 0 是这一刻读数，不是承诺。",
+        "licence": "PASS：只切 dsh-triage/ 子树；容器里 dsh-remedy 的未提交改动未参与、未推送。",
+        "ssot": "PASS：public-cut-2026-11-30T13-31-32.143Z.json + .sha256 落在 data/results/；规模行最终为 700 产物 / 753 步。",
+        "adversary": "反例：这条记录与 S10 台账一提交，公开仓又落后（切面装不下自己的账）；不为了 behind 0 再切。"
+      }
+    },
+    {
+      "id": "R133-S11",
+      "batch": "R133",
+      "step": "0.3.15 文档修正：README 的 DSH_TRIAGE_ASAR 段改成「自动发现已实现 + 变量为后备」，并复算 listing",
+      "changed": [
+        "README.md",
+        "README.zh-CN.md",
+        "packages/plugin/README.md",
+        "CHANGELOG.md",
+        "packages/core/package.json",
+        "packages/signals/package.json",
+        "packages/probe/package.json",
+        "packages/plugin/package.json",
+        "docs/market/listing_zh.md",
+        "docs/market/listing_en.md",
+        "docs/market/submissions/README.md",
+        "docs/distribution/promotion.md",
+        "INDEX.md",
+        "docs/ROADMAP.md",
+        "AGENTS.md",
+        "docs/HANDOFF.md",
+        "audit/blind_spots.json",
+        "data/results/listing-2026-11-30T13-35-24.818Z.json",
+        "data/results/listing-2026-11-30T13-35-24.818Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/check_listing.mjs --stamp 2026-11-30T13:35:24.818Z --tests 1026",
+        "outcome": "17/17：11 份文档 / 22 条证据路径 / 版本 0.3.15 / 5 处测试数 1026 / 无禁用话术。三份 README 不再说「自动发现尚未实现」，改为「0.3.14 起自动发现；找不到时 DSH_TRIAGE_ASAR 手动后备」。",
+        "artifact": "data/results/listing-2026-11-30T13-35-24.818Z.json",
+        "sha256": "6288e74eb488bd844d6e1791a9d10dfb3240f69d7a31ea92426251f07e02fdcd"
+      },
+      "review": {
+        "correctness": "PASS：README ×2 与 npm 页（packages/plugin/README.md）三处同步改对；0.3.15 只改文档与版本字段，packages/*/src 与 0.3.14 相同；BS-80 的 mitigation 同步。",
+        "reproducibility": "PASS：check_listing 从 11 份文档与 22 条带 sha256 的证据路径两侧读回；同一命令可重跑，产物带 produced_by / generated_at / .sha256。",
+        "licence": "PASS：只改本仓文档与版本字段；没有发布、没有写第三方系统。",
+        "ssot": "PASS：listing-2026-11-30T13-35-24.818Z.json + .sha256 落在 data/results/；0.3.15 的发布取证在后续步骤引用。",
+        "adversary": "反例：把「仓内 README 改对了」读成「npm 页面已经对了」——不，0.3.14 的 tarball 仍是旧句；所以必须发 0.3.15 把这一句送出去。"
+      }
+    },
+    {
+      "id": "R133-S12",
+      "batch": "R133",
+      "step": "0.3.15 发布取证首跑：latest 可见但匿名安装 404（红产物保留）",
+      "changed": [
+        "data/results/publish-2026-11-30T13-36-37.836Z.json",
+        "data/results/publish-2026-11-30T13-36-37.836Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/record_publish.mjs（发布后首跑）",
+        "outcome": "registry-visibility 等了 247645ms 才看到 0.3.15；四包 latest=0.3.15、dist-tags 一致；但匿名安装 dsh-triage@0.3.15 exit 1 / 404（tarball 与依赖副本尚未同步）。红产物按 R77/R98/R103 惯例保留，不删、不重解释；一分钟级重跑见下一条。",
+        "artifact": "data/results/publish-2026-11-30T13-36-37.836Z.json",
+        "sha256": "1863da61037dd09d4dd43046ecc0ec8df1d904a6d92fbc10d8548a0d9fa239ef"
+      },
+      "review": {
+        "correctness": "PASS：红产物逐项记录失败形状（registry-visibility 等待时长、anonymous-install exit 1 / 404、四个依赖 null），没有把红读成绿。",
+        "reproducibility": "PASS：record_publish 可重放；产物带 produced_by / generated_at / .sha256。",
+        "licence": "PASS：只读 registry 与匿名安装；未写第三方系统。",
+        "ssot": "PASS：publish-2026-11-30T13-36-37.836Z.json + .sha256 落在 data/results/ 并由本步引用，不 orphan。",
+        "adversary": "反例：把「latest=0.3.15」读成「装得上」——匿名安装当时确实 404；四包 latest 与 install 是两个读数，不能互相替代。"
+      }
+    },
+    {
+      "id": "R133-S13",
+      "batch": "R133",
+      "step": "0.3.15 发布取证重跑：probe tarball 仍未同步，第二次红产物保留",
+      "changed": [
+        "data/results/publish-2026-11-30T13-41-37.710Z.json",
+        "data/results/publish-2026-11-30T13-41-37.710Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/record_publish.mjs（重跑）",
+        "outcome": "四包 latest=0.3.15、dist-tags 一致，但匿名安装仍 exit 1：404 精确落在 @dsh-triage/probe/-/probe-0.3.15.tgz。红产物保留；轮询 2.5 分钟后该 tarball 变为 200。",
+        "artifact": "data/results/publish-2026-11-30T13-41-37.710Z.json",
+        "sha256": "b5eb32c4ae5c80f0d0f478813d3684d2dae180c84dc3e4f32d3f394ee7392d4b"
+      },
+      "review": {
+        "correctness": "PASS：404 的 URL 被逐字抓出（probe tarball），不是「nmp 坏了」这类笼统归因；四包 packument 与 tarball 是两个读数。",
+        "reproducibility": "PASS：record_publish 可重放；产物带 produced_by / generated_at / .sha256。",
+        "licence": "PASS：只读 registry 与匿名安装；未写第三方系统。",
+        "ssot": "PASS：第二次红产物 + .sha256 落在 data/results/ 并由本步引用。",
+        "adversary": "反例：把「四包 latest 都对」读成「装得上」——tarball 404 时 latest 仍然对；两个读数不能互相替代。"
+      }
+    },
+    {
+      "id": "R133-S14",
+      "batch": "R133",
+      "step": "0.3.15 发布取证第三次（tarball 同步后）：19/19 全绿",
+      "changed": [
+        "data/results/publish-2026-11-30T13-44-45.711Z.json",
+        "data/results/publish-2026-11-30T13-44-45.711Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/record_publish.mjs（第三次）",
+        "outcome": "19/19：四包 latest=0.3.15、dist-tags 一致；匿名安装 exit 0（added 6 packages）；CLI 16 命令；import 6 导出；client.js 39911B。",
+        "artifact": "data/results/publish-2026-11-30T13-44-45.711Z.json",
+        "sha256": "84c3e978ef02f71b2e1bf09ed848057c29d1259328f6e1533954b80252c1d326"
+      },
+      "review": {
+        "correctness": "PASS：匿名安装、installed-tree、四个依赖版本、CLI、import、client-bundle 全部从 registry 独立读。",
+        "reproducibility": "PASS：record_publish 可重放；产物带 produced_by / generated_at / .sha256；匿名安装用空 userconfig 与独立 scratch。",
+        "licence": "PASS：只发布本仓 MIT 代码；匿名安装不读本机 token。",
+        "ssot": "PASS：publish-2026-11-30T13-44-45.711Z.json + .sha256 落在 data/results/。",
+        "adversary": "反例：把「第三次绿」读成「前两次红可以删」——不，红产物记录的是副本滞后，保留它们下一轮才不会重新学错。"
+      }
+    },
+    {
+      "id": "R133-S15",
+      "batch": "R133",
+      "step": "在已发布的 0.3.15 上真跑陌生人四条命令",
+      "changed": [
+        "data/results/usability-2026-11-30T13-45-04.467Z.json",
+        "data/results/usability-2026-11-30T13-45-04.467Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/record_usability_smoke.mjs --stamp 2026-11-30T13:45:04.467Z",
+        "outcome": "6/6：匿名安装 dsh-triage@0.3.15 exit 0；dist/cli.js 存在；--help / 无参 status / audit / upgrade --to next --card 全部 exit 0；status 与 audit 读作 dsh 0.2.2-rc.5 (kernel-asar)。",
+        "artifact": "data/results/usability-2026-11-30T13-45-04.467Z.json",
+        "sha256": "a8ea6142e2ffe60ddeb14bb6b4a0f506c2240fbfb4c3178490d16ea1e5206692"
+      },
+      "review": {
+        "correctness": "PASS：四条命令的退出码与输出形状逐条断言；运行时标签来自已安装 CLI 实读 asar。",
+        "reproducibility": "PASS：空 userconfig 从 registry 匿名安装并现跑；产物带 produced_by / generated_at / .sha256。",
+        "licence": "PASS：只取本仓发布的包；临时工程在 %TEMP% 且跑完即删。",
+        "ssot": "PASS：usability-2026-11-30T13-45-04.467Z.json + .sha256 落在 data/results/。",
+        "adversary": "反例：把 6/6 读成「报告者的自定义安装已验证」——没有；E:\\deepseekharness 的默认读数仍 unmeasured。"
+      }
     }
   ]
 }

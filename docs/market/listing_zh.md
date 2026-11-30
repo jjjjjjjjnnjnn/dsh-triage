@@ -75,7 +75,7 @@ dsh-triage env                     # 环境指纹
 
 ## 当前状态（提交前看一眼）
 
-`0.3.14` 已发布到 npm（四包同一版本一起升；**这是行为修复**）。Windows 上，当两处标准安装路径都不存在时，探测现在会从卸载注册表项（`DisplayName` 含 `DeepSeek Harness`）与 `where dsh` / `dsh.cmd` 的祖先目录（最多 3 层）里找 `resources\app.asar`，所以像 `E:\deepseekharness` 这样的自定义安装不再只能靠 `DSH_TRIAGE_ASAR` 手动指定。显式变量仍最优先，标准两处仍在前，发现只在真实默认 home 上运行；损坏的 asar 仍是 `unreadable`，不存在的目录直接忽略。0.3.14 的徽章是 **1026 测试**，N1–N7 与 38/38 变异对照钉住这个分支；报告者的 `E:\deepseekharness` 默认读数仍记 `unmeasured`。M0–M6 的**构建侧**已完成。**分发侧**（2026-11-17 复读）：`dsh-community-plugins` 索引 **#65 已合并**、`awesome-deepseekharness` **#193 已合并**、`awesome-dsh-plugin` **#14880 已合并**（短描述 **#15458** 也已合并，站点已上线）；只剩 `walkinglabs/awesome-deepseek-harness-plugins` **#140** 开着；dsh.so **已收录**（`L5 · Run tested`）。
+`0.3.15` 已发布到 npm（四包同一版本一起升；0.3.14 的行为修复不变，**0.3.15 只修正 npm 页上 `DSH_TRIAGE_ASAR` 那句「自动发现尚未实现」**）。Windows 上，当两处标准安装路径都不存在时，探测现在会从卸载注册表项（`DisplayName` 含 `DeepSeek Harness`）与 `where dsh` / `dsh.cmd` 的祖先目录（最多 3 层）里找 `resources\app.asar`，所以像 `E:\deepseekharness` 这样的自定义安装不再只能靠 `DSH_TRIAGE_ASAR` 手动指定。显式变量仍最优先，标准两处仍在前，发现只在真实默认 home 上运行；损坏的 asar 仍是 `unreadable`，不存在的目录直接忽略。0.3.15 的徽章是 **1026 测试**，N1–N7 与 38/38 变异对照钉住这个分支；报告者的 `E:\deepseekharness` 默认读数仍记 `unmeasured`。M0–M6 的**构建侧**已完成。**分发侧**（2026-11-17 复读）：`dsh-community-plugins` 索引 **#65 已合并**、`awesome-deepseekharness` **#193 已合并**、`awesome-dsh-plugin` **#14880 已合并**（短描述 **#15458** 也已合并，站点已上线）；只剩 `walkinglabs/awesome-deepseek-harness-plugins` **#140** 开着；dsh.so **已收录**（`L5 · Run tested`）。
 
 **公开样本结果（2026-11-16）**：`#11813` 的 14 天窗口里 reactions **0/10**、外部引用 **0/1**，周下载 **1212**（`steady`，过 20 门槛）—— 按事先冻结的判据是 **`fail`**。也就是说：**这个产品形态没有被需要**。仓库转入 D 线（作品集 + 上游贡献），不再加功能（`docs/11-d-path.md`）。
 - 徽章：`dsh-triage badge <包>` 生成 SVG（只读已有测量，没有测量就是 `not measured`，不做分数）

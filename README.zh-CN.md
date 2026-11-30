@@ -140,7 +140,7 @@ $ dsh-triage serve                      # 本地 Web 面板
 
 `serve` 默认只响应 `127.0.0.1` / `localhost` / `[::1]`（`Host` 不匹配一律 **421**）。局域网访问需显式 `--host <IP>`；经 `ssh -L` 或反向代理改端口时，加 `--allow-host localhost:<端口>`。同一秒内重复刷新复用前次扫描（`reused: true`）。
 
-**桌面版装在自定义位置时**：默认只探测 `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` 与 `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`。如果装在别处（例如 `E:\deepseekharness`），设置 `DSH_TRIAGE_ASAR=<安装目录>\resources\app.asar` 再运行；这是只读路径，不安装任何东西。自定义路径的自动发现尚未实现。
+**桌面版装在自定义位置时**：默认先探测 `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` 与 `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`；0.3.14 起，Windows 上若两处都不存在，还会从卸载注册表项（`DisplayName` 含 `DeepSeek Harness`）与 `where dsh` / `dsh.cmd` 的祖先目录（最多 3 层）自动发现 `resources\app.asar`。仍找不到时，设置 `DSH_TRIAGE_ASAR=<安装目录>\resources\app.asar` 手动指定；两者都是只读路径，不安装任何东西。
 
 ---
 

@@ -6,6 +6,17 @@ All notable public changes to `dsh-triage`. The project's internal round log liv
 Versions follow semver. `0.x` means the CLI flags and the verdict contract can still change;
 when they do, the change is written here with the reason, not just the diff.
 
+## [0.3.15] — 2026-11-30
+
+> **Documentation only.** No file under `packages/*/src` changed: the runtime bytes are identical to
+> 0.3.14. This release corrects one sentence on the npm page.
+
+- **The `DSH_TRIAGE_ASAR` row no longer says automatic discovery is unimplemented.** 0.3.14 added the
+  bounded Windows discovery (uninstall registry + `where dsh` ancestors); the README row had been
+  written in the 0.3.13 round and still called the variable "the current manual fallback". It now
+  describes both the automatic discovery and the variable as the fallback.
+- **Test count on the npm page: 1026.**
+
 ## [0.3.14] — 2026-11-30
 
 > **Behaviour.** On Windows only, when neither documented desktop location exists, the kernel probe
