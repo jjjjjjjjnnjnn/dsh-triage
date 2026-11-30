@@ -7,7 +7,7 @@
 [![npm version](https://img.shields.io/npm/v/dsh-triage.svg)](https://www.npmjs.com/package/dsh-triage)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![node: >=22.19](https://img.shields.io/badge/node-%3E%3D22.19-brightgreen.svg)](https://nodejs.org)
-[![tests: 1016 passed](https://img.shields.io/badge/tests-1016%20passed-success.svg)](scripts/gate.mjs)
+[![tests: 1026 passed](https://img.shields.io/badge/tests-1026%20passed-success.svg)](scripts/gate.mjs)
 
 [English](#english) | [安全模型](docs/SECURITY.md) | [贡献指南](CONTRIBUTING.md) | [交接说明](docs/HANDOFF.md)
 
@@ -79,7 +79,7 @@ $ dsh-triage upgrade --to latest
 | 发布包在干净环境装得上、四条命令都跑得通 | `data/results/publish-*.json`、`data/results/usability-*.json` |
 | 声明区间 `>=0.2.0-rc.1 <0.3.0-0` 对本机 `0.2.2-rc.5` 实测 **satisfied** | `data/results/audit-2026-11-19T09-25-00.000Z.json` |
 | 上游 Q&A 1545 条里，声明层能答 74 条（4.8%）；`not-relevant` 950 条是**分类器没读到信号**，不等于「与我们无关」 | `data/results/question-coverage-2026-11-02T09-57-53-229Z.json` |
-| 1016 个测试 + 10 道零依赖门禁（含负对照） | `pnpm run verify`、`node scripts/gate.mjs --mutate` |
+| 1026 个测试 + 10 道零依赖门禁（含负对照） | `pnpm run verify`、`node scripts/gate.mjs --mutate` |
 
 **没证明什么**：它不是安全审计，不给任何「可以放心运行」的背书；它判的是声明层与已装集合，**不是**把所有插件都跑一遍的全网兼容矩阵；`unknown` 就是未知，不是「大概没事」。
 
@@ -139,6 +139,8 @@ $ dsh-triage serve                      # 本地 Web 面板
 ```
 
 `serve` 默认只响应 `127.0.0.1` / `localhost` / `[::1]`（`Host` 不匹配一律 **421**）。局域网访问需显式 `--host <IP>`；经 `ssh -L` 或反向代理改端口时，加 `--allow-host localhost:<端口>`。同一秒内重复刷新复用前次扫描（`reused: true`）。
+
+**桌面版装在自定义位置时**：默认只探测 `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` 与 `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`。如果装在别处（例如 `E:\deepseekharness`），设置 `DSH_TRIAGE_ASAR=<安装目录>\resources\app.asar` 再运行；这是只读路径，不安装任何东西。自定义路径的自动发现尚未实现。
 
 ---
 
@@ -247,6 +249,8 @@ dsh-triage status                     # one-screen summary (also the default)
 - **Collision detection** — two plugins fighting for the same Entry ID or service name.
 - **Isolated probe** — install, boot, HTTP and headless render inside a throwaway `DSH_HOME`, then clean up.
 - **Read-only by default** — analysis writes nothing. Only an explicit `--apply` touches `<profile>/compatibility.json` (`fix`) or `dsh.profile.bundles` (`rescue`), after a backup, with a journal and a byte-exact `--undo`. We do **not** provide security assurances.
+
+**Custom desktop install:** the default probe only looks at `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` and `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`. If DSH lives elsewhere (e.g. `E:\deepseekharness`), set `DSH_TRIAGE_ASAR=<install>\resources\app.asar` before running; it is a read-only path and installs nothing. Automatic discovery of custom install paths is not implemented yet.
 
 Install the settings-tab panel instead (same data as the CLI):
 

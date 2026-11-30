@@ -6,6 +6,35 @@ All notable public changes to `dsh-triage`. The project's internal round log liv
 Versions follow semver. `0.x` means the CLI flags and the verdict contract can still change;
 when they do, the change is written here with the reason, not just the diff.
 
+## [0.3.14] — 2026-11-30
+
+> **Behaviour.** On Windows only, when neither documented desktop location exists, the kernel probe
+> now finds a custom desktop install through the uninstall registry (`DisplayName` containing
+> `DeepSeek Harness`) and through the directories above a `dsh` launcher found by `where`. The
+> admission engine, the four upgrade buckets, the D5 thresholds and `data/gold/` are untouched.
+
+- **A custom Windows desktop install is found without an environment variable** (issue #1's Windows
+  report). `E:\deepseekharness` was invisible to the old probe: it looked only at
+  `%LOCALAPPDATA%\Programs\DeepSeek Harness` and `%PROGRAMFILES%\DeepSeek Harness`, so `dsht why`
+  answered `dsh unknown`, two `kernel root is unresolved` warnings and 25 `UNKNOWN` rows. The probe
+  now adds, in order after the two standard paths: the `InstallLocation` (or `DisplayIcon` parent) of
+  an uninstall entry whose `DisplayName` matches `DeepSeek Harness`, and up to three parent
+  directories above each `dsh` / `dsh.cmd` that `where` finds. A candidate is read only if it exists.
+- **The order is pinned.** An explicit `--asar` / `DSH_TRIAGE_ASAR` still wins and skips discovery;
+  the two standard locations stay first; discovery runs only when both are absent, only on Windows,
+  and only for a real account home (`~/.dsh`, no `DSH_HOME` override). Fixtures, CI and the probe
+  sandbox never read the registry and never run `where`.
+- **A broken archive stays `unreadable`, never `absent`.** A discovered `app.asar` that exists but
+  cannot be parsed is reported as `unreadable` with the file-level detail; a registry entry pointing
+  at a missing directory is ignored and the answer stays `absent`.
+- **`DSH_TRIAGE_ASAR` is now on the npm page.** It was added to the repository READMEs in the
+  0.3.13 round; this tarball is the first one that carries the sentence.
+- **Not measured on the reporter's machine.** The new branch is covered by N1–N7 plus two parser
+  controls (18/18) and 38/38 mutation controls; a real `reg query` on the maintainer's Windows box
+  finds the standard install. The reporter's `E:\deepseekharness` default run is still `unmeasured`,
+  and `DSH_TRIAGE_ASAR` remains the manual fallback.
+- **Test count on the npm page: 1026.**
+
 ## [0.3.13] — 2026-11-29
 
 > **Behaviour.** This is a real runtime change, not a documentation release. On an `inferred`

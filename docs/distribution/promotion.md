@@ -16,12 +16,12 @@
 | 项 | 值 | 谁能复算 |
 |---|---|---|
 | 是什么 | 给一个 DSH 组合做判断：插件为什么被拒或悄悄消失、升级会坏什么、候选在一次性 `DSH_HOME` 里实测 | `packages/plugin/README.md` 首屏 |
-| 当前版本 | **0.3.13** | `packages/plugin/package.json` |
-| 测试 | **1016** | README 徽章 + `pnpm test` |
+| 当前版本 | **0.3.14** | `packages/plugin/package.json` |
+| 测试 | **1026** | README 徽章 + `pnpm test` |
 | 装（插件） | `dsh plugin --profile web add dsh-triage` | 市场条目 `install` 字段 |
 | 装（CLI） | `npm i -g dsh-triage` | `packages/plugin/package.json` 的 `bin` |
 | 许可 | MIT | `LICENSE` |
-| 平台 | **只有 Windows 实测**；Linux / macOS 未测；0.3.13 修了 npm 全局安装的 `inferred` 布局，但只在构造布局上验过，真实 Linux 仍 `unmeasured` | `BS-67` / `BS-78` |
+| 平台 | **只有 Windows 实测**；Linux / macOS 未测；0.3.14 在 Windows 上自动发现自定义桌面安装（卸载注册表项 + `where dsh` 祖先），只在构造/注入与解析层验过；报告者的 `E:\deepseekharness` 默认读数仍 `unmeasured`；Linux `inferred` 布局只有第三方 0.3.13 读数 | `BS-67` / `BS-78` |
 | 默认行为 | 只读；写盘只在 `--apply`（先备份、可 `--undo` 逐字节还原） | `packages/plugin/README.md` §边界 |
 | 位置 | `github.com/jjjjjjjjnnjnn/dsh-triage` · `npmjs.com/package/dsh-triage` | — |
 
@@ -60,12 +60,13 @@
 | dsh.so | ✅ `L5 · Run tested` | 版本滞后是它的排期 |
 | dsh-pluginmarket | 🟨 PR **#9368** open | 等维护者；不催 |
 | walkinglabs（`#140`） | 🟨 open、零 review | **不再 ping** |
-| npm | ✅ `latest=0.3.13` | npm 页 README = 仓内 `packages/plugin/README.md` |
+| npm | ✅ `latest=0.3.14` | npm 页 README = 仓内 `packages/plugin/README.md` |
+| GitHub issue #1 | ✅ 2026-11-29T18:33:22Z · [comment 7260575663](https://github.com/jjjjjjjjnnjnn/dsh-triage/issues/1#issuecomment-7260575663) | 维护者回复（HUMAN 明确授权 agent 直接发）；`outreach.json` + 总线台账 `pst-2026-11-29-003`；**不计入 D5** |
 | dev.to | ✅ 1 篇（`19 visitors, 1 star, 1,416 clones`）+ **2 条评论回复**（`3lj78` / `3lj79`） | 两条回复由浏览器发出、无草稿，已登记总线台账；不再补发 |
 | X | ✅ 1 条线程（根帖 + 3 条回复，`2123100339024883727`） | 已发，不再补发；下一次必须记 `/status/<id>` |
 | Reddit | ✅ **1 次答问**（`2026-11-19T18:10Z`，`r/DeepSeekHarness`，[comment](https://www.reddit.com/r/DeepSeekHarness/comments/1xvzrrh/a_good_plugins_for_coding/19svsnh16ksg1/)）：对他人帖的回答，不是新投稿；`post_json` 读回 `removed_by_category` 为空、可见，未放链接、未求赞 | 权威记录是总线台账 `pst-2026-11-19-024`；跨项目 7 天警告对答问不适用，不据此再发新帖 |
 | HN / V2EX | ⏸ 未用 | **禁 AI 文本**，只交事实卡与提纲；正文由本人写、本人发 |
-| 宣传总线（知识库 `Promotion/`） | ✅ **唯一状态机**：dsh-triage v0.3.13 · fact verified | `kb promo status` / `kb promo plan dsh-triage` / `kb promo record`；本页只是人读副本 |
+| 宣传总线（知识库 `Promotion/`） | ✅ **唯一状态机**：dsh-triage v0.3.14 · fact verified | `kb promo status` / `kb promo plan dsh-triage` / `kb promo record`；本页只是人读副本 |
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "stand": "R131 (2026-11-29)",
+  "stand": "R132 (2026-11-30)",
   "rule": "每一步有产出的改动完成后，必须①四轴审核（正确性/可复现/合规许可/SSOT 一致）+ 对抗性反例，②真跑一次并落可重算的产物。由 scripts/gate_step_review.mjs 重算 sha256；禁事后补写。",
   "axes": [
     "correctness",
@@ -18101,6 +18101,142 @@
         "licence": "PASS：只安装已发布的 MIT 包；没有写真实 profile；sandbox 跑完即删。",
         "ssot": "PASS：usability-2026-11-29T18-12-07.988Z.json + .sha256 落 data/results；交接快照 snapshot-0.3.13-handoff-R131-final.json 带 .sha256。",
         "adversary": "反例：把 usability 6/6 读成「Linux 全局安装也修好了」——不是；它只证明本机 kernel-asar 上已发布包能跑，Linux 仍是 BS-78 unmeasured。"
+      }
+    },
+    {
+      "id": "R131-S3",
+      "batch": "R131",
+      "step": "公开仓切到 0.3.13 那一刀（快进、零 force push）",
+      "changed": [
+        "data/results/public-cut-2026-11-29T18-25-19.864Z.json",
+        "data/results/public-cut-2026-11-29T18-25-19.864Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "git rev-parse HEAD:dsh-triage ; git commit-tree <tree> -p origin/main -m \"chore: sync dsh-triage at 0.3.13 (R131)\" ; git push origin <commit>:refs/heads/main ; git fetch origin ; node scripts/record_public_cut.mjs --stamp <real UTC>",
+        "outcome": "快进推送 ee7d29d..d78b9c1（零 force push）；切后 in-sync / trees-equal true / cut at fb33c37 / behind 0。公开仓现在带着 0.3.13 的版本字段、CHANGELOG、M18 证据与 issue #1 回复草稿。",
+        "artifact": "data/results/public-cut-2026-11-29T18-25-19.864Z.json",
+        "sha256": "18d29fd55e8bf10cbc031c45acada6859a44a27470588e52dfccfcd4d2053c8d"
+      },
+      "review": {
+        "correctness": "PASS：子树取自 HEAD:dsh-triage（fb33c37），父提交是推送前 origin/main（ee7d29d），快进推送成功；trees-equal true 由两棵 tree 的 sha 比出。",
+        "reproducibility": "PASS：record_public_cut 由容器提交与公开仓父提交重算；behind 0 是这一刻读数，不是承诺。",
+        "licence": "PASS：只切 dsh-triage/ 子树；容器里 dsh-remedy 的未提交改动未参与、未推送。",
+        "ssot": "PASS：public-cut-2026-11-29T18-25-19.864Z.json + .sha256 落 data/results；规模行同步到 690 产物 / 742 步。",
+        "adversary": "反例：这条记录一提交，公开仓又落后一个提交（切面装不下自己）。behind 在两次切之间非零是构造，不为归零再切。"
+      }
+    },
+    {
+      "id": "R132-S1",
+      "batch": "R132",
+      "step": "处理 issue #1 的新实测：Linux 侧确认、Windows 自定义安装缺口、补 DSH_TRIAGE_ASAR 文档、写 M19 草案",
+      "changed": [
+        "README.md",
+        "README.zh-CN.md",
+        "packages/plugin/README.md",
+        "docs/specs/M19-desktop-asar-discovery.md",
+        "docs/copy/facts/2026-11-30-issue1-windows-custom-asar.md",
+        "docs/copy/drafts/2026-11-30-issue1-windows-custom-asar-reply.md",
+        "docs/copy/outreach.json",
+        "audit/blind_spots.json",
+        "docs/HANDOFF.md"
+      ],
+      "real_test": {
+        "command": "gh api repos/jjjjjjjjnnjnn/dsh-triage/issues/1/comments ; rg -n \"candidatePaths|DSH_TRIAGE_ASAR|LOCALAPPDATA|PROGRAMFILES\" packages/core/src/kernel-probe.ts ; node --test tests/governance/copy-channel.test.ts ; node scripts/gate.mjs ; node scripts/handover_check.mjs",
+        "outcome": "报告者两条新评论（7269692616 / 7270227423）：Linux 全局 npm + 0.3.13 为 0 WARN / 0 BLOCK，三条 0.3.12 误报消失；Windows 自定义安装 E:\\deepseekharness 默认探测不到 asar，DSH_TRIAGE_ASAR 可绕过但此前未文档化。代码核对：candidatePaths 只查两处标准路径（成立）。已补根 README / README.zh-CN / npm 页的环境变量说明，写 M19 判据草案（proposed），并在 issue 回复 comment 7278881744。DSH_TRIAGE_ASAR 仍是手动后备；默认发现未实现。",
+        "artifact": "data/results/publish-2026-11-29T18-09-45.273Z.json",
+        "sha256": "824e503b7a70d46ade1da9b082005875935ec806a882287e7b18c8b4ea8d36a7"
+      },
+      "review": {
+        "correctness": "PASS：报告者的每条读数都对着 kernel-probe.ts 的实际行核对；Linux 侧承认是第三方实测、不是我们的；Windows 侧只文档化手动变量，不声称默认已修。",
+        "reproducibility": "PASS：评论 URL / 评论号、代码行、README 变更和 M19 草案都可重读；回复正文用 gh api 读回比对；DSH_TRIAGE_ASAR 的默认路径两处写在文档里。",
+        "licence": "PASS：只读公开 issue 与源码；没有复制第三方正文进仓；回复是维护者答复，不涉及他人代码。",
+        "ssot": "PASS：本轮没有新增 data/results 产物；复用一个已有的 0.3.13 publish 产物作为台账证据；BS-78 更新、BS-79/BS-80 新增，规模行随盲区数更新。",
+        "adversary": "反例一：把报告者的 Linux 读数说成「我们验证了」——不，是第三方实测。反例二：把 DSH_TRIAGE_ASAR 的文档化说成「默认发现已修」——不，M19 只是 proposed。反例三：拿 runtime.json 的 0.2.1-rc.2 去覆盖 asar 的 0.2.0-rc.2——M14-C5 只并列记录。"
+      }
+    },
+    {
+      "id": "R133-S1",
+      "batch": "R133",
+      "step": "实现 M19：Windows 自定义桌面安装的 app.asar 有界发现（注入式注册表 / where 来源）",
+      "changed": [
+        "packages/core/src/kernel-probe.ts",
+        "tests/unit/kernel-probe.test.ts",
+        "docs/specs/M19-desktop-asar-discovery.md"
+      ],
+      "real_test": {
+        "command": "pnpm run build ; node --test tests/unit/kernel-probe.test.ts",
+        "outcome": "N1–N7 + C6 + 两条注册表解析对照共 18/18；显式路径最优先、标准两处最前、非 Windows 与 fixture home 逐条钉住；新增 KernelDiscoveryInput / discoveredWindowsCandidates / parseUninstallEntries / readWindowsInstallLocations / readWindowsDshExecutables。",
+        "artifact": "data/results/mutation-controls-2026-11-30T13-13-25.229Z.json",
+        "sha256": "9d48d1d9a39ac1efe22289e1db1cf5c6f234281eb7f27ce95e0e50c7581b9b30"
+      },
+      "review": {
+        "correctness": "PASS：C1–C7 逐条对上实现；显式 asarPath / DSH_TRIAGE_ASAR 短路发现，标准两处仍在最前，发现只在 win32 + 真实默认 home 运行；损坏 asar 仍 unreadable，不存在的目录直接忽略。",
+        "reproducibility": "PASS：18 条单测可在任意机器重跑；注册表与 where 结果通过 discovery 注入，不写真实注册表；真实 reg query 解析另有只读自检。",
+        "licence": "PASS：只改本仓 MIT 代码与测试；没有复制第三方代码、没有读取报告者机器、没有写用户环境。",
+        "ssot": "PASS：实现证据引用最终变异对照产物（38/38，带 sha256）；admission.ts / 四桶 / D5 / data/gold/ 一字未动。",
+        "adversary": "反例一：把「构造布局能发现」说成「报告者机器已修好」——没有，E:\\deepseekharness 仍 unmeasured。反例二：把注册表里任意 DisplayName 都当 DeepSeek Harness——测试钉住只匹配该字符串。"
+      }
+    },
+    {
+      "id": "R133-S2",
+      "batch": "R133",
+      "step": "M19 变异对照两次真跑：实现后 38/38，加入解析测试与 stripIconIndex 修正后复跑仍 38/38",
+      "changed": [
+        "scripts/record_mutation_controls.mjs",
+        "packages/core/src/kernel-probe.ts",
+        "tests/unit/kernel-probe.test.ts"
+      ],
+      "real_test": {
+        "command": "node scripts/record_mutation_controls.mjs --stamp <UTC>（两次）",
+        "outcome": "两次均 NEGATIVE CONTROL PASSED · 38/38：M19-N1..N7 与 C6 各自真红后逐字节还原；第一次在 stripIconIndex 修正与两条解析测试之前，第二次是最终构建。",
+        "artifact": "data/results/mutation-controls-2026-11-30T13-10-03.542Z.json",
+        "sha256": "6cc7fd8f718ac8d91f196f726945617c964231f102100ed0ddb7ac7840a2e176"
+      },
+      "review": {
+        "correctness": "PASS：每条控制只破坏一个决定（注册表来源、祖先走查、显式优先、标准顺序、存在性、损坏态、home 作用域、平台守卫），并跑对应测试。",
+        "reproducibility": "PASS：脚本从 dist 原字节读取、改写、跑测试、还原并校验 restored_identical；产物带 produced_by / generated_at / .sha256。",
+        "licence": "PASS：只改本仓 dist 的临时副本，跑完逐字节还原；没有外部代码或用户数据。",
+        "ssot": "PASS：两次产物都保留并在此步引用；38/38 与 M19-N1..N7 的对应关系逐条可读。",
+        "adversary": "反例：把 SETUP-FAIL 当成「控制通过」——脚本把 pattern-not-found 单列并计为失败；本轮两次都没有出现 SETUP-FAIL。"
+      }
+    },
+    {
+      "id": "R133-S3",
+      "batch": "R133",
+      "step": "发版前文档同步与 check_listing 复算：四包 0.3.14、CHANGELOG Behaviour、对外文案与徽章 1026",
+      "changed": [
+        "README.md",
+        "README.zh-CN.md",
+        "packages/plugin/README.md",
+        "docs/market/listing_zh.md",
+        "docs/market/listing_en.md",
+        "docs/market/submissions/README.md",
+        "docs/distribution/promotion.md",
+        "INDEX.md",
+        "docs/OPERATIONS.md",
+        "AGENTS.md",
+        "docs/ROADMAP.md",
+        "docs/HANDOFF.md",
+        "CHANGELOG.md",
+        "packages/core/package.json",
+        "packages/signals/package.json",
+        "packages/probe/package.json",
+        "packages/plugin/package.json",
+        "data/results/listing-2026-11-30T13-17-43.823Z.json",
+        "data/results/listing-2026-11-30T13-17-43.823Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/check_listing.mjs --stamp 2026-11-30T13:17:43.823Z --tests 1026",
+        "outcome": "17/17：11 份文档 / 22 条证据路径带 sha256 / 版本 0.3.14 / 5 处测试数都是 1026 / 无占位与禁用话术；四包同升 0.3.14。",
+        "artifact": "data/results/listing-2026-11-30T13-17-43.823Z.json",
+        "sha256": "f4b08f37c520acd872d02f7c3d6af22258544e9937099283af5ee663b81a6a7c"
+      },
+      "review": {
+        "correctness": "PASS：版本字段、CHANGELOG 首句 Behaviour、两份 listing 的当前状态段、事实卡与 npm latest 行都对齐 0.3.14；历史版本段落保持原样。",
+        "reproducibility": "PASS：check_listing 从 11 份文档与 22 条带 sha256 的证据路径两侧读回；同一命令可重跑，产物带 produced_by / generated_at / .sha256。",
+        "licence": "PASS：只改本仓文档与版本字段；没有发布、没有写第三方系统、没有复制他人正文。",
+        "ssot": "PASS：listing 产物落在 data/results/ 并带 .sha256；规模行与 Stand 的最终数字在收口步统一复算。",
+        "adversary": "反例：把「文档写了 0.3.14」读成「已经发布」——此时 registry 仍是 0.3.13，preflight 尚未运行；发布是下一步。"
       }
     }
   ]

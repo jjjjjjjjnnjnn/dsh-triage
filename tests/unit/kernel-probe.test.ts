@@ -7,11 +7,11 @@
  */
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { tmpdir, homedir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { probeKernelArchive } from '../../packages/core/dist/kernel-probe.js'
+import { parseUninstallEntries, probeKernelArchive } from '../../packages/core/dist/kernel-probe.js'
 
 /** Minimal asar image: one flat directory, offsets relative to the data section. */
 function buildImage(files: Record<string, string>): Buffer {
@@ -153,4 +153,209 @@ test('the real desktop archive answers when this machine has one', () => {
   if (result.probe.state !== 'read') return // no desktop build here: not evidence either way
   assert.match(String(result.manifest?.['version']), /\d\.\d\.\d/)
   assert.ok(result.packages.size > 50, `expected a large kernel scope, got ${result.packages.size}`)
+})
+
+/*
+ * M19 (R133): the bounded Windows discovery. Every control injects the registry/`where` *result*
+ * rather than writing the real registry or PATH (the task packet forbids changing the user's env),
+ * and points LOCALAPPDATA / PROGRAMFILES at an empty temp dir so the two standard locations cannot
+ * answer by accident.
+ */
+function withEnv(values: Record<string, string | undefined>, run: () => void): void {
+  const saved = new Map<string, string | undefined>()
+  for (const [key, value] of Object.entries(values)) {
+    saved.set(key, process.env[key])
+    if (value === undefined) delete process.env[key]
+    else process.env[key] = value
+  }
+  try {
+    run()
+  } finally {
+    for (const [key, value] of saved) {
+      if (value === undefined) delete process.env[key]
+      else process.env[key] = value
+    }
+  }
+}
+
+/** An install root with `resources/app.asar`, the shape both discovery sources are reduced to. */
+function installWithAsar(version: string): { install: string; asarPath: string } {
+  const install = mkdtempSync(join(tmpdir(), 'dsh-m19-install-'))
+  const resources = join(install, 'resources')
+  mkdirSync(resources, { recursive: true })
+  const asarPath = join(resources, 'app.asar')
+  writeFileSync(asarPath, buildDesktopImage(version))
+  return { install, asarPath }
+}
+
+/** Standard paths point nowhere, and no override is in play. */
+function isolatedEnv(): Record<string, string | undefined> {
+  const empty = mkdtempSync(join(tmpdir(), 'dsh-m19-empty-'))
+  return { LOCALAPPDATA: empty, PROGRAMFILES: empty, DSH_HOME: undefined, DSH_TRIAGE_ASAR: undefined }
+}
+
+test('M19-N1: an uninstall entry for DeepSeek Harness supplies a custom asar', () => {
+  const { install, asarPath } = installWithAsar('0.2.0-rc.2')
+  let fired = false
+  withEnv(isolatedEnv(), () => {
+    const result = probeKernelArchive({
+      dshHome: join(homedir(), '.dsh'),
+      discovery: {
+        platform: 'win32',
+        installLocations: [install],
+        executables: [],
+        onDefaultDiscovery: () => {
+          fired = true
+        },
+      },
+    })
+    assert.equal(fired, true, 'default discovery must run for the real account home')
+    assert.equal(result.probe.state, 'read')
+    assert.equal(result.probe.path, asarPath)
+    assert.equal(result.manifest?.['version'], '0.2.0-rc.2')
+  })
+})
+
+test('M19-N2: a dsh launcher found by where resolves resources/app.asar from its directory', () => {
+  const { install, asarPath } = installWithAsar('0.2.0-rc.2')
+  const launcher = join(install, 'dsh.cmd')
+  writeFileSync(launcher, '@echo off\r\n')
+  withEnv(isolatedEnv(), () => {
+    const result = probeKernelArchive({
+      dshHome: join(homedir(), '.dsh'),
+      discovery: { platform: 'win32', installLocations: [], executables: [launcher] },
+    })
+    assert.equal(result.probe.state, 'read')
+    assert.equal(result.probe.path, asarPath)
+  })
+})
+
+test('M19-N3: an explicit DSH_TRIAGE_ASAR wins and discovery never runs', () => {
+  const explicit = installWithAsar('0.2.2-rc.5')
+  const other = installWithAsar('9.9.9')
+  let fired = false
+  withEnv({ ...isolatedEnv(), DSH_TRIAGE_ASAR: explicit.asarPath }, () => {
+    const result = probeKernelArchive({
+      dshHome: join(homedir(), '.dsh'),
+      discovery: {
+        platform: 'win32',
+        installLocations: [other.install],
+        executables: [],
+        onDefaultDiscovery: () => {
+          fired = true
+        },
+      },
+    })
+    assert.equal(fired, false, 'the explicit path must short-circuit the discovery')
+    assert.equal(result.probe.state, 'read')
+    assert.equal(result.probe.path, explicit.asarPath)
+    assert.equal(result.manifest?.['version'], '0.2.2-rc.5')
+  })
+})
+
+test('M19-N4: the standard locations stay first even when discovery finds another install', () => {
+  const localAppData = mkdtempSync(join(tmpdir(), 'dsh-m19-local-'))
+  const standardResources = join(localAppData, 'Programs', 'DeepSeek Harness', 'resources')
+  mkdirSync(standardResources, { recursive: true })
+  const standardAsar = join(standardResources, 'app.asar')
+  writeFileSync(standardAsar, buildDesktopImage('0.2.2-rc.5'))
+  const other = installWithAsar('9.9.9')
+  withEnv({ ...isolatedEnv(), LOCALAPPDATA: localAppData }, () => {
+    const result = probeKernelArchive({
+      dshHome: join(homedir(), '.dsh'),
+      discovery: { platform: 'win32', installLocations: [other.install], executables: [] },
+    })
+    assert.equal(result.probe.state, 'read')
+    assert.equal(result.probe.path, standardAsar)
+    assert.equal(result.manifest?.['version'], '0.2.2-rc.5')
+  })
+})
+
+test('M19-N5: an install location that does not exist is ignored, never synthesized', () => {
+  const missing = join(mkdtempSync(join(tmpdir(), 'dsh-m19-missing-')), 'gone')
+  withEnv(isolatedEnv(), () => {
+    const result = probeKernelArchive({
+      dshHome: join(homedir(), '.dsh'),
+      discovery: { platform: 'win32', installLocations: [missing], executables: [] },
+    })
+    assert.equal(result.probe.state, 'absent')
+    assert.equal(result.probe.path, null)
+  })
+})
+
+test('M19-N6: a discovered archive that is present but broken is unreadable, not absent', () => {
+  const { install, asarPath } = installWithAsar('0.2.0-rc.2')
+  writeFileSync(asarPath, buildDesktopImage('0.2.0-rc.2').subarray(0, 20))
+  withEnv(isolatedEnv(), () => {
+    const result = probeKernelArchive({
+      dshHome: join(homedir(), '.dsh'),
+      discovery: { platform: 'win32', installLocations: [install], executables: [] },
+    })
+    assert.equal(result.probe.state, 'unreadable')
+    assert.equal(result.probe.path, asarPath)
+  })
+})
+
+test('M19-N7: a fixture home neither reads the registry nor runs where', () => {
+  const { install } = installWithAsar('0.2.0-rc.2')
+  const fixtureHome = mkdtempSync(join(tmpdir(), 'dsh-m19-fixture-'))
+  let fired = false
+  withEnv(isolatedEnv(), () => {
+    const result = probeKernelArchive({
+      dshHome: fixtureHome,
+      discovery: {
+        platform: 'win32',
+        installLocations: [install],
+        executables: [],
+        onDefaultDiscovery: () => {
+          fired = true
+        },
+      },
+    })
+    assert.equal(fired, false)
+    assert.equal(result.probe.state, 'absent')
+    assert.equal(result.probe.path, null)
+  })
+})
+
+test('M19-C6: a non-Windows platform discovers nothing', () => {
+  const { install } = installWithAsar('0.2.0-rc.2')
+  let fired = false
+  withEnv(isolatedEnv(), () => {
+    const result = probeKernelArchive({
+      dshHome: join(homedir(), '.dsh'),
+      discovery: {
+        platform: 'linux',
+        installLocations: [install],
+        executables: [],
+        onDefaultDiscovery: () => {
+          fired = true
+        },
+      },
+    })
+    assert.equal(fired, false)
+    assert.equal(result.probe.state, 'absent')
+  })
+})
+
+test('M19 registry: only entries whose DisplayName says DeepSeek Harness are used', () => {
+  const output = [
+    'HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\A',
+    '    DisplayName    REG_SZ    DeepSeek Harness',
+    '    InstallLocation    REG_SZ    E:\\deepseekharness',
+    '',
+    'HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\B',
+    '    DisplayName    REG_SZ    Something Else',
+    '    InstallLocation    REG_SZ    C:\\other',
+  ].join('\r\n')
+  assert.deepEqual(parseUninstallEntries(output), ['E:\\deepseekharness'])
+})
+
+test('M19 registry: DisplayIcon is cleaned of quotes and its icon index', () => {
+  const output = [
+    'HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\A',
+    '    DisplayName    REG_SZ    DeepSeek Harness',
+    '    DisplayIcon    REG_SZ    "E:\\deepseekharness\\app.exe",0',
+  ].join('\n')
+  assert.deepEqual(parseUninstallEntries(output), ['E:\\deepseekharness'])
 })

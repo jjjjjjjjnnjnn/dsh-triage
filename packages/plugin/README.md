@@ -6,7 +6,7 @@
 
 [![npm version](https://img.shields.io/npm/v/dsh-triage.svg)](https://www.npmjs.com/package/dsh-triage)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![tests: 1016 passed](https://img.shields.io/badge/tests-1016%20passed-success.svg)](https://github.com/jjjjjjjjnnjnn/dsh-triage/blob/main/scripts/gate.mjs)
+[![tests: 1026 passed](https://img.shields.io/badge/tests-1026%20passed-success.svg)](https://github.com/jjjjjjjjnnjnn/dsh-triage/blob/main/scripts/gate.mjs)
 
 ```bash
 npm i -g dsh-triage
@@ -105,6 +105,14 @@ dsh-triage serve                      # 本地 Web 面板
 | `--enable` / `--disable` | `outcomes` 打开 / 关闭本地回流存储 |
 | `--purge` | `outcomes` 删除本工具存过的记录与目录 |
 | `--status` | `outcomes` 现有记录条数（默认行为） |
+
+### 环境变量
+
+| 变量 | 说明 |
+|---|---|
+| `DSH_HOME` | 覆盖默认的 `~/.dsh`（与 `--dsh-home` 等价） |
+| `DSH_TRIAGE_LOCALE` | 输出语言，`en` / `zh`（与 `--locale` 等价） |
+| `DSH_TRIAGE_ASAR` | 桌面版装在**非默认位置**时，指向它的 `resources/app.asar`（只读，不安装任何东西）。默认只探测 `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` 与 `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`；自定义安装路径的自动发现尚未实现，所以这是当前的手动后备。 |
 
 ---
 
