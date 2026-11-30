@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "stand": "R132 (2026-11-30)",
+  "stand": "R133 (2026-11-30)",
   "rule": "每一步有产出的改动完成后，必须①四轴审核（正确性/可复现/合规许可/SSOT 一致）+ 对抗性反例，②真跑一次并落可重算的产物。由 scripts/gate_step_review.mjs 重算 sha256；禁事后补写。",
   "axes": [
     "correctness",
@@ -18237,6 +18237,141 @@
         "licence": "PASS：只改本仓文档与版本字段；没有发布、没有写第三方系统、没有复制他人正文。",
         "ssot": "PASS：listing 产物落在 data/results/ 并带 .sha256；规模行与 Stand 的最终数字在收口步统一复算。",
         "adversary": "反例：把「文档写了 0.3.14」读成「已经发布」——此时 registry 仍是 0.3.13，preflight 尚未运行；发布是下一步。"
+      }
+    },
+    {
+      "id": "R133-S4",
+      "batch": "R133",
+      "step": "发布四包 0.3.14，并取 19 项 registry 取证（首份即为绿）",
+      "changed": [
+        "data/results/publish-2026-11-30T13-19-32.216Z.json",
+        "data/results/publish-2026-11-30T13-19-32.216Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "pnpm -r publish --no-git-checks ; node scripts/record_publish.mjs",
+        "outcome": "四包 @dsh-triage/core / probe / signals + dsh-triage 0.3.14 发布成功；record_publish 19/19：四包 latest=0.3.14、dist-tags 一致、匿名安装 exit 0、CLI 16 命令、import 6 导出、client.js 39911B；registry-visibility 等了 168370ms 才看到版本。",
+        "artifact": "data/results/publish-2026-11-30T13-19-32.216Z.json",
+        "sha256": "0247cf72b0f8d5c356d6e9021e33f4e03e2c20eecf5a9ce476d54521218997dd"
+      },
+      "review": {
+        "correctness": "PASS：19 项从 registry 独立读（packument / tarball / dist-tags）+ 空 userconfig 匿名安装 + CLI + import + client bundle；四包 latest 全部 0.3.14。",
+        "reproducibility": "PASS：record_publish 可重放；产物带 produced_by / generated_at / .sha256；匿名安装用独立 scratch 目录、跑完即删。",
+        "licence": "PASS：只发布本仓 MIT 代码；没有把第三方代码打进 tarball；--no-git-checks 是因为容器仓 dsh-remedy 有未提交改动。",
+        "ssot": "PASS：publish-2026-11-30T13-19-32.216Z.json + .sha256 落在 data/results/；紧接着的 usability / public-cut 在后续步骤引用。",
+        "adversary": "反例：把「发布成功」当成「报告者的 E:\\deepseekharness 已修好」——没有，默认发现只在构造/注入与解析层验证，报告者读数仍 unmeasured。"
+      }
+    },
+    {
+      "id": "R133-S5",
+      "batch": "R133",
+      "step": "在已发布的 0.3.14 上真跑陌生人四条命令",
+      "changed": [
+        "data/results/usability-2026-11-30T13-22-31.947Z.json",
+        "data/results/usability-2026-11-30T13-22-31.947Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/record_usability_smoke.mjs --stamp 2026-11-30T13:22:31.947Z",
+        "outcome": "6/6：匿名安装 dsh-triage@0.3.14 exit 0；dist/cli.js 存在；--help / 无参 status / audit / upgrade --to next --card 全部 exit 0；status 与 audit 读作 dsh 0.2.2-rc.5 (kernel-asar)。",
+        "artifact": "data/results/usability-2026-11-30T13-22-31.947Z.json",
+        "sha256": "e4afbade96d6559864c7301c176b10cc1119c4abefe4bbb1f0bb1a42365cdfc9"
+      },
+      "review": {
+        "correctness": "PASS：四条命令的退出码与输出形状逐条断言；运行时标签来自已安装 CLI 实读 asar，不是照抄交接文档。",
+        "reproducibility": "PASS：脚本用空 userconfig 从 registry 匿名安装并现跑；产物带 produced_by / generated_at / .sha256；同一 stamp 重跑会拒绝覆盖。",
+        "licence": "PASS：只从公开 registry 取本仓发布的包；临时工程在 %TEMP% 且跑完即删；没有写真实 profile。",
+        "ssot": "PASS：usability-2026-11-30T13-22-31.947Z.json + .sha256 落在 data/results/。",
+        "adversary": "反例：把 6/6 读成「升级安全」——这一步只验四条命令能跑、输出形状对；卡片里的四桶描述的是这台机器的默认 profile，不是读者的组合，也不是运行期实测。"
+      }
+    },
+    {
+      "id": "R133-S6",
+      "batch": "R133",
+      "step": "切公开仓之前先读一次现状，把 behind 6 落成带哈希的读数",
+      "changed": [
+        "data/results/public-cut-2026-11-30T13-22-46.931Z.json",
+        "data/results/public-cut-2026-11-30T13-22-46.931Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/record_public_cut.mjs",
+        "outcome": "behind 6：public d78b9c1 是容器 fb33c37 的切面，而 HEAD 已到 e35ccaf；trees-equal false。切前读数按惯例保留，不删。",
+        "artifact": "data/results/public-cut-2026-11-30T13-22-46.931Z.json",
+        "sha256": "d88766dc18bb1b22d8af4a2762a7a4aa6e912ce1df31f641062f76ffaf4b27ed"
+      },
+      "review": {
+        "correctness": "PASS：behind 由容器 HEAD:dsh-triage 与 origin/main 的提交差现算；脚本明确写「Nothing is wrong with the public repo; it is simply older」。",
+        "reproducibility": "PASS：同一命令可重放；产物带 produced_by / generated_at / .sha256，记录 container head / public head / subtree tree。",
+        "licence": "PASS：只读本仓两棵 git 树；没有写第三方系统、没有 force push。",
+        "ssot": "PASS：public-cut-2026-11-30T13-22-46.931Z.json + .sha256 落在 data/results/；作为切前读数保留。",
+        "adversary": "反例：把 behind 6 读成「切错了」——切面按定义比「装着这份文档的提交」早一步，behind 非零是构造；不要为了归零反复切。"
+      }
+    },
+    {
+      "id": "R133-S7",
+      "batch": "R133",
+      "step": "把含 0.3.14 的 dsh-triage 子树快进切到公开仓，并复读它是同一棵树",
+      "changed": [
+        "data/results/public-cut-2026-11-30T13-23-16.613Z.json",
+        "data/results/public-cut-2026-11-30T13-23-16.613Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "git rev-parse HEAD:dsh-triage ; git commit-tree <tree> -p origin/main -m \"chore: sync dsh-triage at 0.3.14 (R133)\" ; git push origin <new>:refs/heads/main ; git fetch origin ; node scripts/record_public_cut.mjs --stamp 2026-11-30T13:23:16.613Z",
+        "outcome": "快进 d78b9c1..1e1e767，零 force push；切后 in-sync / trees-equal true / cut at e35ccaf / behind 0。公开仓现在带着 0.3.14 的源码、CHANGELOG、M19 spec 与发版取证。",
+        "artifact": "data/results/public-cut-2026-11-30T13-23-16.613Z.json",
+        "sha256": "398d4554362921fed1df96bd2b84cd7613b0c1d17ba7d98a6007d7c43814249d"
+      },
+      "review": {
+        "correctness": "PASS：子树取自 HEAD:dsh-triage（030066b），父提交是推送前的 origin/main（d78b9c1），结果为快进；trees-equal true 由两棵 tree 的 sha 比出。",
+        "reproducibility": "PASS：record_public_cut 由容器提交与公开仓父提交重算；behind 0 是这一刻读数，不是承诺。",
+        "licence": "PASS：只切 dsh-triage/ 子树；容器里 dsh-remedy 的未提交改动未参与、未推送。",
+        "ssot": "PASS：public-cut-2026-11-30T13-23-16.613Z.json + .sha256 落在 data/results/。",
+        "adversary": "反例：这条记录一提交，公开仓又落后一个提交（切面装不下自己）。behind 在两次切之间非零是构造，不为归零再切。"
+      }
+    },
+    {
+      "id": "R133-S8",
+      "batch": "R133",
+      "step": "最终门禁基线：10 门全绿并记录（收口前）",
+      "changed": [
+        "data/results/gates-2026-11-30T13-24-24.865Z.json",
+        "data/results/gates-2026-11-30T13-24-24.865Z.json.sha256"
+      ],
+      "real_test": {
+        "command": "node scripts/gate.mjs --record --stamp 2026-11-30T13:24:24.865Z",
+        "outcome": "10 门全绿：admission-parity / verdict-contract / ssot / governance / namespace / release / release-pack / inventory-contract / step-review / clean-home 全部 PASS。",
+        "artifact": "data/results/gates-2026-11-30T13-24-24.865Z.json",
+        "sha256": "75461d303efd49d80cbc79a876f9c185d5db01afa99c29174670441c528ea67f"
+      },
+      "review": {
+        "correctness": "PASS：门禁在 0.3.14 发布后、M19 实现与台账落盘之后运行；step-review 复算了本轮所有新增产物的 sha256，无 orphan。",
+        "reproducibility": "PASS：同一命令与同一 stamp 可复算；产物带 produced_by / generated_at / .sha256。",
+        "licence": "PASS：只读本仓文件与已发布包，不写第三方系统。",
+        "ssot": "PASS：gates-2026-11-30T13-24-24.865Z.json + .sha256 落在 data/results/；规模行在本步之后按最终产物数复算。",
+        "adversary": "反例：把「10 门绿」当成「负对照也绿」——负对照是另一份产物，下一步单独记录；两者不能互相替代。"
+      }
+    },
+    {
+      "id": "R133-S9",
+      "batch": "R133",
+      "step": "收口：交接文档 R133 批次行、规模行复算、最终 verify 与交接快照",
+      "changed": [
+        "data/results/gates-mutate-2026-11-30T13-25-01.486Z.json",
+        "data/results/gates-mutate-2026-11-30T13-25-01.486Z.json.sha256",
+        "docs/HANDOFF.md",
+        "docs/OPERATIONS.md",
+        "audit/step_reviews.json"
+      ],
+      "real_test": {
+        "command": "node scripts/gate.mjs --mutate --record --stamp 2026-11-30T13:25:01.486Z ; pnpm run verify ; node scripts/handover_check.mjs",
+        "outcome": "负对照 10/10 CAUGHT；最终 verify 1026 测试 / 10 门全绿；handover_check 10/10；HANDOFF §2 加入 R133 并把 R123 逐字节归档，规模行 1026 / 699 / 752 / 80。",
+        "artifact": "data/results/gates-mutate-2026-11-30T13-25-01.486Z.json",
+        "sha256": "06a858ba4bf36ec6711a725269590f9ee3fbe2ad2c16e1ed5e1222e414ad4cfc"
+      },
+      "review": {
+        "correctness": "PASS：R133 批次行写的是本轮真实读数（M19 实现、18/18、38/38、0.3.14、19/19、6/6、公开仓 in-sync）；R123 行按原字节归档并双向验证。",
+        "reproducibility": "PASS：手写规模行由 handoff-scale-line 测试从磁盘复算；handover_check 重算十项；快照带 .sha256。",
+        "licence": "PASS：只改本仓文档与台账；没有发帖、没有写第三方系统。",
+        "ssot": "PASS：699 份产物 / 752 步 / 80 条盲区由磁盘实算；gates-mutate 产物 + .sha256 落在 data/results/。",
+        "adversary": "反例：把「1026 测试通过」读成「报告者的自定义安装已验证」——没有；E:\\deepseekharness 的默认读数仍是 unmeasured，BS-79 仍是 partially closed。"
       }
     }
   ]

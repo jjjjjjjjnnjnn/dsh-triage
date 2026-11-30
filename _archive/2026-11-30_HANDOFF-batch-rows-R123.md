@@ -1,0 +1,6 @@
+# HANDOFF §2 批次行归档：R123
+
+> **逐行原文，未改一字**：用脚本从 docs/HANDOFF.md 的表格里按行取原字节（不是重打）。
+> 归档理由：入口只保留最近十轮；R133 加进来之后，R123 出界。
+
+| **0.3.11 在 rc.5 上的回归 smoke + 总线副本对齐（R123，2026-11-20）** | **维护/交付轮：上游两个 tag 仍是 0.2.2-rc.5，D5 已判 `fail`，按 D-3 维护模式只做回归与文档对齐（判据/阈值一字未动）**。① **为什么补**：上一份 `usability-2026-11-17T12-16-21.062Z.json` 是 0.3.11 但跑在 `0.2.2-rc.3` 上；R121 之后本机已升 `0.2.2-rc.5`，缺一份「当前运行时上的已发布包」读数。② **真跑**：`record_usability_smoke.mjs --stamp 2026-11-20T09:36:06.715Z` → **6/6**（匿名装 `dsh-triage@0.3.11` exit 0、`dist/cli.js` 存在、`--help` / 无参 `status` / `audit` / `upgrade --to next --card` 四条都 exit 0；`status` 与 `audit` 读作 `dsh 0.2.2-rc.5 (kernel-asar)`，卡片带声明层边界与四桶）→ `data/results/usability-2026-11-20T09-36-06.715Z.json` + `.sha256`（`ecacbb0a3f25…`）。③ **一处人读副本与总线不一致**：`docs/distribution/promotion.md` §3 原写「X / Reddit / HN / V2EX ⏸ 未用」，而知识库总线台账有 **2026-11-19T18:10Z 的 r/DeepSeekHarness 答问**（`pst-2026-11-19-024`，`visible`，无链接、未求赞，`post_json` 读回 `removed_by_category` 为空）；按单一入口规则「不一致以总线为准，回来改人读副本」，只改这一页并把 §4 合计从 11 条改成 12 条 —— 本仓仍是 copy 通道审计副本，不是第二份状态机。④ **复算**：`check_listing --tests 1011` **17/17**（`listing-2026-11-20T09-36-43.314Z.json`，`effb2997965d…`）、`handover_check` **10/10**、`pnpm run verify` **1011 测试 / 10 门**、`gate.mjs --mutate` **10/10**。⑤ **没有做**：不催 `#13730` / `#140`、不重发 dev.to、不提前跑 11-24 的周度流量、不碰 `BS-76`（读 patch 层是判据轮，未签字）。**判据/阈值一字未动**；**1011 测试 / 10 门 / 10-10** |
