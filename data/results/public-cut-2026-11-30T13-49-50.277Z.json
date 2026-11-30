@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "produced_by": "scripts/record_public_cut.mjs",
+  "generated_at": "2026-11-30T13:49:50.277Z",
+  "question": "is the public repository exactly the container's subtree, re-rooted?",
+  "container": {
+    "branch": "main",
+    "prefix": "dsh-triage",
+    "head": "53ad76b989f661b4c371145ce3985f9ad101a9a4",
+    "subtree_tree": "7a7205095a634920315869c5db300e67e443b5f2",
+    "root_tree": "2b39d46cfd75a2e40b203d66a5e2dda7055ca0e4",
+    "commits_touching_subtree": 167
+  },
+  "public": {
+    "remote": "origin",
+    "ref": "main",
+    "head": "9ccb605aa712c8c28e994a69d22ccccb031c66a6",
+    "tree": "7a7205095a634920315869c5db300e67e443b5f2"
+  },
+  "comparison": {
+    "trees_equal": true,
+    "public_equals_container_root": false,
+    "matching_container_commit": "53ad76b989f661b4c371145ce3985f9ad101a9a4",
+    "commits_behind": 0
+  },
+  "status": "in-sync",
+  "problems": [],
+  "limits": [
+    "a tree comparison says nothing about history: a force-push to a rewritten commit with the same content looks identical here",
+    "it cannot see commits the public repository has and the container does not (the public repo is cut from it, never merged back)",
+    "it is a statement about the moment the ref was last fetched on this machine, not about what GitHub serves now"
+  ]
+}

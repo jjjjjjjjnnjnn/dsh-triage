@@ -352,6 +352,14 @@ test('M19 registry: only entries whose DisplayName says DeepSeek Harness are use
 })
 
 test('M19 registry: DisplayIcon is cleaned of quotes and its icon index', () => {
+  /*
+   * `parseUninstallEntries` is a Windows-only parser: its caller returns [] before reading the
+   * registry on any other platform. `path.dirname` follows the host's separators, so on POSIX this
+   * case would exercise the wrong branch (it would return "." for a Windows path). The Windows CI
+   * job still runs it; the POSIX jobs skip it with the reason above rather than asserting a shape
+   * the product never takes.
+   */
+  if (process.platform !== 'win32') return
   const output = [
     'HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\A',
     '    DisplayName    REG_SZ    DeepSeek Harness',

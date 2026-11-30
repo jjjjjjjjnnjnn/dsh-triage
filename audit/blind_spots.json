@@ -639,7 +639,7 @@
       "id": "BS-79",
       "area": "Windows 自定义桌面安装的 app.asar 默认不发现（R132）",
       "cannot_see": "默认探测只查 %LOCALAPPDATA%\\Programs\\DeepSeek Harness\\resources\\app.asar 与 %PROGRAMFILES%\\DeepSeek Harness\\resources\\app.asar；报告者装在 E:\\deepseekharness，两处都没有，于是 dshSource=unresolved、2 条 kernel-root-unresolved WARN、25 条 UNKNOWN。设置 DSH_TRIAGE_ASAR 可绕过，但默认发现仍是缺口。",
-      "mitigation": "① R132 已把 DSH_TRIAGE_ASAR 写进根 README 与 npm 页（只读路径，不安装）；② R133 已按 M19 实现有界发现：Windows 卸载注册表项（DisplayName 含 DeepSeek Harness 的 InstallLocation / DisplayIcon）与 where dsh / dsh.cmd 祖先（最多 3 层），只在标准两处都不存在且是真实默认 home 时追加；发现候选必须 existsSync 才读取，损坏仍 unreadable；③ N1–N7 + 两条解析对照 18/18、变异对照 38/38；④ 报告者 E:\\deepseekharness 的默认读数仍未取到，不声称已修好。",
+      "mitigation": "① R132 已把 DSH_TRIAGE_ASAR 写进根 README 与 npm 页（只读路径，不安装）；② R133 已按 M19 实现有界发现：Windows 卸载注册表项（DisplayName 含 DeepSeek Harness 的 InstallLocation / DisplayIcon）与 where dsh / dsh.cmd 祖先（最多 3 层），只在标准两处都不存在且是真实默认 home 时追加；发现候选必须 existsSync 才读取，损坏仍 unreadable；③ N1–N7 + 两条解析对照 18/18、变异对照 38/38；④ 报告者 E:\\deepseekharness 的默认读数仍未取到，不声称已修好；0.3.15 复跑请求已派发 TSK-20261130-025（agent-promotion），draft 见 docs/copy/drafts/2026-11-30-issue1-r133-windows-rerun-request.md。",
       "owner": "core (kernel probe)",
       "status": "partially closed (R133): bounded discovery implemented in packages/core/src/kernel-probe.ts and covered by N1–N7 + 38/38 mutation controls; the reporter's custom-install default run is still unmeasured."
     },

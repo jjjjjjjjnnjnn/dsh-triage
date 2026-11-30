@@ -18525,6 +18525,79 @@
         "ssot": "PASS：usability-2026-11-30T13-45-04.467Z.json + .sha256 落在 data/results/。",
         "adversary": "反例：把 6/6 读成「报告者的自定义安装已验证」——没有；E:\\deepseekharness 的默认读数仍 unmeasured。"
       }
+    },
+    {
+      "id": "R133-S16",
+      "batch": "R133",
+      "step": "把含 0.3.15、两份红产物与修正后 npm 页的子树快进切到公开仓",
+      "changed": [
+        "data/results/public-cut-2026-11-30T13-49-50.277Z.json",
+        "data/results/public-cut-2026-11-30T13-49-50.277Z.json.sha256",
+        "docs/HANDOFF.md",
+        "docs/OPERATIONS.md",
+        "audit/step_reviews.json"
+      ],
+      "real_test": {
+        "command": "git rev-parse HEAD:dsh-triage ; git commit-tree <tree> -p origin/main -m \"chore: sync dsh-triage at 0.3.15 (R133 final)\" ; git push origin <new>:refs/heads/main ; git fetch origin ; node scripts/record_public_cut.mjs --stamp 2026-11-30T13:49:50.277Z",
+        "outcome": "快进 fa5a990..9ccb605，零 force push；切后 in-sync / trees-equal true / cut at 53ad76b / behind 0。公开仓现在包含 0.3.15 的版本字段、修正后的三份 README、publish/usability 证据与 0.3.15 快照。",
+        "artifact": "data/results/public-cut-2026-11-30T13-49-50.277Z.json",
+        "sha256": "a4ed3f71e3bcf2b8123051b2b37151086478ebce857cd75a23e5c84baf39c9ef"
+      },
+      "review": {
+        "correctness": "PASS：子树取自 53ad76b:dsh-triage（7a72050），父提交是推送前的 origin/main（fa5a990），结果为快进；trees-equal true 由两棵 tree 的 sha 比出。",
+        "reproducibility": "PASS：record_public_cut 由容器提交与公开仓父提交重算；behind 0 是这一刻读数，不是承诺。",
+        "licence": "PASS：只切 dsh-triage/ 子树；容器里 dsh-remedy 的未提交改动未参与、未推送。",
+        "ssot": "PASS：public-cut-2026-11-30T13-49-50.277Z.json + .sha256 落在 data/results/。",
+        "adversary": "反例：这条记录与 S17 一提交，公开仓又落后（切面装不下自己的账）；不为了 behind 0 再切。"
+      }
+    },
+    {
+      "id": "R133-S17",
+      "batch": "R133",
+      "step": "最终校准与收口：706 产物 / 760 步，verify + mutate + handover_check",
+      "changed": [
+        "docs/HANDOFF.md",
+        "docs/OPERATIONS.md",
+        "audit/step_reviews.json"
+      ],
+      "real_test": {
+        "command": "pnpm run verify ; node scripts/gate.mjs --mutate ; node scripts/handover_check.mjs",
+        "outcome": "1026 测试 / 10 门 ALL GREEN；负对照 10/10 CAUGHT；handover_check 10/10；规模行 706 产物 / 760 步 / 80 盲区；npm latest = 0.3.15。",
+        "artifact": "data/results/public-cut-2026-11-30T13-49-50.277Z.json",
+        "sha256": "a4ed3f71e3bcf2b8123051b2b37151086478ebce857cd75a23e5c84baf39c9ef"
+      },
+      "review": {
+        "correctness": "PASS：最终数字由 handoff-scale-line 测试与 handover_check 从磁盘复算；0.3.15 的 npm latest 与仓内 manifest 一致。",
+        "reproducibility": "PASS：同一条 verify / mutate / handover_check 可重放；快照 snapshot-0.3.15-handoff-R133-final.json 带 .sha256。",
+        "licence": "PASS：只改本仓文档与台账；没有发帖、没有写第三方系统。",
+        "ssot": "PASS：706 份产物 / 760 步 / 80 条盲区由磁盘实算；规模行与 OPERATIONS 同步。",
+        "adversary": "反例：把「1026 测试通过」读成「报告者机器已验证」——没有；E:\\deepseekharness 仍 unmeasured，BS-79 仍 partially closed。"
+      }
+    },
+    {
+      "id": "R133-S18",
+      "batch": "R133",
+      "step": "issue #1 复跑请求：事实包 + 草稿 + 派发 agent-promotion（TSK-20261130-025）",
+      "changed": [
+        "docs/copy/facts/2026-11-30-issue1-r133-windows-rerun-request.md",
+        "docs/copy/drafts/2026-11-30-issue1-r133-windows-rerun-request.md",
+        "audit/blind_spots.json",
+        "docs/HANDOFF.md",
+        "docs/distribution/promotion.md"
+      ],
+      "real_test": {
+        "command": "node --test tests/governance/copy-channel.test.ts ; kb triage ; kb promo status",
+        "outcome": "copy-channel 3/3（事实包引用产物存在且带 sha256，草稿有 facts 指针 + paste 块 + 边界句）；TSK-20261130-025 已派发 agent-promotion；总线版本 0.3.15；本仓没有直接回帖。",
+        "artifact": "data/results/listing-2026-11-30T13-35-24.818Z.json",
+        "sha256": "6288e74eb488bd844d6e1791a9d10dfb3240f69d7a31ea92426251f07e02fdcd"
+      },
+      "review": {
+        "correctness": "PASS：事实包写清 0.3.14 实现了什么、0.3.15 只改文档、报告者机器仍未验；草稿只请他复跑并贴两段读数，没有声称已修好。",
+        "reproducibility": "PASS：事实包的四个产物都存在且带 .sha256；copy-channel 测试可重跑；总线任务与 draft 路径可读回。",
+        "licence": "PASS：只改本仓文案与知识库任务；没有发帖、没有复制第三方正文。",
+        "ssot": "PASS：事实包引用的 listing / publish / usability / mutation 都在 data/results/；步骤计数更新为 761。",
+        "adversary": "反例：把「已派发任务」读成「报告者已复跑」——没有；读数回来前 BS-79 仍是 partially closed。"
+      }
     }
   ]
 }

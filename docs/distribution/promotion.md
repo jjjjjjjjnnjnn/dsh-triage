@@ -61,7 +61,7 @@
 | dsh-pluginmarket | 🟨 PR **#9368** open | 等维护者；不催 |
 | walkinglabs（`#140`） | 🟨 open、零 review | **不再 ping** |
 | npm | ✅ `latest=0.3.15` | npm 页 README = 仓内 `packages/plugin/README.md` |
-| GitHub issue #1 | ✅ 2026-11-29T18:33:22Z · [comment 7260575663](https://github.com/jjjjjjjjnnjnn/dsh-triage/issues/1#issuecomment-7260575663) | 维护者回复（HUMAN 明确授权 agent 直接发）；`outreach.json` + 总线台账 `pst-2026-11-29-003`；**不计入 D5** |
+| GitHub issue #1 | ✅ 2026-11-29T18:33:22Z · [comment 7260575663](https://github.com/jjjjjjjjnnjnn/dsh-triage/issues/1#issuecomment-7260575663) | 维护者回复（HUMAN 明确授权 agent 直接发）；`outreach.json` + 总线台账 `pst-2026-11-29-003`；最新回复 `7278881744`（2026-11-30T12:45:32Z）；0.3.15 复跑请求 draft 已派发 `TSK-20261130-025`（待 agent-promotion 发）；**不计入 D5** |
 | dev.to | ✅ 1 篇（`19 visitors, 1 star, 1,416 clones`）+ **2 条评论回复**（`3lj78` / `3lj79`） | 两条回复由浏览器发出、无草稿，已登记总线台账；不再补发 |
 | X | ✅ 1 条线程（根帖 + 3 条回复，`2123100339024883727`） | 已发，不再补发；下一次必须记 `/status/<id>` |
 | Reddit | ✅ **1 次答问**（`2026-11-19T18:10Z`，`r/DeepSeekHarness`，[comment](https://www.reddit.com/r/DeepSeekHarness/comments/1xvzrrh/a_good_plugins_for_coding/19svsnh16ksg1/)）：对他人帖的回答，不是新投稿；`post_json` 读回 `removed_by_category` 为空、可见，未放链接、未求赞 | 权威记录是总线台账 `pst-2026-11-19-024`；跨项目 7 天警告对答问不适用，不据此再发新帖 |

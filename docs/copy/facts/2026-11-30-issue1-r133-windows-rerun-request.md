@@ -1,0 +1,25 @@
+# 2026-11-30-issue1-r133-windows-rerun-request · 请报告者复跑 0.3.15 的 Windows 默认发现
+
+- **渠道 / 语言 / 受众**：GitHub issue #1 回复；中文；报告者 `CyrusCCSY`。
+- **帖子状态**：`open`；最后一条是我们的回复 `7278881744`（2026-11-30T12:45:32Z）；报告者尚未回复 0.3.14/0.3.15 的 Windows 默认读数。
+- **产物**（每条都带 `.sha256`）：
+  - `data/results/publish-2026-11-30T13-44-45.711Z.json`（0.3.15 发布取证，19/19）
+  - `data/results/usability-2026-11-30T13-45-04.467Z.json`（0.3.15 匿名安装 6/6）
+  - `data/results/mutation-controls-2026-11-30T13-13-25.229Z.json`（M19 变异 38/38）
+  - `data/results/listing-2026-11-30T13-35-24.818Z.json`（0.3.15 文案 17/17）
+- **本轮已做**：
+  - 0.3.14 实现 M19：Windows 上标准两处都不存在时，从卸载注册表项（`DisplayName` 含 `DeepSeek Harness`）与 `where dsh` / `dsh.cmd` 祖先（≤3 层）自动发现 `resources\app.asar`；显式 `DSH_TRIAGE_ASAR` 仍最优先，标准两处仍最前，仅真实默认 home 触发发现。
+  - 0.3.15 只修正文档：npm 页 `DSH_TRIAGE_ASAR` 那句「自动发现尚未实现」改成「0.3.14 起自动发现；找不到时变量为后备」。
+  - N1–N7 + 2 条解析对照 18/18；变异 38/38；本机真实 `reg query` 只读自检命中 HKCU 标准安装目录。
+- **请报告者复跑（精确命令）**：
+  - 在 `E:\deepseekharness` 的机器上，**不要**设置 `DSH_TRIAGE_ASAR`；
+  - `dsht why --profile desktop`，贴头部 + 2 条 warn 是否还在；
+  - `dsht env --profile desktop --json`，贴 `dshSource` / `kernelProbe.state` / `kernelProbe.path` / `runtimeJsonVersion`；
+  - 可选：`where dsh` / `where dsh.cmd`。
+- **可以说什么**：
+  - 0.3.14 已实现默认发现；0.3.15 只是文档修正。
+  - 报告者的机器上还没验过；这正是这次请求的目的。
+- **不可以说**：
+  - 「Windows 默认发现已修好」——没有他的读数。
+  - 「我们在他的机器上跑过」——没有。
+- **边界句（必须原样进正文）**：`以上是仓内构造/注入与解析层的验证，不是你那台机器的实测；0.3.15 是否修好，需要你的默认读数才能确认。`
