@@ -49,6 +49,7 @@
     "dsh": ">=0.2.0-rc.1 <0.3.0-0"
   },
   "dsh": {
+    "plugin": true,
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
@@ -60,6 +61,30 @@
         "@deepseek-ai/dsh-client-ui-slots",
         "@deepseek-ai/dsh-api-remotes"
       ]
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    },
+    "catalog": {
+      "category": "dev",
+      "summary": {
+        "en": "Attributes why a DeepSeek Harness plugin silently disappeared, judges candidates against your local environment, and keeps an offline, read-only capability ledger.",
+        "zh": "为 DeepSeek Harness 插件提供离线只读预检判定、静默失效归因与能力台账。"
+      },
+      "capabilities": [
+        "upgrade-card",
+        "silent-failure-attribution",
+        "offline-scan"
+      ]
+    },
+    "marketplace": {
+      "profiles": [
+        "desktop",
+        "headless",
+        "web"
+      ],
+      "requiresBuildApproval": false,
+      "manualSteps": false
     }
   },
   "dependencies": {

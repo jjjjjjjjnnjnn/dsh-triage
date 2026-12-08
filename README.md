@@ -283,3 +283,7 @@ data/results/        真实评测 JSON 与 .sha256（SSOT）
 ## 许可
 
 MIT。`@dsh-triage/signals` 带一个 dsh.so 适配器（`packages/signals/src/dshso.ts`），其数据接口遵循 CC BY 4.0，适配器显示该类记录时附署名；**当前索引源与所有默认路径只读 npm registry 元数据**，因此没有界面显示 dsh.so 数据。
+
+## Directory authorization
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
