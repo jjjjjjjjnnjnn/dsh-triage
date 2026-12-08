@@ -7,7 +7,7 @@
 [![npm version](https://img.shields.io/npm/v/dsh-triage.svg)](https://www.npmjs.com/package/dsh-triage)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![node: >=22.19](https://img.shields.io/badge/node-%3E%3D22.19-brightgreen.svg)](https://nodejs.org)
-[![tests: 1026 passed](https://img.shields.io/badge/tests-1026%20passed-success.svg)](scripts/gate.mjs)
+[![tests: 832 passed](https://img.shields.io/badge/tests-832%20passed-success.svg)](scripts/gate.mjs)
 
 [English](#english) | [安全模型](docs/SECURITY.md) | [贡献指南](CONTRIBUTING.md) | [交接说明](docs/HANDOFF.md)
 
@@ -79,7 +79,7 @@ $ dsh-triage upgrade --to latest
 | 发布包在干净环境装得上、四条命令都跑得通 | `data/results/publish-*.json`、`data/results/usability-*.json` |
 | 声明区间 `>=0.2.0-rc.1 <0.3.0-0` 对本机 `0.2.2-rc.5` 实测 **satisfied** | `data/results/audit-2026-11-19T09-25-00.000Z.json` |
 | 上游 Q&A 1545 条里，声明层能答 74 条（4.8%）；`not-relevant` 950 条是**分类器没读到信号**，不等于「与我们无关」 | `data/results/question-coverage-2026-11-02T09-57-53-229Z.json` |
-| 1026 个测试 + 10 道零依赖门禁（含负对照） | `pnpm run verify`、`node scripts/gate.mjs --mutate` |
+| 832 个测试 + 9 道零依赖门禁（含负对照） | `pnpm run verify`、`node scripts/gate.mjs --mutate` |
 
 **没证明什么**：它不是安全审计，不给任何「可以放心运行」的背书；它判的是声明层与已装集合，**不是**把所有插件都跑一遍的全网兼容矩阵；`unknown` 就是未知，不是「大概没事」。
 
@@ -250,7 +250,7 @@ dsh-triage status                     # one-screen summary (also the default)
 - **Isolated probe** — install, boot, HTTP and headless render inside a throwaway `DSH_HOME`, then clean up.
 - **Read-only by default** — analysis writes nothing. Only an explicit `--apply` touches `<profile>/compatibility.json` (`fix`) or `dsh.profile.bundles` (`rescue`), after a backup, with a journal and a byte-exact `--undo`. We do **not** provide security assurances.
 
-**Custom desktop install:** the default probe only looks at `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` and `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`. If DSH lives elsewhere (e.g. `E:\deepseekharness`), set `DSH_TRIAGE_ASAR=<install>\resources\app.asar` before running; it is a read-only path and installs nothing. Automatic discovery of custom install paths is not implemented yet.
+**Custom desktop install:** the default probe checks `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\app.asar` and `%PROGRAMFILES%\DeepSeek Harness\resources\app.asar`; since 0.3.14, on Windows when both standard paths are absent, the probe also checks uninstall registry entries whose `DisplayName` contains "DeepSeek Harness" and up to 3 parent directories above `dsh` / `dsh.cmd` found via `where`. Set `DSH_TRIAGE_ASAR=<install>\resources\app.asar` as the manual fallback — both are read-only and install nothing.
 
 Install the settings-tab panel instead (same data as the CLI):
 
@@ -269,7 +269,7 @@ packages/core/       判断引擎：准入语义、环境指纹、能力台账�
 packages/signals/    信号适配器：npm registry、本机外部证据
 packages/probe/      隔离实测：沙盒计划、执行器、无头浏览器 CDP 渲染判定
 packages/plugin/     分发入口：CLI、DSH 设置页面板、Agent 工具
-scripts/             10 道零外部依赖门禁与自动化取证
+scripts/             9 道零外部依赖门禁与自动化取证
 data/gold/           人工签署的准入金标
 data/results/        真实评测 JSON 与 .sha256（SSOT）
 ```

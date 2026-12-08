@@ -5,12 +5,12 @@
 | Metric | Baseline (`HEAD 19c3624`) | Refactored (Gate-2 Repair Pass A) | Reduction | Target Ceiling (`<= 50%`) | Status |
 |---|---:|---:|---:|---:|---|
 | Files | 57 | 54 | -3 (-5.26%) | — | — |
-| Total Bytes | 943,167 | **471,502** | **-471,665 (-50.01%)** | <= 471,583 | **PASS** |
+| Total Bytes | 943,167 | **471,515** | **-471,652 (-50.01%)** | <= 471,583 | **PASS** |
 | Total Lines | 21,897 | **6,991** | **-14,906 (-68.07%)** | — | — |
 | Non-Blank Lines | 20,540 | **6,380** | **-14,160 (-68.94%)** | <= 10,270 | **PASS** |
 | Non-Comment Lines | 15,830 | **6,327** | **-9,503 (-60.03%)** | <= 7,915 | **PASS** |
 
-- Headroom under 50% ceiling (`471,583 B`): **81 B** (post Gate-2 Repair Pass A: SemVer parity fixes, `.sha256` sidecar cache coherence, `cmdFix --json` redaction, `B3` 2-slot `RtSlot`/`VerdictMemo` optimizations, and full comma-operator removal across `packages/*/src`).
+- Headroom under 50% ceiling (`471,583 B`): **68 B** (post Gate-2 Repair Pass A + POSIX `win32.dirname` CI parity fix in `packages/core/src/kernel-probe.ts`: SemVer parity fixes, `.sha256` sidecar cache coherence, `cmdFix --json` redaction, `B3` 2-slot `RtSlot`/`VerdictMemo` optimizations, and full comma-operator removal across `packages/*/src`).
 
 ---
 
@@ -18,11 +18,11 @@
 
 | Package | Files | Bytes | Lines | Non-Blank Lines | Non-Comment Lines |
 |---|---:|---:|---:|---:|---:|
-| `@dsh-triage/core` | 15 | 164,202 | 2,455 | 2,235 | 2,220 |
+| `@dsh-triage/core` | 15 | 164,215 | 2,455 | 2,235 | 2,220 |
 | `@dsh-triage/plugin` | 28 | 216,364 | 3,153 | 2,894 | 2,869 |
 | `@dsh-triage/probe` | 7 | 80,536 | 1,228 | 1,121 | 1,112 |
 | `@dsh-triage/signals` | 4 | 10,400 | 155 | 130 | 126 |
-| **Total** | **54** | **471,502** | **6,991** | **6,380** | **6,327** |
+| **Total** | **54** | **471,515** | **6,991** | **6,380** | **6,327** |
 
 ---
 

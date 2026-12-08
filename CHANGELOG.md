@@ -6,6 +6,35 @@ All notable public changes to `dsh-triage`. The project's internal round log liv
 Versions follow semver. `0.x` means the CLI flags and the verdict contract can still change;
 when they do, the change is written here with the reason, not just the diff.
 
+## [0.4.0] — 2026-12-08
+
+> **Overhaul release across all four packages** (`@dsh-triage/core`, `@dsh-triage/signals`,
+> `@dsh-triage/probe`, `dsh-triage`). The read-only default and explicit `--apply` write boundary
+> (`fix` → `<profile>/compatibility.json`, `rescue` → `dsh.profile.bundles`) remain unchanged.
+
+- **Hot-path performance refactoring**: Replaced full-file ASAR reads with coalesced slices and
+  immediately closed `fd` in `openAsarHeader`, added single-pass `PackageTreeIndex`, fast-path
+  admission evaluation, and a strict block-YAML scanner (`docs/reports/perf-benchmark.md`):
+  `195.64x` speedup on `B1_asar_213mb_cold`, `25.98x` on `B2_profile_250pkg_audit`, `33.64x` on
+  `B3_admission_1000units_cold`, `35.17x` on `B5_yaml_500rows`, and `14.46x` 5-workload cold
+  geometric mean.
+- **Source consolidation (`-50.01%` bytes)**: Reduced non-`dist` package source from `943,167 B`
+  (`57` files, `20,540` non-blank lines) to `471,515 B` (`54` files, `6,380` non-blank lines) with
+  zero `any`, zero `@ts-ignore`/`@ts-expect-error`, and zero `localeCompare` calls
+  (`docs/reports/codebase-reduction.md`).
+- **Invariant hardening & property tests**: Mapped all `44` historical defects (`BUG-001`..`BUG-044`)
+  1:1 to property tests (`tests/property/`), verified `18` implicit invariants (`INV-01`..`INV-18`),
+  and fixed all witnessed counterexamples (`Object.create(null)` & non-string `peerDependencies`
+  guards `INV-01`, probe runtime/cleanup remediations `INV-03`, `unknown > go` `conclusionRank`
+  `INV-04`, negative/0-byte ASAR offset bounds `INV-07`, separator-agnostic `redactText` &
+  `cmdFix --json` redaction `INV-09`, calendar-rollover timestamps, and CRLF/control-char `Host`
+  header rejection `INV-12`).
+- **Governance mechanization & workspace hygiene**: Moved static invariants into
+  `tests/governance/static-invariants.test.ts` and `scripts/check_integrity.mjs`, retired
+  obsolete campaign docs/scripts after an 18-run blinded ablation
+  (`docs/reports/ablation-scorecard.md`), and aligned the suite at **832 tests / 9 zero-dep gates**
+  (all 9 catching `--mutate`).
+
 ## [0.3.15] — 2026-11-30
 
 > **Documentation only.** No file under `packages/*/src` changed: the runtime bytes are identical to

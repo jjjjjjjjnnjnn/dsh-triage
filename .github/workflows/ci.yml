@@ -28,6 +28,7 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm run test
       - run: pnpm run gate
+      - run: node scripts/check_integrity.mjs
 
   # Windows is the primary developer platform for this project; path handling and
   # `.gitignore`/line-ending bugs only show up here (see docs/HANDOFF.md pitfalls).
@@ -48,6 +49,7 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm run test
       - run: pnpm run gate
+      - run: node scripts/check_integrity.mjs
 
   # R16: the render check (T-302) was only ever measured on Windows. GitHub's ubuntu
   # runners ship Google Chrome, so the detector is proven on Linux too — and a runner image

@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, resolve, win32 } from 'node:path'
 import { asarReadManifest, openKernelAsar } from './asar.js'
 import { parseJson } from './result.js'
 import type { KernelProbe } from './types.js'
@@ -38,7 +38,7 @@ export function parseUninstallEntries(output: S): S[] {
   let dn: S | null = null, il: S | null = null, di: S | null = null
   const flush = (): void => {
     if (dn === null || !/deepseek harness/i.test(dn)) return
-    const dir = il !== null ? stripQuotes(il) : di !== null ? dirname(stripIcon(di)) : ''
+    const dir = il !== null ? stripQuotes(il) : di !== null ? win32.dirname(stripIcon(di)) : ''
     if (dir !== '') locs.push(dir)
   }
   for (const line of output.split(/\r?\n/)) {

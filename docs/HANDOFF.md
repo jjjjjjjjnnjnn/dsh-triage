@@ -1,6 +1,6 @@
 # `dsh-triage` Handoff
 
-> **Last Verified**: 2026-12-08 · **Workspace Version**: `0.3.15` · **Scope**: Strictly inside `dsh-triage/` (never edit `../dsh-remedy/` or container root files).
+> **Last Verified**: 2026-12-08 · **Workspace Version**: `0.4.0` (npm `latest`: `0.3.15`) · **Scope**: Strictly inside `dsh-triage/` (never edit `../dsh-remedy/` or container root files).
 
 ---
 
@@ -16,7 +16,7 @@ node scripts/handover_check.mjs
 node scripts/bench.mjs --json   # reproducible B1..B5 hot-path benchmark
 ```
 
-- **Codebase Footprint**: `packages/` non-dist source = `54` files / `471,502 B` (`6,380` non-blank lines, `6,327` non-comment lines; `-50.01%` bytes vs `943,167 B` baseline); `scripts/` = `39` files (`<= 350 KB`); `data/results/` = `149` files.
+- **Codebase Footprint**: `packages/` non-dist source = `54` files / `471,515 B` (`6,380` non-blank lines, `6,327` non-comment lines; `-50.01%` bytes vs `943,167 B` baseline); `scripts/` = `39` files (`<= 350 KB`); `data/results/` = `149` files.
 - **Hot-Path Speedup**: `195.64x` on 213 MiB ASAR (`B1`), `25.98x` on 250-pkg audit (`B2`), `35.17x` YAML scanner (`B5_yaml_500rows`), `33.64x` admission (`B3`), `14.46x` aggregate cold geomean (`49.52x` pure-CPU/ASAR geomean) ([`docs/reports/perf-benchmark.md`](reports/perf-benchmark.md)).
 
 ---
@@ -47,8 +47,8 @@ node scripts/bench.mjs --json   # reproducible B1..B5 hot-path benchmark
 ## 4. External GitHub Status & Immediate Next Actions
 
 - **npm `latest`**: `0.3.15` across all 4 packages; upstream `@deepseek-ai/dsh`: `latest = next = 0.2.2-rc.5`, `alpha = 0.2.3-alpha.4` (covered by `engines.dsh: >=0.2.0-rc.1 <0.3.0-0`).
-- **Subtree Public Cut (`record_public_cut.mjs`)**: `origin/main` (`361a7dc`, tree `e3a4654`) matches container `8a0fc6a:dsh-triage` (`behind` container `HEAD` by R1–R4 overhaul commits; `public_equals_container_root: false`).
+- **Subtree Public Cut (`record_public_cut.mjs`)**: `origin/main` (`f19a0b1`, tree `68a7f24`) matches container `d77c838:dsh-triage` (`in-sync` verified before `0.4.0` local release prep; `public_equals_container_root: false`).
 - **Pending Actions** (see [`docs/ROADMAP.md`](ROADMAP.md) for exact commands):
   1. **Done (2026-12-08)**: Backfilled GitHub Releases `v0.3.12`–`v0.3.15` on verified `origin/main` subtree SHAs (`v0.3.15` marked `Latest`).
-  2. Push R1–R4 subtree cut to `jjjjjjjjnnjnn/dsh-triage` (`origin/main`) after final commit.
-  3. Watch Issue `#1` (`comment 7489404534`) for `CyrusCCSY`'s Windows `0.3.15` rerun, then prepare `0.4.0` release.
+  2. **Done (2026-12-08)**: Pushed R1–R5 overhaul subtree cut `f19a0b1` (`d77c838:dsh-triage`) to `jjjjjjjjnnjnn/dsh-triage` (`origin/main`).
+  3. Publish prepared `0.4.0` release (`pnpm run release:publish`), record installability via `scripts/record_publish.mjs`, push `0.4.0` subtree cut to `origin/main`, create `v0.4.0` GitHub Release, and watch Issue `#1` (`comment 7489404534`) for `CyrusCCSY`'s Windows rerun.
