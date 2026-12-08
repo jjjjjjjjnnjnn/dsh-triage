@@ -1,6 +1,6 @@
 # `dsh-triage` Handoff
 
-> **Last Verified**: 2026-12-08 · **Workspace Version**: `0.4.0` (npm `latest`: `0.3.15`) · **Scope**: Strictly inside `dsh-triage/` (never edit `../dsh-remedy/` or container root files).
+> **Last Verified**: 2026-12-08 · **Workspace Version**: `0.4.0` (npm `latest`: `0.4.0`) · **Scope**: Strictly inside `dsh-triage/` (never edit `../dsh-remedy/` or container root files).
 
 ---
 
@@ -46,9 +46,10 @@ node scripts/bench.mjs --json   # reproducible B1..B5 hot-path benchmark
 
 ## 4. External GitHub Status & Immediate Next Actions
 
-- **npm `latest`**: `0.3.15` across all 4 packages; upstream `@deepseek-ai/dsh`: `latest = next = 0.2.2-rc.5`, `alpha = 0.2.3-alpha.4` (covered by `engines.dsh: >=0.2.0-rc.1 <0.3.0-0`).
-- **Subtree Public Cut (`record_public_cut.mjs`)**: `origin/main` (`f19a0b1`, tree `68a7f24`) matches container `d77c838:dsh-triage` (`in-sync` verified before `0.4.0` local release prep; `public_equals_container_root: false`).
+- **npm `latest`**: `0.4.0` across all 4 packages (verified via `data/results/publish-2026-12-08T10-28-23.053Z.json`); upstream `@deepseek-ai/dsh`: `latest = next = 0.2.2-rc.5`, `alpha = 0.2.3-alpha.4` (covered by `engines.dsh: >=0.2.0-rc.1 <0.3.0-0`).
+- **Subtree Public Cut (`record_public_cut.mjs`)**: `origin/main` (`7b1bf97`, tree `2bb03e6`) matches container `d123efa:dsh-triage` (`in-sync`, GitHub Actions run `48022281438` all 5 jobs green, tagged `v0.4.0`; `public_equals_container_root: false`).
 - **Pending Actions** (see [`docs/ROADMAP.md`](ROADMAP.md) for exact commands):
-  1. **Done (2026-12-08)**: Backfilled GitHub Releases `v0.3.12`–`v0.3.15` on verified `origin/main` subtree SHAs (`v0.3.15` marked `Latest`).
-  2. **Done (2026-12-08)**: Pushed R1–R5 overhaul subtree cut `f19a0b1` (`d77c838:dsh-triage`) to `jjjjjjjjnnjnn/dsh-triage` (`origin/main`).
-  3. Publish prepared `0.4.0` release (`pnpm run release:publish`), record installability via `scripts/record_publish.mjs`, push `0.4.0` subtree cut to `origin/main`, create `v0.4.0` GitHub Release, and watch Issue `#1` (`comment 7489404534`) for `CyrusCCSY`'s Windows rerun.
+  1. **Done (2026-12-08)**: Backfilled GitHub Releases `v0.3.12`–`v0.3.15` on verified `origin/main` subtree SHAs.
+  2. **Done (2026-12-08)**: Pushed R1–R5 overhaul + POSIX CI parity fix `7b1bf97` (`d123efa:dsh-triage`) to `jjjjjjjjnnjnn/dsh-triage` (`origin/main`, CI `48022281438` green).
+  3. **Done (2026-12-08)**: Published `0.4.0` across all 4 npm packages (`data/results/publish-2026-12-08T10-28-23.053Z.json`) and created GitHub Release `v0.4.0` (`Latest`).
+  4. Watch Issue `#1` (`comment 7489404534`) for `CyrusCCSY`'s Windows rerun and track upstream `@deepseek-ai/dsh` releases (`watch-upstream.yml`).

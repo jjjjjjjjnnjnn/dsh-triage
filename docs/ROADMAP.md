@@ -1,6 +1,6 @@
 # `dsh-triage` Roadmap
 
-> **Post-Overhaul Baseline**: 2026-12-08 · **Packages**: `0.4.0` (prepared locally; npm `latest`: `0.3.15`) · **Policy**: Read-only default; zero unverified claims.
+> **Post-Overhaul Baseline**: 2026-12-08 · **Packages**: `0.4.0` (published on npm & GitHub Release `v0.4.0`) · **Policy**: Read-only default; zero unverified claims.
 
 ---
 
@@ -36,7 +36,7 @@ Ship the R3 performance optimizations and R3/M4 Phase-2 invariant hardening (`IN
 
 1. **Completed (2026-12-08)** — Bumped version to `0.4.0` in `packages/{core,signals,probe,plugin}/package.json` and updated `CHANGELOG.md`, `README.md`, `README.zh-CN.md`, and `packages/plugin/README.md` test badge (`832` tests / `9` gates) and version claims.
 2. **Completed (2026-12-08)** — Verified full test/gate suite & release preflight checks (`pnpm run verify`, `gate.mjs --mutate`, `bench.mjs`, `gate_release_pack.mjs`, `gate_release.mjs --publish`, `release_preflight.mjs`).
-3. Publish workspace packages (`pnpm run release:publish`), record anonymous installability via `scripts/record_publish.mjs`, sync the subtree cut to `origin/main`, and create GitHub Release `v0.4.0` on the verified `origin/main` subtree SHA.
+3. **Completed (2026-12-08)** — Published all 4 workspace packages at `0.4.0` (`pnpm -r publish --no-git-checks --access public`), verified anonymous installability (`data/results/publish-2026-12-08T10-28-23.053Z.json`), synced subtree cut `7b1bf97` to `origin/main` (CI run `48022281438` green), and created GitHub Release [`v0.4.0`](https://github.com/jjjjjjjjnnjnn/dsh-triage/releases/tag/v0.4.0) (`Latest`).
 
 ---
 
