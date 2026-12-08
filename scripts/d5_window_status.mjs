@@ -30,11 +30,101 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, isAbsolute, join, relative, resolve } from 'node:path'
 import process from 'node:process'
 
-import { D5_WINDOW_DAYS } from './lib/d5-score.mjs'
-import { dayToNumber, judgeWindowCoverage, numberToDay } from './lib/d5-window-coverage.mjs'
 import { writeEvidence } from './lib/evidence.mjs'
 import { abs, isoStamp } from './lib/kit.mjs'
 import { parseInstant } from './lib/posting.mjs'
+
+const D5_WINDOW_DAYS = 14
+const ROLLING_WINDOW_DAYS = 7
+const DEFAULT_LAG_DAYS = 2
+const DAY_MS = 24 * 60 * 60 * 1000
+const DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/
+
+function dayToNumber(text) {
+  const match = DAY_RE.exec(String(text ?? ''))
+  if (match === null) return null
+  const year = Number(match[1])
+  const month = Number(match[2])
+  const day = Number(match[3])
+  if (year < 1000) return null
+  const ms = Date.UTC(year, month - 1, day)
+  if (Number.isNaN(ms)) return null
+  const back = new Date(ms)
+  if (back.getUTCFullYear() !== year || back.getUTCMonth() + 1 !== month || back.getUTCDate() !== day) return null
+  return Math.floor(ms / DAY_MS)
+}
+
+function numberToDay(day) {
+  return new Date(day * DAY_MS).toISOString().slice(0, 10)
+}
+
+function judgeWindowCoverage(input) {
+  const source = input === null || typeof input !== 'object' ? {} : input
+  const start = dayToNumber(source.windowStart)
+  const end = dayToNumber(source.windowEnd)
+  const today = dayToNumber(source.today)
+  if (start === null) return { ok: false, reason: 'window-start-unreadable' }
+  if (end === null) return { ok: false, reason: 'window-end-unreadable' }
+  if (end < start) return { ok: false, reason: 'window-inverted' }
+  if (today === null) return { ok: false, reason: 'today-unreadable' }
+  const rawLag = source.lagDays === undefined || source.lagDays === null ? DEFAULT_LAG_DAYS : Number(source.lagDays)
+  if (!Number.isInteger(rawLag) || rawLag < 0 || rawLag > ROLLING_WINDOW_DAYS - 1) return { ok: false, reason: 'lag-days-invalid' }
+  const rawUrgent = source.urgentWithinDays === undefined || source.urgentWithinDays === null ? 1 : Number(source.urgentWithinDays)
+  if (!Number.isInteger(rawUrgent) || rawUrgent < 0) return { ok: false, reason: 'urgent-window-invalid' }
+  const used = []
+  const ignored = []
+  const coveredSet = new Set()
+  for (const entry of Array.isArray(source.baselines) ? source.baselines : []) {
+    if (entry === null || typeof entry !== 'object') continue
+    const file = typeof entry.file === 'string' && entry.file.length > 0 ? entry.file : '(unnamed)'
+    if (entry.kind !== 'measured') {
+      ignored.push({ file, reason: entry.kind === 'recompute' ? 'recompute-does-not-prove-collection' : 'origin-unproven' })
+      continue
+    }
+    const from = dayToNumber(entry.from)
+    const to = dayToNumber(entry.to)
+    if (from === null || to === null) { ignored.push({ file, reason: 'window-unreadable' }); continue }
+    if (to < from) { ignored.push({ file, reason: 'window-inverted' }); continue }
+    used.push({ file, from: numberToDay(from), to: numberToDay(to), days_in_window: Math.max(0, Math.min(to, end) - Math.max(from, start) + 1) })
+    for (let day = Math.max(from, start); day <= Math.min(to, end); day += 1) coveredSet.add(day)
+  }
+  const coveredDays = [...coveredSet].sort((a, b) => a - b)
+  const missing = []
+  let collectibleNow = 0
+  let upcoming = 0
+  let lost = 0
+  let nextRunBy = null
+  for (let day = start; day <= end; day += 1) {
+    if (coveredSet.has(day)) continue
+    const firstCollectible = day + rawLag
+    const lastCollectible = day + rawLag + (ROLLING_WINDOW_DAYS - 1)
+    const state = lastCollectible < today ? 'lost' : firstCollectible > today ? 'upcoming' : 'collect-now'
+    if (state === 'lost') lost += 1
+    else {
+      if (state === 'collect-now') collectibleNow += 1
+      else upcoming += 1
+      if (nextRunBy === null || lastCollectible < nextRunBy) nextRunBy = lastCollectible
+    }
+    missing.push({ day: numberToDay(day), first_collectible: numberToDay(firstCollectible), last_collectible: numberToDay(lastCollectible), state })
+  }
+  const verdict = lost > 0 ? 'lost' : missing.length === 0 ? 'complete' : collectibleNow > 0 ? 'collect-now' : 'not-yet'
+  const daysUntilNextRun = nextRunBy === null ? null : nextRunBy - today
+  return {
+    ok: true,
+    window: { from: numberToDay(start), to: numberToDay(end), days: end - start + 1 },
+    lag_days: rawLag,
+    today: numberToDay(today),
+    covered: coveredDays.map(numberToDay),
+    missing,
+    used,
+    ignored,
+    counts: { covered: coveredDays.length, missing: missing.length, collectible_now: collectibleNow, upcoming, lost },
+    next_run_by: nextRunBy === null ? null : numberToDay(nextRunBy),
+    days_until_next_run: daysUntilNextRun,
+    verdict,
+    urgent: verdict === 'lost' || (daysUntilNextRun !== null && daysUntilNextRun <= rawUrgent),
+  }
+}
 
 const argv = process.argv.slice(2)
 const argOf = (name, fallback) => {

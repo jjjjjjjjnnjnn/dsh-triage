@@ -1,136 +1,87 @@
-/**
- * `GET /compat-triage/audit` — the read-only Remote the settings tab needs (T-401 ②, R33).
- *
- * WHY A ROUTE AND NOT A TYPERT REMOTE: both were measured on a real Host (R33,
- * `data/results/spike-typert-*` / `spike-route-*`). A third-party hand-written `./typert` manifest
- * IS accepted by `ctx.typert` (the endpoint appeared in the registry), but the browser half could not
- * reach it: `ctx.remote` exposes no third-party namespace, and declaring `remote.<ns>` in a
- * hand-written classic-script client made that module disappear. The route channel — the Host's own
- * `ctx.webServer.register` — worked end to end with the same no-bundler client.
- *
- * WHAT THIS ROUTE MAY SAY: exactly the payload `dsh-triage audit --json` prints. It is built by the
- * same `loadAuditData()` + `auditJsonPayload()` the CLI and the local panel use, so the tab cannot
- * drift from the CLI. It adds no judgement, no scoring and no recommendation.
- *
- * WHAT IT REFUSES: non-GET verbs, requests from another origin, and — deliberately — browser requests
- * that present no same-origin evidence at all. A tab asking for this route always sends
- * `Sec-Fetch-Site`, so refusing the silent case costs the honest caller nothing and denies the
- * page that was reached from somewhere else.
- */
+/** Audit route & bridge guard. */
 
 import type { IncomingMessage, ServerResponse } from 'node:http'
 
-/** The route path. Fixed, unparameterised: there is nothing to address but "this Host". */
 export const AUDIT_ROUTE_PATH = '/compat-triage/audit'
-
-/** Injected so tests drive the route without a real profile or a real Host. */
-export interface AuditRouteDeps {
-  /**
-   * The same loader the CLI calls. Returning `{ ok: false }` must stay a 409 with the same sentence:
-   * "not readable" and "nothing to report" must never look alike (T-406).
-   */
-  readonly read: () => Promise<{ ok: true; payload: unknown } | { ok: false; message: string }>
-}
-
-/**
- * The marker the settings tab sends (M10).
- *
- * WHY IT EXISTS: DSH Desktop renders the tab at `dsh-app://app` and forwards its fetches through
- * `forwardWebRequest()`, which deletes `host`, `origin`, `cookie` and `sec-fetch-site` before the
- * request reaches the Host. With both signals gone this guard could not tell a legitimate tab from
- * a silent socket, so it refused the one caller it was written for (measured 2026-11-09: 403 bare,
- * 200 with an explicit same-origin `Origin`).
- *
- * WHAT IT IS NOT: authentication. It is a caller label. What it buys is that a cross-site page
- * cannot send it without a CORS preflight, and this route never answers `OPTIONS` — so the browser
- * drops the request before it is ever made. Local non-browser processes were never in the threat
- * model (they can read the profile directly). See `docs/specs/M10-desktop-bridge.md`.
- */
 export const CLIENT_MARKER_HEADER = 'x-dsh-triage-client'
 export const CLIENT_MARKER_VALUE = 'settings-tab'
 
-/** What a request has to look like. Exported so the rules can be asserted without a socket. */
+export interface AuditRouteDeps {
+  readonly read: () => Promise<{ ok: true; payload: unknown } | { ok: false; message: string }>
+}
+
 export function auditRequestVerdict(input: {
-  readonly method: string | undefined
-  readonly origin: string | undefined
-  readonly secFetchSite: string | undefined
-  readonly host: string | undefined
-  /** Value of {@link CLIENT_MARKER_HEADER}, when the caller sent one. */
-  readonly clientMarker?: string | undefined
+  readonly method: string | undefined; readonly origin: string | undefined; readonly secFetchSite: string | undefined
+  readonly host: string | undefined; readonly clientMarker?: string | undefined
 }): { ok: true } | { ok: false; status: number; error: string } {
-  if (input.method !== 'GET' && input.method !== 'HEAD') {
-    return { ok: false, status: 405, error: 'only GET is allowed' }
-  }
+  if (input.method !== 'GET' && input.method !== 'HEAD') return { ok: false, status: 405, error: 'only GET is allowed' }
   if (input.origin !== undefined && input.origin !== '') {
-    // Same-origin is the only case that can be checked exactly: the browser states both sides.
-    const expected = input.host === undefined ? null : [`http://${input.host}`, `https://${input.host}`]
-    if (expected === null || !expected.includes(input.origin)) {
-      return { ok: false, status: 403, error: 'cross-origin request refused' }
-    }
-    return { ok: true }
+    const exp = input.host === undefined ? null : [`http://${input.host}`, `https://${input.host}`]
+    return exp !== null && exp.includes(input.origin) ? { ok: true } : { ok: false, status: 403, error: 'cross-origin request refused' }
   }
   if (input.secFetchSite !== undefined && input.secFetchSite !== '') {
-    // A browser that stated where it came from is taken at its word, and the marker has no say
-    // here: if `Sec-Fetch-Site` survived, this is not the desktop bridge's stripped request.
-    if (input.secFetchSite === 'same-origin') return { ok: true }
-    return input.secFetchSite === 'cross-site'
-      ? { ok: false, status: 403, error: 'cross-origin request refused' }
-      : { ok: false, status: 403, error: 'request carries no same-origin evidence' }
+    return input.secFetchSite === 'same-origin' ? { ok: true } : { ok: false, status: 403, error: input.secFetchSite === 'cross-site' ? 'cross-origin request refused' : 'request carries no same-origin evidence' }
   }
-  // Both signals were stripped — the desktop bridge's shape. Only the labelled caller is served.
-  if (input.clientMarker === CLIENT_MARKER_VALUE) return { ok: true }
-  return { ok: false, status: 403, error: 'request carries no same-origin evidence' }
+  return input.clientMarker === CLIENT_MARKER_VALUE ? { ok: true } : { ok: false, status: 403, error: 'request carries no same-origin evidence' }
 }
 
-/**
- * Read the guard's input from a real request.
- *
- * One extraction, shared by all three routes: three copies of "which header means what" is how one
- * route ends up guarded slightly differently from its siblings.
- */
-export function guardInputOf(request: IncomingMessage): Parameters<typeof auditRequestVerdict>[0] {
-  const header = (name: string): string | undefined => {
-    const value = request.headers[name]
-    return typeof value === 'string' ? value : undefined
-  }
-  return {
-    method: request.method,
-    origin: header('origin'),
-    secFetchSite: header('sec-fetch-site'),
-    host: header('host'),
-    clientMarker: header(CLIENT_MARKER_HEADER),
+const headerOf = (req: IncomingMessage, name: string): string | undefined => {
+  const v = req.headers[name]
+  return typeof v === 'string' ? v : Array.isArray(v) ? v[0] : undefined
+}
+
+export const guardInputOf = (request: IncomingMessage): Parameters<typeof auditRequestVerdict>[0] => ({
+  method: request.method, origin: headerOf(request, 'origin'), secFetchSite: headerOf(request, 'sec-fetch-site'),
+  host: headerOf(request, 'host'), clientMarker: headerOf(request, CLIENT_MARKER_HEADER),
+})
+
+export function sendJson(response: ServerResponse, status: number, payload: unknown, hdrs: Record<string, string> = {}): void {
+  response.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...hdrs })
+  response.end(`${JSON.stringify(payload, null, 2)}\n`)
+}
+
+export function guardedRouteHandler(serve: (request: IncomingMessage, response: ServerResponse) => Promise<void>): (request: IncomingMessage, response: ServerResponse) => Promise<void> {
+  return async (request, response) => {
+    const v = auditRequestVerdict(guardInputOf(request))
+    if (!v.ok) return sendJson(response, v.status, { error: v.error })
+    try { await serve(request, response) } catch (e) {
+      if (!response.headersSent) sendJson(response, 500, { error: e instanceof Error ? e.message : String(e) })
+    }
   }
 }
 
-export function sendJson(response: ServerResponse, status: number, payload: unknown): void {
-  const body = `${JSON.stringify(payload)}\n`
-  response.writeHead(status, {
-    'content-type': 'application/json; charset=utf-8',
-    'content-length': Buffer.byteLength(body),
-    // Evidence must not be cached by a browser: a stale verdict is worse than no verdict.
-    'cache-control': 'no-store',
+export const SUMMARY_ROUTE_PATH = '/compat-triage/summary'
+export const UPGRADE_ROUTE_PATH = '/compat-triage/upgrade'
+export const UPGRADE_TAGS = ['next', 'latest'] as const
+export type UpgradeTag = (typeof UPGRADE_TAGS)[number]
+export type SummaryRouteDeps = Readonly<{ read: () => Promise<{ ok: true; body: unknown } | { ok: false; message: string }> }>
+export type UpgradeRouteDeps = Readonly<{ read: (tag: UpgradeTag) => Promise<{ ok: true; body: unknown } | { ok: false; status: 400 | 409 | 502 | 504; message: string }> }>
+
+type RouteOutcome = { ok: true; body: unknown } | { ok: false; status?: number; message: string }
+const jsonRoute = (read: () => Promise<RouteOutcome>) =>
+  guardedRouteHandler(async (_req, res) => {
+    const l = await read()
+    sendJson(res, l.ok ? 200 : (l.status ?? 409), l.ok ? l.body : { error: l.message })
   })
-  response.end(body)
+
+export const createAuditRouteHandler = (deps: AuditRouteDeps) =>
+  jsonRoute(async () => {
+    const l = await deps.read()
+    return l.ok ? { ok: true, body: l.payload } : l
+  })
+
+export const createSummaryRouteHandler = (deps: SummaryRouteDeps) => jsonRoute(deps.read)
+
+export function parseUpgradeTag(url: string | undefined): UpgradeTag | null {
+  let req: string | null = null
+  try { req = new URL(String(url ?? '/'), 'http://127.0.0.1').searchParams.get('to') } catch { return null }
+  return req === null || req === '' ? 'next' : UPGRADE_TAGS.includes(req as UpgradeTag) ? (req as UpgradeTag) : null
 }
 
-/** Build the route handler. It owns the response and never throws into the server. */
-export function createAuditRouteHandler(deps: AuditRouteDeps) {
-  return async (request: IncomingMessage, response: ServerResponse): Promise<void> => {
-    const verdict = auditRequestVerdict(guardInputOf(request))
-    if (!verdict.ok) {
-      sendJson(response, verdict.status, { error: verdict.error })
-      return
-    }
-    try {
-      const loaded = await deps.read()
-      if (!loaded.ok) {
-        // Same sentence the CLI prints for an unreadable profile; never an empty ledger.
-        sendJson(response, 409, { error: loaded.message })
-        return
-      }
-      sendJson(response, 200, loaded.payload)
-    } catch (error) {
-      sendJson(response, 500, { error: error instanceof Error ? error.message : String(error) })
-    }
-  }
-}
+export const createUpgradeRouteHandler = (deps: UpgradeRouteDeps) =>
+  guardedRouteHandler(async (req, res) => {
+    const tag = parseUpgradeTag(req.url)
+    if (tag === null) return sendJson(res, 400, { error: `--to must be one of ${UPGRADE_TAGS.join(', ')}; got ${String(req.url)}` })
+    const l = await deps.read(tag)
+    sendJson(res, l.ok ? 200 : l.status, l.ok ? l.body : { error: l.message })
+  })

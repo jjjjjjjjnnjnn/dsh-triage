@@ -1,181 +1,51 @@
-/**
- * npm registry adapter (metadata only).
- *
- * Contract:
- * - We read `version`, `engines`, `peerDependencies`, `deprecated`, `time`.
- * - We never download or execute tarballs here; that belongs to `probe`, behind
- *   an explicit opt-in and the `quarantine/` gate.
- * - `fetch` is injected so tests never touch the network.
- *
- * Evidence tier: `declared` (what the author published), not `measured-*`.
- */
+/** npm registry adapter (metadata only). */
 
 import type { Evidence } from '@dsh-triage/core'
 
-export interface NpmVersionManifest {
-  readonly version: string
-  readonly engines?: unknown
-  readonly peerDependencies?: unknown
-  readonly deprecated?: string
-}
-
-export interface NpmPackument {
-  readonly name: string
-  readonly latest: string | null
-  readonly versions: ReadonlyMap<string, NpmVersionManifest>
-  readonly modified: string | null
-  /**
-   * Every dist-tag the author publishes (`latest`, `next`, `rc`, …).
-   *
-   * WHY (T-109 / CASE-10849): `@deepseek-ai/dsh-tools` had `latest` pointing at
-   * `0.0.1-rc.1` while `0.2.1-rc.x` was already published. A user who installs the
-   * bare name gets the stale build and is then denied by admission — the failure
-   * starts in the tag, not in the range. Reading only `latest` made that invisible.
-   */
-  readonly distTags: Readonly<Record<string, string>>
-  /** Publish timestamps per version (`time` minus `created`/`modified`), ISO strings. */
-  readonly publishedAt: Readonly<Record<string, string>>
-}
-
+type S = string
+export type NpmVersionManifest = Readonly<{ version: S; engines?: unknown; peerDependencies?: unknown; deprecated?: S }>
+export type NpmPackument = Readonly<{ name: S; latest: S | null; versions: ReadonlyMap<S, NpmVersionManifest>; modified: S | null; distTags: Readonly<Record<S, S>>; publishedAt: Readonly<Record<S, S>> }>
 export type SignalErrorCode = 'network-error' | 'not-found' | 'invalid-json' | 'invalid-payload' | 'unsupported'
-
-export interface SignalError {
-  readonly code: SignalErrorCode
-  readonly detail: string
-  /** Where the request went, for reporting. */
-  readonly source: string
-}
-
-export type FetchLike = (url: string, init?: { readonly signal?: AbortSignal }) => Promise<{
-  readonly ok: boolean
-  readonly status: number
-  text(): Promise<string>
-}>
-
-export interface NpmAdapterOptions {
-  readonly registry?: string
-  readonly fetchImpl?: FetchLike
-  readonly timeoutMs?: number
-  /** ISO timestamp for evidence; injected so output stays deterministic. */
-  readonly at: string
-}
+export type SignalError = Readonly<{ code: SignalErrorCode; detail: S; source: S }>
+export type FetchLike = (url: S, init?: Readonly<{ signal?: AbortSignal }>) => Promise<Readonly<{ ok: boolean; status: number; text(): Promise<S> }>>
+export type NpmAdapterOptions = Readonly<{ registry?: S; fetchImpl?: FetchLike; timeoutMs?: number; at: S }>
 
 const DEFAULT_REGISTRY = 'https://registry.npmjs.org'
+export const encodePackageName = (name: S): S => name.replace('/', '%2F')
 
-/** URL-safe encoding for scoped names (`@scope/pkg` -> `@scope%2Fpkg`). */
-export function encodePackageName(name: string): string {
-  return name.replace('/', '%2F')
-}
-
-export async function fetchPackument(name: string, options: NpmAdapterOptions) {
-  const registry = options.registry ?? DEFAULT_REGISTRY
-  const fetchImpl = options.fetchImpl ?? (globalThis.fetch as unknown as FetchLike)
-  const url = `${registry}/${encodePackageName(name)}`
-  const timeoutMs = options.timeoutMs ?? 15_000
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
+export async function fetchPackument(name: S, options: NpmAdapterOptions) {
+  const url = `${options.registry ?? DEFAULT_REGISTRY}/${encodePackageName(name)}`, fetchImpl = options.fetchImpl ?? (globalThis.fetch as unknown as FetchLike)
+  const controller = new AbortController(), timer = setTimeout(() => controller.abort(), options.timeoutMs ?? 15_000)
+  const netErr = (detail: S) => ({ ok: false as const, error: { code: 'network-error' as const, detail, source: url } })
   try {
     const response = await fetchImpl(url, { signal: controller.signal })
-    if (response.status === 404) {
-      return { ok: false as const, error: { code: 'not-found' as const, detail: `npm has no package ${name}`, source: url } }
-    }
-    if (!response.ok) {
-      return {
-        ok: false as const,
-        error: { code: 'network-error' as const, detail: `HTTP ${response.status}`, source: url },
-      }
-    }
-    const text = await response.text()
-    const parsed = parsePackument(text)
-    if (!parsed.ok) return parsed
-    return { ok: true as const, value: parsed.value }
-  } catch (error) {
-    return {
-      ok: false as const,
-      error: {
-        code: 'network-error' as const,
-        detail: error instanceof Error ? error.message : String(error),
-        source: url,
-      },
-    }
-  } finally {
-    clearTimeout(timer)
-  }
+    if (response.status === 404) return { ok: false as const, error: { code: 'not-found' as const, detail: `npm has no package ${name}`, source: url } }
+    if (!response.ok) return netErr(`HTTP ${response.status}`)
+    const parsed = parsePackument(await response.text())
+    return parsed.ok ? { ok: true as const, value: parsed.value } : parsed
+  } catch (error) { return netErr(error instanceof Error ? error.message : String(error)) } finally { clearTimeout(timer) }
 }
 
-/** Pure JSON -> packument projection. Exported for tests and offline fixtures. */
-export function parsePackument(text: string):
-  | { readonly ok: true; readonly value: NpmPackument }
-  | { readonly ok: false; readonly error: SignalError } {
+export function parsePackument(text: S): { readonly ok: true; readonly value: NpmPackument } | { readonly ok: false; readonly error: SignalError } {
+  const fail = (code: SignalErrorCode, detail: S) => ({ ok: false as const, error: { code, detail, source: 'npm' } })
   let raw: unknown
-  try {
-    raw = JSON.parse(text)
-  } catch (error) {
-    return {
-      ok: false,
-      error: { code: 'invalid-json', detail: error instanceof Error ? error.message : String(error), source: 'npm' },
+  try { raw = JSON.parse(text) } catch (error) { return fail('invalid-json', error instanceof Error ? error.message : String(error)) }
+  if (raw === null || typeof raw !== 'object') return fail('invalid-payload', 'packument is not an object')
+  const r = raw as Record<S, unknown>, name = typeof r['name'] === 'string' ? r['name'] : '', distTags: Record<S, S> = {}, versions = new Map<S, NpmVersionManifest>(), publishedAt: Record<S, S> = {}
+  const isObj = (v: unknown): v is Record<S, unknown> => v !== null && typeof v === 'object'
+  if (isObj(r['dist-tags'])) for (const [t, v] of Object.entries(r['dist-tags'])) if (typeof v === 'string' && v.trim() !== '') distTags[t] = v.trim()
+  if (isObj(r['versions'])) {
+    for (const [ver, man] of Object.entries(r['versions'])) {
+      if (!isObj(man)) continue
+      versions.set(ver, { version: ver, engines: man['engines'], peerDependencies: man['peerDependencies'], deprecated: typeof man['deprecated'] === 'string' && man['deprecated'].trim() !== '' ? man['deprecated'] : undefined })
     }
   }
-  if (raw === null || typeof raw !== 'object') {
-    return { ok: false, error: { code: 'invalid-payload', detail: 'packument is not an object', source: 'npm' } }
-  }
-  const record = raw as Record<string, unknown>
-  const name = typeof record['name'] === 'string' ? record['name'] : ''
-  const distTagsRaw = record['dist-tags']
-  const distTags: Record<string, string> = {}
-  if (distTagsRaw !== null && typeof distTagsRaw === 'object') {
-    for (const [tag, version] of Object.entries(distTagsRaw as Record<string, unknown>)) {
-      // `dist-tags` is author-controlled JSON: keep only well-formed entries.
-      if (typeof version === 'string' && version.trim() !== '') distTags[tag] = version.trim()
-    }
-  }
-  const latest = distTags['latest'] ?? null
-
-  const versionsRaw = record['versions']
-  const versions = new Map<string, NpmVersionManifest>()
-  if (versionsRaw !== null && typeof versionsRaw === 'object') {
-    for (const [version, manifest] of Object.entries(versionsRaw as Record<string, unknown>)) {
-      if (manifest === null || typeof manifest !== 'object') continue
-      const manifestRecord = manifest as Record<string, unknown>
-      versions.set(version, {
-        version,
-        engines: manifestRecord['engines'],
-        peerDependencies: manifestRecord['peerDependencies'],
-        deprecated: manifestRecord['deprecated'] === undefined
-          ? undefined
-          : typeof manifestRecord['deprecated'] === 'string' && manifestRecord['deprecated'].trim() !== ''
-            ? manifestRecord['deprecated']
-            : undefined,
-      })
-    }
-  }
-
-  const time = record['time']
-  const modified =
-    time !== null && typeof time === 'object' && typeof (time as Record<string, unknown>)['modified'] === 'string'
-      ? ((time as Record<string, unknown>)['modified'] as string)
-      : null
-
-  const publishedAt: Record<string, string> = {}
-  if (time !== null && typeof time === 'object') {
-    for (const [version, value] of Object.entries(time as Record<string, unknown>)) {
-      // `created` / `modified` are package-level keys, not versions.
-      if (version === 'created' || version === 'modified') continue
-      if (typeof value === 'string' && value.trim() !== '') publishedAt[version] = value
-    }
-  }
-
-  return { ok: true, value: { name, latest, versions, modified, distTags, publishedAt } }
+  const time = r['time'], modified = isObj(time) && typeof time['modified'] === 'string' ? time['modified'] : null
+  if (isObj(time)) for (const [v, val] of Object.entries(time)) if (v !== 'created' && v !== 'modified' && typeof val === 'string' && val.trim() !== '') publishedAt[v] = val
+  return { ok: true, value: { name, latest: distTags['latest'] ?? null, versions, modified, distTags, publishedAt } }
 }
 
-/** Evidence describing the npm facts that a verdict rested on. */
-export function npmEvidence(packument: NpmPackument, version: string, at: string): Evidence {
-  return {
-    id: `npm-${version}`,
-    tier: 'declared',
-    source: `npm:${packument.name}@${version}`,
-    method: 'registry-metadata',
-    at,
-    detail: packument.modified === null ? undefined : `packument modified ${packument.modified}`,
-  }
-}
+export const npmEvidence = (packument: NpmPackument, version: S, at: S): Evidence => ({
+  id: `npm-${version}`, tier: 'declared', source: `npm:${packument.name}@${version}`, method: 'registry-metadata',
+  at, detail: packument.modified === null ? undefined : `packument modified ${packument.modified}`,
+})

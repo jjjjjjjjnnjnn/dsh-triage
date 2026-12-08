@@ -11,7 +11,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
-import { resolvePublishVersion } from '../../scripts/lib/publish-target.mjs'
+import { resolvePublishVersion } from '../../scripts/lib/publish.mjs'
 
 const manifest = JSON.parse(readFileSync('packages/plugin/package.json', 'utf8')) as { version: string }
 

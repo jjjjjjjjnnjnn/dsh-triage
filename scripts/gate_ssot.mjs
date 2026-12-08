@@ -37,11 +37,12 @@ await runGate('ssot', async ({ checks, mutate }) => {
       structural ? `${payload.produced_by} @ ${payload.generated_at}` : 'need produced_by(scripts/…), generated_at ISO, schema_version 1',
     )
 
-    // The producer must actually exist — otherwise the file is unattributable.
+    // The producer must actually exist (active in `scripts/` or archived under `_archive/scripts/`).
+    const producerPath = typeof payload.produced_by === 'string' ? payload.produced_by : ''
     checks.add(
       `producer:${entry.name}`,
-      typeof payload.produced_by === 'string' && exists(payload.produced_by),
-      String(payload.produced_by ?? ''),
+      producerPath.length > 0 && (exists(producerPath) || exists(`_archive/${producerPath}`)),
+      producerPath,
     )
 
     const hashPath = `${path}.sha256`

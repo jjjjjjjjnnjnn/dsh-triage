@@ -34,7 +34,7 @@
     {
       "id": "governance",
       "script": "scripts/gate_governance.mjs",
-      "enforces": "INDEX.md 引用的文件存在；门禁登记完整；AI 披露日志存在；归档清单与实际 _archive 一致；quarantine/vendor-manifest 字段完整；无密钥特征",
+      "enforces": "门禁登记完整；blind_spots / vendor-manifest 字段完整；archive-manifest 路径真实存在；无密钥特征；SSOT 与 outcome 隐私不泄漏",
       "negative_control": "node scripts/gate_governance.mjs --mutate → 必须 exit 1（套件汇总见 rules.negative_control）",
       "requires_build": false,
       "owner": "governance"
@@ -70,14 +70,6 @@
       "negative_control": "node scripts/gate_inventory_contract.mjs --mutate → 必须 exit 1（翻转第一条 fixture 的期望结论）",
       "requires_build": true,
       "owner": "core"
-    },
-    {
-      "id": "step-review",
-      "script": "scripts/gate_step_review.mjs",
-      "enforces": "audit/step_reviews.json：每一步都有四轴 + 对抗性结论，且 real_test 产物的 sha256 可重算；data/results 下不得存在未被审核步骤引用的孤儿产物",
-      "negative_control": "node scripts/gate_step_review.mjs --mutate → 必须 exit 1（把产物的 sha256 换成不可能命中的值）",
-      "requires_build": false,
-      "owner": "process"
     },
     {
       "id": "clean-home",

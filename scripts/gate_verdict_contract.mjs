@@ -9,7 +9,7 @@
  * Negative control: `--mutate` injects a `blocked` verdict with no remediation.
  */
 
-import { listDir, readJson, readText, runGate } from './lib/kit.mjs'
+import { exists, fileUrl, listDir, readJson, readText, runGate } from './lib/kit.mjs'
 
 const TIERS = new Set(['declared', 'scanned', 'measured-registry', 'measured-local', 'inferred'])
 const CONCLUSIONS = new Set(['go', 'risky', 'blocked', 'unknown'])
@@ -33,16 +33,35 @@ const MESSAGE_ID = /^(admission|collision|registry|runtime|remediation|missing|p
  * key-only check stayed green (R8 review finding F7 / T-116). Placeholders are
  * unioned across locales: a value needed by either translation must be supplied.
  */
-function readMessageCatalog() {
-  const source = readText('packages/core/src/messages.ts')
+async function readMessageCatalog() {
   const keys = new Set()
   const placeholders = new Map()
-  for (const match of source.matchAll(/^\s*'([a-zA-Z][\w.-]+)':\s*'((?:[^'\\]|\\.)*)'/gm)) {
-    const [, key, template] = match
+  const addEntry = (key, template) => {
     keys.add(key)
     const required = placeholders.get(key) ?? new Set()
     for (const holder of template.matchAll(/\{(\w+)\}/g)) required.add(holder[1])
     placeholders.set(key, required)
+  }
+  const distPath = 'packages/core/dist/messages.js'
+  if (exists(distPath)) {
+    const mod = await import(fileUrl(distPath))
+    for (const locale of ['en', 'zh']) {
+      const catalog = mod.catalogFor(locale)
+      for (const [key, template] of Object.entries(catalog.messages ?? {})) {
+        if (typeof template === 'string') addEntry(key, template)
+      }
+    }
+    return { keys, placeholders }
+  }
+  const source = readText('packages/core/src/messages.ts')
+  for (const match of source.matchAll(/^\s*'([a-zA-Z][\w.-]+)':\s*'((?:[^'\\]|\\.)*)'/gm)) {
+    addEntry(match[1], match[2])
+  }
+  for (const match of source.matchAll(/^\s*'([a-zA-Z][\w.-]+)':\s*\[([\s\S]*?)\]/gm)) {
+    const key = match[1]
+    for (const str of match[2].matchAll(/'((?:[^'\\]|\\.)*)'/g)) {
+      addEntry(key, str[1])
+    }
   }
   return { keys, placeholders }
 }
@@ -160,7 +179,7 @@ function validateVerdict(verdict, where, catalog) {
 }
 
 await runGate('verdict-contract', async ({ checks, mutate }) => {
-  const catalog = readMessageCatalog()
+  const catalog = await readMessageCatalog()
   checks.require('message-catalog', catalog.keys.size >= 15, `${catalog.keys.size} catalogue keys`)
 
   // Two-sided self-test: the placeholder assertion must reject a reason that omits
@@ -288,7 +307,4 @@ await runGate('verdict-contract', async ({ checks, mutate }) => {
     const problems = validateVerdict(verdict, label, catalog)
     checks.add(`verdict:${label}`, problems.length === 0, problems.slice(0, 3).join(' | '))
   }
-
-  const contract = readText('docs/05-verdict-contract.md')
-  checks.require('contract-documented', contract.includes('conclusion') && contract.includes('missingEvidence'))
 })

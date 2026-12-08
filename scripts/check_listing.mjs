@@ -30,10 +30,84 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { isAbsolute, join, resolve } from 'node:path'
 import process from 'node:process'
 import { abs, isoStamp, sha256 } from './lib/kit.mjs'
-import { judgeChannels } from './lib/channels.mjs'
 import { displayPath } from './lib/evidence.mjs'
-import { judgePosting } from './lib/posting.mjs'
-import { formatInterval, formatPercent, TIERS } from './lib/question-coverage.mjs'
+import { judgePosting, parseInstant } from './lib/posting.mjs'
+
+const TIERS = Object.freeze([
+  'names-a-denial',
+  'rules-out-declaration',
+  'declares-nothing',
+  'upstream-only',
+  'probe-unreadable',
+  'needs-their-profile',
+  'not-relevant',
+])
+const formatPercent = (v) => (typeof v === 'number' && Number.isFinite(v) ? `${(v * 100).toFixed(1)}%` : null)
+const formatInterval = (interval) => {
+  if (!Array.isArray(interval) || interval.length !== 2) return null
+  const [low, high] = interval
+  return typeof low === 'number' && typeof high === 'number' ? `${(low * 100).toFixed(1)}–${(high * 100).toFixed(1)}%` : null
+}
+
+const CHANNEL_PLATFORMS = Object.freeze({
+  'github-discussion': /^https:\/\/github\.com\/[^/]+\/[^/]+\/discussions\/\d+$/,
+  'github-pull': /^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/,
+  x: /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status\/\d+$/,
+  reddit: /^https:\/\/(?:www\.)?reddit\.com\/r\/[A-Za-z0-9_]+\/comments\/[A-Za-z0-9]+(?:\/[^?#]*)?\/?$/,
+})
+const CHANNEL_EVIDENCE = Object.freeze(['measured', 'declared-url-reachable', 'declared'])
+
+function judgeChannels(input) {
+  const problems = []
+  const channels = Array.isArray(input?.channels) ? input.channels : []
+  if (channels.length === 0) return { ok: false, problems: ['the channel ledger lists nothing'], counted: null }
+  const rawNow = input?.now
+  const nowMs = typeof rawNow === 'number' ? rawNow : rawNow instanceof Date ? rawNow.getTime() : Date.parse(String(rawNow ?? ''))
+  const seenIds = new Set()
+  const seenUrls = new Set()
+  const counted = []
+  for (const channel of channels) {
+    if (channel === null || typeof channel !== 'object' || Array.isArray(channel)) {
+      problems.push('a channel entry is not an object')
+      continue
+    }
+    const id = String(channel.id ?? '')
+    if (id.length === 0) problems.push('a channel entry has no id')
+    else if (seenIds.has(id)) problems.push(`duplicate channel id "${id}"`)
+    seenIds.add(id)
+    const platform = String(channel.platform ?? '')
+    const pattern = CHANNEL_PLATFORMS[platform]
+    const url = String(channel.url ?? '')
+    if (pattern === undefined) problems.push(`${id || '<no id>'}: unknown platform "${platform}"`)
+    else if (!pattern.test(url)) problems.push(`${id || '<no id>'}: url does not look like a ${platform} link (got "${url}")`)
+    if (seenUrls.has(url)) problems.push(`duplicate url recorded twice: ${url}`)
+    seenUrls.add(url)
+    if (!CHANNEL_EVIDENCE.includes(String(channel.evidence))) problems.push(`${id || '<no id>'}: invalid evidence "${String(channel.evidence)}"`)
+    if (channel.d5_counts === true) {
+      counted.push({ id, url })
+      const instant = parseInstant(channel.posted_on)
+      if (instant === null) problems.push(`${id}: d5_counts requires posted_on`)
+      else if (!Number.isFinite(nowMs)) problems.push(`${id}: unreadable reference time`)
+      else if (instant.epochMs > nowMs) problems.push(`${id}: posted_on is in the future`)
+      if (typeof input?.registryUrl === 'string' && input.registryUrl.length > 0 && url !== input.registryUrl) {
+        problems.push(`${id}: counted channel ${url} != registry ${input.registryUrl}`)
+      }
+      if (typeof input?.registryPostedOn === 'string' && input.registryPostedOn.length > 0) {
+        const regInstant = parseInstant(input.registryPostedOn)
+        if (regInstant === null) problems.push('D5 registry posted_on is invalid')
+        else if (instant !== null && instant.epochMs !== regInstant.epochMs) problems.push(`${id}: posted_on disagrees with registry`)
+      }
+    } else if (channel.d5_counts === false) {
+      if (typeof channel.why_not_counted !== 'string' || channel.why_not_counted.trim().length < 12) {
+        problems.push(`${id || '<no id>'}: d5_counts=false needs why_not_counted`)
+      }
+    } else {
+      problems.push(`${id || '<no id>'}: d5_counts must be boolean`)
+    }
+  }
+  if (counted.length !== 1) problems.push(`expected 1 d5_counts=true channel (found ${counted.length})`)
+  return { ok: problems.length === 0, problems, counted: counted.length === 1 ? counted[0].id : null }
+}
 
 const argv = process.argv.slice(2)
 const argOf = (name, fallback) => {

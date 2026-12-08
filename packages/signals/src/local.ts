@@ -1,40 +1,13 @@
-/**
- * Local artifacts produced by *other* tools (guard incidents, vet reports, snapshots).
- *
- * Status: discovery only (M0/M1). Nothing here feeds a verdict yet, because the
- * schemas are third-party and unverified — see `audit/blind_spots.json` BS-04.
- * Reading them is still useful: `dsh-triage audit` lists what evidence already
- * exists on this machine, so M2 can start consuming the stable ones.
- *
- * Hard rule: read-only, bounded (no recursive walks outside the candidate list),
- * and tolerant of broken JSON (reported, never thrown).
- */
+/** Local tool artifacts. */
 
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 
+type S = string
 export type LocalArtifactKind = 'guard-incident' | 'vet-result' | 'savepoint' | 'unknown'
-
-export interface LocalArtifact {
-  readonly path: string
-  readonly kind: LocalArtifactKind
-  /** Parsed JSON when available; `null` when the file is not valid JSON. */
-  readonly raw: unknown
-  readonly bytes: number
-  readonly note: string
-}
-
-export interface DiscoverOptions {
-  /** Directory that contains the artifacts (usually the profile directory). */
-  readonly root: string
-  readonly maxFiles?: number
-}
-
-interface Candidate {
-  readonly relative: string
-  readonly kind: LocalArtifactKind
-  readonly directory: boolean
-}
+export type LocalArtifact = Readonly<{ path: S; kind: LocalArtifactKind; raw: unknown; bytes: number; note: S }>
+export type DiscoverOptions = Readonly<{ root: S; maxFiles?: number }>
+type Candidate = Readonly<{ relative: S; kind: LocalArtifactKind; directory: boolean }>
 
 const CANDIDATES: readonly Candidate[] = [
   { relative: '.guard/incidents', kind: 'guard-incident', directory: true },
@@ -43,62 +16,34 @@ const CANDIDATES: readonly Candidate[] = [
   { relative: '.vetting/vet-report.md', kind: 'vet-result', directory: false },
   { relative: '.savepoints', kind: 'savepoint', directory: true },
 ]
+const cmp = (a: S, b: S): number => (a < b ? -1 : a > b ? 1 : 0)
 
-/** Discover known artifacts under `root`; missing paths are simply absent. */
 export async function discoverLocalArtifacts(options: DiscoverOptions): Promise<readonly LocalArtifact[]> {
   const maxFiles = options.maxFiles ?? 40
-  const found: LocalArtifact[] = []
-
-  for (const candidate of CANDIDATES) {
-    const path = join(options.root, candidate.relative)
-    if (candidate.directory) {
-      const names = await safeReaddir(path)
-      for (const name of names.sort((a, b) => a.localeCompare(b)).slice(0, maxFiles)) {
-        if (!/\.(json|jsonl|md)$/i.test(name)) continue
-        const artifact = await readArtifact(join(path, name), candidate.kind)
-        if (artifact !== null) found.push(artifact)
-      }
-    } else {
-      const artifact = await readArtifact(path, candidate.kind)
-      if (artifact !== null) found.push(artifact)
+  const batches = await Promise.all(CANDIDATES.map(async (c) => {
+    const path = join(options.root, c.relative)
+    if (!c.directory) {
+      const a = await readArtifact(path, c.kind)
+      return a === null ? [] : [a]
     }
-  }
-
-  return found.sort((a, b) => a.path.localeCompare(b.path))
+    const names = (await safeReaddir(path)).sort(cmp).slice(0, maxFiles).filter((n) => /\.(json|jsonl|md)$/i.test(n))
+    return (await Promise.all(names.map((n) => readArtifact(join(path, n), c.kind)))).filter((a): a is LocalArtifact => a !== null)
+  }))
+  return batches.flat().sort((a, b) => cmp(a.path, b.path))
 }
 
-async function safeReaddir(path: string): Promise<string[]> {
-  try {
-    const entries = await readdir(path, { withFileTypes: true })
-    return entries.filter((entry) => entry.isFile()).map((entry) => entry.name)
-  } catch {
-    return []
-  }
+async function safeReaddir(path: S): Promise<S[]> {
+  try { return (await readdir(path, { withFileTypes: true })).filter((e) => e.isFile()).map((e) => e.name) } catch { return [] }
 }
 
-async function readArtifact(path: string, kind: LocalArtifactKind): Promise<LocalArtifact | null> {
+async function readArtifact(path: S, kind: LocalArtifactKind): Promise<LocalArtifact | null> {
   try {
     const info = await stat(path)
-    if (!info.isFile() || info.size > 4 * 1024 * 1024) {
-      return {
-        path,
-        kind,
-        raw: null,
-        bytes: info.size,
-        note: 'skipped: not a regular file under 4 MiB',
-      }
-    }
+    if (!info.isFile() || info.size > 4 * 1024 * 1024) return { path, kind, raw: null, bytes: info.size, note: 'skipped: not a regular file under 4 MiB' }
     const text = await readFile(path, 'utf8')
-    if (/\.md$/i.test(path)) {
-      return { path, kind, raw: null, bytes: info.size, note: 'markdown report (not parsed in M0)' }
-    }
-    try {
-      const parsed: unknown = JSON.parse(text)
-      return { path, kind, raw: parsed, bytes: info.size, note: 'parsed json (schema unverified)' }
-    } catch {
+    if (/\.md$/i.test(path)) return { path, kind, raw: null, bytes: info.size, note: 'markdown report (not parsed in M0)' }
+    try { return { path, kind, raw: JSON.parse(text) as unknown, bytes: info.size, note: 'parsed json (schema unverified)' } } catch {
       return { path, kind, raw: null, bytes: info.size, note: 'invalid json; kept for manual inspection only' }
     }
-  } catch {
-    return null
-  }
+  } catch { return null }
 }

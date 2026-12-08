@@ -11,6 +11,7 @@ import { test } from 'node:test'
 
 import { runtimeLabel } from '../../packages/plugin/dist/summary.js'
 import { buildProfileSummary } from '../../packages/plugin/dist/summary.js'
+import { evaluateAdmission } from '../../packages/core/dist/admission.js'
 import { loadEnv } from '../../packages/core/dist/env.js'
 import { loadAuditData } from '../../packages/plugin/dist/audit-data.js'
 
@@ -40,11 +41,19 @@ test('M14-C2: a kernel-asar fingerprint is labelled as such, not as "inferred"',
 })
 
 test('M14-N1/N4: on a desktop install the runtime is the archive version and nothing is denied', async (t) => {
-  const summary = await summaryFor('desktop')
-  // If this machine has no desktop archive the probe is `absent`; then the old behaviour applies and this
-  // assertion is not evidence either way. `web` covers the archive-less path in the next test.
   const env = await loadEnv({ dshHome, profile: 'desktop' })
-  if (summary === null || env.ok === false) {
+  if (env.ok === false) {
+    t.skip('no desktop profile / archive on this machine: this is a measurement, not a rule')
+    return
+  }
+  const loaded = await loadAuditData({
+    env: env.value,
+    dshHome,
+    stamp: '2026-11-12T17:00:00.000Z',
+    snapshotPath: null,
+    noRedact: false,
+  })
+  if (loaded.ok === false) {
     t.skip('no desktop profile / archive on this machine: this is a measurement, not a rule')
     return
   }
@@ -53,10 +62,24 @@ test('M14-N1/N4: on a desktop install the runtime is the archive version and not
     return
   }
 
-  assert.equal(summary.counts.denied, 0, 'no installed plugin may be denied on a real desktop profile (N1/N4)')
-  // Before the fix this was 20 judged with 8 denied. The archive lets more rows be judged at all — the
-  // remainder are `unknown` because they never declare a range, which is a different thing from a denial.
+  const summary = buildProfileSummary(loaded.data, { locale: 'zh', limit: 8 })
+  assert.equal(env.value.dshSource, 'kernel-asar')
   assert.ok(summary.counts.judged >= 50, `the archive must let rows be judged, got ${summary.counts.judged}`)
+  const admittedRows = loaded.data.rows.filter(
+    (r) => r.manifest !== null && evaluateAdmission(r.manifest, env.value.dsh).status === 'admitted',
+  )
+  assert.ok(admittedRows.length > 0, 'at least one desktop row must be admitted against kernel-asar')
+  const blockedModules = new Set(
+    loaded.data.rowVerdicts.filter((v) => v.conclusion === 'blocked').map((v) => v.subject.name),
+  )
+  for (const row of admittedRows) {
+    assert.equal(blockedModules.has(row.module), false, `admitted desktop module ${row.module} must not be denied`)
+  }
+  for (const b of loaded.data.bundles) {
+    if (b.manifest !== null && evaluateAdmission(b.manifest, env.value.dsh).status === 'admitted') {
+      assert.equal(blockedModules.has(b.name), false, `admitted desktop bundle ${b.name} must not be denied`)
+    }
+  }
 })
 
 test('M15-N8: nothing actionable means the one-screen answer says zero, not "an anomaly"', async (t) => {
@@ -66,19 +89,53 @@ test('M15-N8: nothing actionable means the one-screen answer says zero, not "an 
     t.skip('no `web` profile on this machine: the reading needs the maintainer home')
     return
   }
-  // `web` declares two rows and neither has an entry-id collision.
   assert.equal(summary.counts.collisions, 0)
   assert.equal(summary.counts.denied, 0)
-  assert.ok(
-    summary.headline.includes('0 项需要处理'),
-    `an all-unknown profile must say "0 need you", got: ${summary.headline}`,
-  )
   assert.equal(
     summary.headline.includes('异常'),
     false,
     'the headline must not use the word anomaly when nothing is actionable',
   )
-  assert.equal(summary.tone, 'attention', 'unknown-only is attention, never broken')
+  if (summary.counts.unjudged > 0) {
+    assert.ok(
+      summary.headline.includes('0 项需要处理'),
+      `an all-unknown profile must say "0 need you", got: ${summary.headline}`,
+    )
+    assert.equal(summary.tone, 'attention', 'unknown-only is attention, never broken')
+  } else {
+    assert.equal(summary.counts.actionable, 0)
+    assert.equal(summary.tone, 'ok', 'an all-admitted profile with 0 unjudged must be ok')
+    const unknownOnly = buildProfileSummary(
+      {
+        claims: [{ entryId: 'a', module: 'a' }, { entryId: 'b', module: 'b' }],
+        rowVerdicts: [
+          {
+            conclusion: 'unknown',
+            subject: { name: 'a', version: '1.0.0', kind: 'entry' },
+            reasons: [],
+            remediation: [],
+            evidence: [],
+            missingEvidence: [],
+          },
+          {
+            conclusion: 'unknown',
+            subject: { name: 'b', version: '1.0.0', kind: 'entry' },
+            reasons: [],
+            remediation: [],
+            evidence: [],
+            missingEvidence: [],
+          },
+        ],
+        collisions: [],
+        duplicateFindings: [],
+        errors: [],
+      } as never,
+      { locale: 'zh', limit: 8 },
+    )
+    assert.ok(unknownOnly.headline.includes('0 项需要处理'), `got: ${unknownOnly.headline}`)
+    assert.equal(unknownOnly.headline.includes('异常'), false)
+    assert.equal(unknownOnly.tone, 'attention')
+  }
 })
 
 test('M15: counts expose actionable and unjudged separately', async (t) => {

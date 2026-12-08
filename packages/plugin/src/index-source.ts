@@ -1,187 +1,91 @@
-/**
- * A format-1 plugin-market index built from OUR OWN measurements (M4-b / T-403).
- *
- * WHY THIS IS ONLY A FILTER: the format has no verdict field — unknown members are dropped by the
- * upstream validator (measured: `@deepseek-ai/dsh-plugin-market-index@0.2.1-rc.4`). So the only honest
- * difference this project can make in an index is WHICH versions appear: versions a recorded probe
- * reached `go` on, for a dsh range that covers the runtime it was measured against. Everything else
- * (title, versions, timestamps) is declared metadata copied from the registry, never invented here.
- *
- * WHAT IT REFUSES TO DO: invent a `publishTimestamp` (the validator wants per-version integer seconds
- * and the registry is the only source), list a version nobody measured, or carry a verdict in a field
- * the format does not define.
- */
+/** Format-1 market index. */
 
-/** One eligible version, assembled by the caller from evidence + registry metadata. */
-export interface IndexEntry {
-  readonly name: string
-  readonly version: string
-  /** Unix seconds, from the registry's per-version `time`. Never derived from something else. */
-  readonly publishTimestamp: number
-  /** The `engines.dsh` range the package declared for this version, when it declared one. */
-  readonly dshRange: string | null
-  readonly title?: { readonly en: string; readonly zh?: string }
-}
+import { compareAscii, pushBucket } from '@dsh-triage/core'
 
-export interface MarketIndexDocument {
-  readonly format: 1
-  readonly title: { readonly en: string; readonly zh: string }
-  readonly description: { readonly en: string; readonly zh: string }
-  readonly metadata: { readonly categories: Record<string, unknown>; readonly labels: Record<string, unknown>; readonly sortKeys: Record<string, unknown> }
-  readonly plugins: readonly {
-    readonly name: string
-    readonly title?: { readonly en: string; readonly zh?: string }
-    readonly metadata: { readonly keywords: readonly string[] }
-    readonly versions: readonly {
-      readonly version: string
-      readonly publishTimestamp: number
-      readonly source: { readonly type: 'npm' }
-      readonly engines?: { readonly dsh?: string }
-    }[]
-  }[]
-}
+type S = string
+type LocTitle = Readonly<{ en: S; zh?: S }>
+export type IndexEntry = Readonly<{ name: S; version: S; publishTimestamp: number; dshRange: S | null; title?: LocTitle }>
+export type MarketIndexDocument = Readonly<{
+  format: 1; title: Readonly<{ en: S; zh: S }>; description: Readonly<{ en: S; zh: S }>
+  metadata: Readonly<{ categories: Record<S, unknown>; labels: Record<S, unknown>; sortKeys: Record<S, unknown> }>
+  plugins: readonly Readonly<{ name: S; title?: LocTitle; metadata: Readonly<{ keywords: readonly S[] }>; versions: readonly Readonly<{ version: S; publishTimestamp: number; source: Readonly<{ type: 'npm' }>; engines?: Readonly<{ dsh?: S }> }>[] }>[]
+}>
+export type MeasuredCandidate = Readonly<{
+  generated_at?: unknown; conclusion?: unknown
+  candidate?: Readonly<{ package?: unknown; kind?: unknown; resolved?: Readonly<{ version?: unknown }> | null }>
+  runtime?: Readonly<{ version?: unknown }> | null; sandbox?: Readonly<{ hook_config?: unknown }> | null
+}>
 
-/** Only exact SemVer may appear in an index (the validator rejects ranges and tags). */
 const EXACT_SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u
-
-/** A `workspace:` range is invalid in a published index, and an empty one says nothing. */
-function usableRange(range: string | null): string | null {
+const usableRange = (range: S | null): S | null => {
   if (range === null) return null
-  const trimmed = range.trim()
-  if (trimmed === '' || trimmed.startsWith('workspace:')) return null
-  return trimmed
+  const t = range.trim()
+  return t === '' || t.startsWith('workspace:') ? null : t
 }
 
-/**
- * Build the document. Entries that cannot be stated exactly (bad SemVer, no timestamp) are dropped and
- * reported, because a skipped entry is a fact about the evidence while a fabricated one is a lie.
- */
-export function buildMarketIndex(
-  entries: readonly IndexEntry[],
-  options: { readonly generatedFor?: string } = {},
-): { document: MarketIndexDocument; skipped: { name: string; version: string; reason: string }[] } {
-  const skipped: { name: string; version: string; reason: string }[] = []
-  const byName = new Map<string, IndexEntry[]>()
-  for (const entry of entries) {
-    if (!EXACT_SEMVER.test(entry.version)) {
-      skipped.push({ name: entry.name, version: entry.version, reason: 'not an exact SemVer version' })
+export function buildMarketIndex(entries: readonly IndexEntry[], options: { readonly generatedFor?: S } = {}): { document: MarketIndexDocument; skipped: { name: S; version: S; reason: S }[] } {
+  const skipped: { name: S; version: S; reason: S }[] = [], byName = new Map<S, IndexEntry[]>()
+  for (const e of entries) {
+    const bad = !EXACT_SEMVER.test(e.version) ? 'not an exact SemVer version' : !Number.isInteger(e.publishTimestamp) || e.publishTimestamp <= 0 ? 'no per-version publish timestamp' : null
+    if (bad !== null) {
+      skipped.push({ name: e.name, version: e.version, reason: bad })
       continue
     }
-    if (!Number.isInteger(entry.publishTimestamp) || entry.publishTimestamp <= 0) {
-      skipped.push({ name: entry.name, version: entry.version, reason: 'no per-version publish timestamp' })
-      continue
-    }
-    const list = byName.get(entry.name) ?? []
-    list.push(entry)
-    byName.set(entry.name, list)
+    pushBucket(byName, e.name, e)
   }
-
-  const plugins = [...byName.entries()]
-    .sort(([left], [right]) => left.localeCompare(right))
-    .map(([name, list]) => {
-      const versions = [...list]
-        .sort((left, right) => (left.version === right.version ? 0 : left.version < right.version ? 1 : -1))
-        .map((entry) => {
-          const dsh = usableRange(entry.dshRange)
-          return {
-            version: entry.version,
-            publishTimestamp: entry.publishTimestamp,
-            source: { type: 'npm' as const },
-            ...(dsh === null ? {} : { engines: { dsh } }),
-          }
-        })
-      const first = list[0]!
-      return {
-        name,
-        ...(first.title === undefined ? {} : { title: first.title }),
-        metadata: { keywords: ['dsh-plugin'] },
-        versions,
-      }
-    })
-
-  const forRuntime = options.generatedFor ?? 'the local runtime'
+  const plugins = [...byName.entries()].sort(([l], [r]) => compareAscii(l, r)).map(([name, list]) => ({
+    name, ...(list[0]!.title === undefined ? {} : { title: list[0]!.title }), metadata: { keywords: ['dsh-plugin'] },
+    versions: [...list].sort((l, r) => (l.version === r.version ? 0 : l.version < r.version ? 1 : -1)).map((e) => {
+      const dsh = usableRange(e.dshRange)
+      return { version: e.version, publishTimestamp: e.publishTimestamp, source: { type: 'npm' as const }, ...(dsh === null ? {} : { engines: { dsh } }) }
+    }),
+  }))
+  const forRt = options.generatedFor ?? 'the local runtime'
   return {
     document: {
-      format: 1,
-      title: { en: 'Triage-verified DSH plugins', zh: '分诊台实测通过的 DSH 插件' },
+      format: 1, title: { en: 'Triage-verified DSH plugins', zh: '分诊台实测通过的 DSH 插件' },
       description: {
-        en: `Only versions a local dsh-triage run reached "go" on, measured against ${forRuntime}. An absent package was never measured here — not a judgement.`,
-        zh: `只收录在本地 dsh-triage 实测得到 go 的版本，测量基准是 ${forRuntime}。没出现的包=这里没测过，不是判定。`,
+        en: `Only versions a local dsh-triage run reached "go" on, measured against ${forRt}. An absent package was never measured here — not a judgement.`,
+        zh: `只收录在本地 dsh-triage 实测得到 go 的版本，测量基准是 ${forRt}。没出现的包=这里没测过，不是判定。`,
       },
-      metadata: { categories: {}, labels: {}, sortKeys: {} },
-      plugins,
+      metadata: { categories: {}, labels: {}, sortKeys: {} }, plugins,
     },
     skipped,
   }
 }
 
-/** The subset of a probe artifact this module reads. */
-export interface MeasuredCandidate {
-  readonly generated_at?: unknown
-  readonly conclusion?: unknown
-  readonly candidate?: {
-    readonly package?: unknown
-    readonly kind?: unknown
-    readonly resolved?: { readonly version?: unknown } | null
-  }
-  readonly runtime?: { readonly version?: unknown } | null
-  readonly sandbox?: { readonly hook_config?: unknown } | null
-}
-
-/**
- * Turn recorded runs into index entries: newest `go` per package, registry candidates only (a local
- * directory has no npm version to publish), diagnostics excluded (R26 rule).
- */
 export function entriesFromEvidence(
-  records: readonly { readonly artifact: string; readonly payload: MeasuredCandidate }[],
-  publishTimes: (name: string, version: string) => number | null,
-  ranges: (name: string, version: string) => string | null,
-): { entries: IndexEntry[]; excluded: { package: string; reason: string }[] } {
-  const newest = new Map<string, { version: string; generatedAt: string }>()
-  /** Why a package did NOT make it in; only reported when it contributes no entry at all. */
-  const reasons = new Map<string, string>()
-  for (const record of records) {
-    const name = record.payload.candidate?.package
+  records: readonly { readonly artifact: S; readonly payload: MeasuredCandidate }[],
+  publishTimes: (name: S, version: S) => number | null,
+  ranges: (name: S, version: S) => S | null,
+): { entries: IndexEntry[]; excluded: { package: S; reason: S }[] } {
+  const newest = new Map<S, { version: S; generatedAt: S }>(), reasons = new Map<S, S>()
+  for (const r of records) {
+    const p = r.payload, name = p.candidate?.package
     if (typeof name !== 'string') continue
-    const version = record.payload.candidate?.resolved?.version
-    const generatedAt = String(record.payload.generated_at ?? '')
-    const reason =
-      record.payload.candidate?.kind !== 'registry'
-        ? 'not a registry candidate (no npm version to list)'
-        : record.payload.sandbox?.hook_config !== undefined && record.payload.sandbox?.hook_config !== null
-          ? 'recorded through a diagnostic hook'
-          : record.payload.conclusion !== 'go'
-            ? `conclusion was ${String(record.payload.conclusion)}`
-            : typeof version !== 'string'
-              ? 'no resolved version recorded'
-              : null
+    const ver = p.candidate?.resolved?.version, at = String(p.generated_at ?? '')
+    const reason = p.candidate?.kind !== 'registry' ? 'not a registry candidate (no npm version to list)'
+      : p.sandbox?.hook_config != null ? 'recorded through a diagnostic hook'
+      : p.conclusion !== 'go' ? `conclusion was ${String(p.conclusion)}`
+      : typeof ver !== 'string' ? 'no resolved version recorded' : null
     if (reason !== null) {
-      // The newest record explains the CURRENT state; an older failure does not describe today.
-      const previousAt = newest.get(`${name}|why`)?.generatedAt ?? ''
-      if (generatedAt >= previousAt) {
+      if (at >= (newest.get(`${name}|why`)?.generatedAt ?? '')) {
         reasons.set(name, reason)
-        newest.set(`${name}|why`, { version: '', generatedAt })
+        newest.set(`${name}|why`, { version: '', generatedAt: at })
       }
       continue
     }
-    const current = newest.get(name)
-    if (current === undefined || generatedAt > current.generatedAt) newest.set(name, { version: version as string, generatedAt })
+    const cur = newest.get(name)
+    if (cur === undefined || at > cur.generatedAt) newest.set(name, { version: ver as S, generatedAt: at })
   }
-
-  const entries: IndexEntry[] = []
-  const excluded: { package: string; reason: string }[] = []
-  for (const [name, chosen] of [...newest.entries()].filter(([key]) => !key.endsWith('|why')).sort(([left], [right]) => left.localeCompare(right))) {
-    const publishTimestamp = publishTimes(name, chosen.version)
-    if (publishTimestamp === null) {
-      excluded.push({ package: name, reason: 'the registry published no timestamp for that version' })
-      continue
-    }
-    entries.push({ name, version: chosen.version, publishTimestamp, dshRange: ranges(name, chosen.version) })
+  const entries: IndexEntry[] = [], excluded: { package: S; reason: S }[] = []
+  for (const [name, c] of [...newest.entries()].filter(([k]) => !k.endsWith('|why')).sort(([l], [r]) => compareAscii(l, r))) {
+    const ts = publishTimes(name, c.version)
+    if (ts === null) excluded.push({ package: name, reason: 'the registry published no timestamp for that version' })
+    else entries.push({ name, version: c.version, publishTimestamp: ts, dshRange: ranges(name, c.version) })
   }
-  // A package that never reached `go` is reported once, with its newest reason.
-  for (const [name, reason] of [...reasons.entries()].sort(([left], [right]) => left.localeCompare(right))) {
-    if (entries.some((entry) => entry.name === name)) continue
-    excluded.push({ package: name, reason })
+  for (const [name, reason] of [...reasons.entries()].sort(([l], [r]) => compareAscii(l, r))) {
+    if (!entries.some((e) => e.name === name)) excluded.push({ package: name, reason })
   }
   return { entries, excluded }
 }

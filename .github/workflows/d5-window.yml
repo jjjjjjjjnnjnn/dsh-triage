@@ -11,10 +11,12 @@ name: d5 window guard
 #
 # IT RETIRES ITSELF after the window closes (`today > window.to`): from then on the D5 verdict is
 # the authority, and a missing day is a fact for that verdict rather than a scheduling alarm.
+#
+# RETIRED (2026-12-07): The D5 window (2026-11-01T20:24:37Z .. 2026-11-15T20:24:37Z) closed with
+# terminal verdict `fail` (data/results/d5-evidence-2026-11-16T07-05-00-000Z.json). Daily scheduled
+# cron runs are disabled; `workflow_dispatch` remains available for manual re-verification.
 
 on:
-  schedule:
-    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:

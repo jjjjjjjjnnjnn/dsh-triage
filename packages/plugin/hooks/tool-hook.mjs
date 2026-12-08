@@ -1,221 +1,99 @@
-/**
- * In-process agent-tool probe (T-404, R36).
- *
- * WHY THIS FILE RUNS INSIDE THE SANDBOX HOST: `tests/unit/host-tool.test.ts` proves the definition
- * shape and the degradation rules against fakes. It cannot prove the one thing a user pays for:
- * that a REAL Host, running a REAL profile, exposes `compat_verdict` to the model and that one
- * call comes back with a verdict. So this probe is mounted through a launcher `--patch` overlay
- * (never in the profile manifest), asks the registry what the model can see, then calls the tool.
- *
- * WHAT IT REPORTS, AND WHAT IT DOES NOT:
- *  - `model_visible` is read from `tools.schemas()` — the exact allowlisted projection upstream
- *    sends to the model (name / description / parameters). If our tool is absent there, the model
- *    cannot call it no matter what `register()` returned.
- *  - `calls[].via` says which path answered: `registry` means the call went through
- *    `tools.execute()` (pre-execute policy, guards, timeout wrappers and all); `definition` means
- *    the registry refused it (e.g. a `ptc` deployment denies model-direct calls) and the probe
- *    invoked the registered definition directly. Both are recorded, neither is presented as the
- *    other.
- *  - It never mutates the profile, never installs anything, and never writes outside `config.out`.
- */
-
 import { writeFileSync } from 'node:fs'
 
-/** Cordis metadata: this row needs the tool registry, and mounts only once it exists. */
-export const name = 'triage-tool-probe'
-export const inject = ['tools']
+export const name = 'triage-tool-probe', inject = ['tools']
+let applyN = 0, latestGen = 0
 
-/** One generation guard: only the newest apply may write (the R17 lesson, kept). */
-let applyCount = 0
-let newestGeneration = 0
-
-export function apply(ctx, config = {}) {
-  const out = config.out ?? null
+export function apply(ctx, cfg = {}) {
+  const out = cfg.out ?? null
   if (out === null) throw new Error('triage-tool-probe needs config.out')
-  const toolName = config.toolName ?? 'compat_verdict'
-  const calls = Array.isArray(config.calls) ? config.calls : []
-  /** How long to wait for the row to register: both rows mount at boot, order is not guaranteed. */
-  const waitMs = Number(config.waitMs ?? 30000)
-  const started = Date.now()
-  const generation = ++applyCount
-  newestGeneration = generation
-  const isNewest = () => generation === newestGeneration
-  const write = (payload) => writeFileSync(out, `${JSON.stringify(payload, null, 2)}\n`, 'utf8')
+  const tool = cfg.toolName ?? 'compat_verdict', calls = Array.isArray(cfg.calls) ? cfg.calls : []
+  const waitMs = Number(cfg.waitMs ?? 30000), started = Date.now(), gen = ++applyN
+  latestGen = gen
+  const live = () => gen === latestGen, T = ctx.tools
 
-  // Not awaited: holding our own fiber in `loading` would delay the very registration we wait for.
   void (async () => {
-    let definition = null
-    let waited = 0
+    let def = null, waited = 0
     for (;;) {
-      try {
-        definition = typeof ctx.tools.get === 'function' ? ctx.tools.get(toolName) : null
-      } catch {
-        definition = null
-      }
-      if (definition !== null && definition !== undefined) break
-      waited = Date.now() - started
-      if (waited >= waitMs) break
-      await sleep(250)
-      if (!isNewest()) return
+      try { def = typeof T.get === 'function' ? T.get(tool) : null } catch { def = null }
+      if (def != null || (waited = Date.now() - started) >= waitMs) break
+      await new Promise((r) => setTimeout(r, 250))
+      if (!live()) return
     }
-
-    let schemas = []
-    let schemasError = null
+    let schemas = [], schemasErr = null
     try {
-      const read = typeof ctx.tools.schemas === 'function' ? ctx.tools.schemas() : null
-      if (Array.isArray(read)) schemas = read
-      else schemasError = 'tools.schemas() did not return an array'
-    } catch (error) {
-      schemasError = describe(error)
+      const r = typeof T.schemas === 'function' ? T.schemas() : null
+      if (Array.isArray(r)) schemas = r
+      else schemasErr = 'tools.schemas() did not return an array'
+    } catch (e) { schemasErr = describe(e) }
+    const vis = schemas.find((s) => s?.name === tool) ?? null, results = [], neg = `${tool}__not_registered`
+    for (const [i, spec] of calls.entries()) {
+      results.push(await callOnce(T, def, tool, spec, i))
+      if (!live()) return
     }
-    const visible = schemas.find((schema) => schema?.name === toolName) ?? null
-
-    const results = []
-    for (const [index, spec] of calls.entries()) {
-      results.push(await callOnce(ctx, definition, toolName, spec, index))
-      if (!isNewest()) return
-    }
-
-    /*
-     * Negative control, in the same run: a name that is not registered must be absent from both
-     * views. Without it, "the tool is visible" could be a registry that reports everything.
-     */
-    let absent = null
-    try {
-      const missing = typeof ctx.tools.get === 'function' ? ctx.tools.get(`${toolName}__not_registered`) : undefined
-      absent = { name: `${toolName}__not_registered`, found: missing !== undefined && missing !== null }
-    } catch (error) {
-      absent = { name: `${toolName}__not_registered`, found: null, error: describe(error) }
-    }
-
-    write({
-      kind: 'agent-tool',
-      settled: true,
-      sampled_at: new Date().toISOString(),
-      profile: config.profile ?? null,
-      runtime_version: config.runtimeVersion ?? null,
-      wait_ms_wall_clock: Date.now() - started,
-      tool: {
-        name: toolName,
-        registered: definition !== null && definition !== undefined,
-        registration_waited_ms: waited,
-        definition_has_execute: typeof definition?.execute === 'function',
-        definition_timeout_ms: typeof definition?.timeoutMs === 'number' ? definition.timeoutMs : null,
-      },
+    let absent
+    try { absent = { name: neg, found: (typeof T.get === 'function' ? T.get(neg) : undefined) != null } } catch (e) { absent = { name: neg, found: null, error: describe(e) } }
+    const props = vis?.parameters?.properties, req = vis?.parameters?.required
+    writeFileSync(out, `${JSON.stringify({
+      kind: 'agent-tool', settled: true, sampled_at: new Date().toISOString(), profile: cfg.profile ?? null,
+      runtime_version: cfg.runtimeVersion ?? null, wait_ms_wall_clock: Date.now() - started,
+      tool: { name: tool, registered: def != null, registration_waited_ms: waited, definition_has_execute: typeof def?.execute === 'function', definition_timeout_ms: typeof def?.timeoutMs === 'number' ? def.timeoutMs : null },
       model_visible: {
-        in_schemas: visible !== null,
-        description_chars: typeof visible?.description === 'string' ? visible.description.length : 0,
-        parameter_keys: isRecord(visible?.parameters?.properties) ? Object.keys(visible.parameters.properties) : [],
-        required: Array.isArray(visible?.parameters?.required) ? visible.parameters.required : [],
-        tool_count: schemas.length,
-        schema_names: schemas.map((schema) => schema?.name).filter((value) => typeof value === 'string').slice(0, 60),
-        error: schemasError,
+        in_schemas: vis !== null, description_chars: typeof vis?.description === 'string' ? vis.description.length : 0,
+        parameter_keys: isRec(props) ? Object.keys(props) : [], required: Array.isArray(req) ? req : [],
+        tool_count: schemas.length, schema_names: schemas.map((s) => s?.name).filter((v) => typeof v === 'string').slice(0, 60), error: schemasErr,
       },
-      calls: results,
-      negative_control: absent,
-    })
+      calls: results, negative_control: absent,
+    }, null, 2)}\n`, 'utf8')
   })()
 }
 
-/**
- * Call the tool once, preferring the registry pipeline.
- *
- * `tools.execute()` is what a model's call actually goes through, so it is tried first. It can
- * legitimately refuse (a `ptc` deployment denies model-direct names) — that refusal is recorded
- * and the definition is invoked directly, because "the definition answers in this Host" is still
- * a real claim, just a narrower one.
- */
-async function callOnce(ctx, definition, toolName, spec, index) {
-  const args = { package: spec }
-  const base = { spec, index }
-  if (definition === null || definition === undefined) {
-    return { ...base, via: 'none', is_error: true, detail: 'the tool never registered in this Host' }
-  }
-  const signal = AbortSignal.timeout(60_000)
-  const startedAt = Date.now()
-  if (typeof ctx.tools.execute === 'function') {
+async function callOnce(T, def, tool, spec, index) {
+  const args = { package: spec }, base = { spec, index }
+  if (def == null) return { ...base, via: 'none', is_error: true, detail: 'the tool never registered in this Host' }
+  const t0 = Date.now()
+  let refusal
+  if (typeof T.execute === 'function') {
     try {
-      const result = await ctx.tools.execute({ callId: `triage-probe-${index}`, name: toolName, arguments: args, signal })
-      const value = result?.isError === true ? null : result?.value
-      if (typeof value === 'string') {
-        return { ...base, via: 'registry', is_error: false, ms: Date.now() - startedAt, ...summarize(value) }
-      }
-      const failure = result?.isError === true ? describe(result.error ?? result) : 'tools.execute() returned no value'
-      // Fall through to the definition: a refusal by policy is a fact to record, not a dead end.
-      const fallback = await callDefinition(definition, args, startedAt)
-      return { ...base, ...fallback, registry_refusal: failure.slice(0, 240) }
-    } catch (error) {
-      const refusal = describe(error)
-      const fallback = await callDefinition(definition, args, startedAt)
-      return { ...base, ...fallback, registry_refusal: refusal.slice(0, 240) }
-    }
+      const res = await T.execute({ callId: `triage-probe-${index}`, name: tool, arguments: args, signal: AbortSignal.timeout(60_000) })
+      const val = res?.isError === true ? null : res?.value
+      if (typeof val === 'string') return { ...base, via: 'registry', is_error: false, ms: Date.now() - t0, ...summarize(val) }
+      refusal = res?.isError === true ? describe(res.error ?? res) : 'tools.execute() returned no value'
+    } catch (e) { refusal = describe(e) }
   }
-  return { ...base, ...(await callDefinition(definition, args, startedAt)) }
+  const fb = await callDef(def, args, t0)
+  return refusal === undefined ? { ...base, ...fb } : { ...base, ...fb, registry_refusal: refusal.slice(0, 240) }
 }
 
-async function callDefinition(definition, args, startedAt) {
+async function callDef(def, args, t0) {
   try {
-    const value = await definition.execute(args, { signal: AbortSignal.timeout(60_000) })
-    if (typeof value !== 'string') {
-      return { via: 'definition', is_error: true, ms: Date.now() - startedAt, detail: 'execute() did not return a string' }
-    }
-    return { via: 'definition', is_error: false, ms: Date.now() - startedAt, ...summarize(value) }
-  } catch (error) {
-    return { via: 'definition', is_error: true, ms: Date.now() - startedAt, detail: describe(error).slice(0, 400) }
-  }
+    const val = await def.execute(args, { signal: AbortSignal.timeout(60_000) })
+    return { via: 'definition', ms: Date.now() - t0, ...(typeof val !== 'string' ? { is_error: true, detail: 'execute() did not return a string' } : { is_error: false, ...summarize(val) }) }
+  } catch (e) { return { via: 'definition', is_error: true, ms: Date.now() - t0, detail: describe(e).slice(0, 400) } }
 }
 
-/** Only the fields an artifact needs: the model-facing answer, parsed, plus its headline. */
 function summarize(value) {
-  let payload = null
-  try {
-    payload = JSON.parse(value)
-  } catch {
-    return { is_error: true, detail: 'the tool returned a non-JSON string' }
-  }
+  let p
+  try { p = JSON.parse(value) } catch { return { is_error: true, detail: 'the tool returned a non-JSON string' } }
   return {
-    conclusion: payload?.conclusion ?? null,
-    subject: payload?.subject ?? null,
-    admission: payload?.admission ?? null,
-    reason_message_ids: Array.isArray(payload?.verdict?.reasons)
-      ? payload.verdict.reasons.map((reason) => reason?.messageId).filter((id) => typeof id === 'string')
-      : [],
-    missing_evidence: Array.isArray(payload?.verdict?.missingEvidence) ? payload.verdict.missingEvidence : [],
-    limits: Array.isArray(payload?.limits) ? payload.limits.length : 0,
-    payload_bytes: value.length,
-    payload,
+    conclusion: p?.conclusion ?? null, subject: p?.subject ?? null, admission: p?.admission ?? null,
+    reason_message_ids: Array.isArray(p?.verdict?.reasons) ? p.verdict.reasons.map((r) => r?.messageId).filter((id) => typeof id === 'string') : [],
+    missing_evidence: Array.isArray(p?.verdict?.missingEvidence) ? p.verdict.missingEvidence : [],
+    limits: Array.isArray(p?.limits) ? p.limits.length : 0, payload_bytes: value.length, payload: p,
   }
 }
 
-function isRecord(value) {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
-function describe(error) {
-  /*
-   * R40: `String(value)` on a non-Error object gives `[object Object]`, and that is what the
-   * first ptc run recorded as every registry refusal — a reason field that explains nothing.
-   * Harness errors are not always `Error` instances (Cordis rejects with plain objects), so
-   * read the usual fields, then fall back to a shallow JSON dump, then to the tag.
-   */
-  if (typeof error === 'string') return error
-  if (error instanceof Error) return `${error.name}: ${error.message}`
-  if (error !== null && typeof error === 'object') {
-    const code = typeof error.code === 'string' ? error.code : null
-    const message = typeof error.message === 'string' ? error.message : null
-    const name = typeof error.name === 'string' ? error.name : null
-    if (code !== null || message !== null) return [code, name, message].filter((part) => part !== null && part !== '').join(': ')
+const isRec = (v) => typeof v === 'object' && v !== null && !Array.isArray(v)
+function describe(e) {
+  if (typeof e === 'string') return e
+  if (e instanceof Error) return `${e.name}: ${e.message}`
+  if (isRec(e)) {
+    const parts = [e.code, e.name, e.message].filter((p) => typeof p === 'string' && p !== '')
+    if (parts.length > 0) return parts.join(': ')
     try {
-      const text = JSON.stringify(error)
-      if (typeof text === 'string' && text !== '{}') return text
-    } catch {
-      // circular or otherwise unserialisable — fall through to the tag
-    }
-    return Object.prototype.toString.call(error)
+      const t = JSON.stringify(e)
+      if (t && t !== '{}') return t
+    } catch {}
+    return Object.prototype.toString.call(e)
   }
-  return String(error)
+  return String(e)
 }

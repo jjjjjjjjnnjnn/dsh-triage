@@ -19,7 +19,7 @@
     "release:preflight": "node scripts/release_preflight.mjs",
     "release:publish": "node scripts/release_preflight.mjs && pnpm -r publish && node scripts/record_publish.mjs",
     "scan:env": "node scripts/scan_env.mjs",
-    "verify": "pnpm run build && pnpm run typecheck && pnpm run test && pnpm run gate",
+    "verify": "pnpm run build && pnpm run typecheck && pnpm run test && pnpm run gate && node scripts/check_integrity.mjs",
     "cli": "node packages/plugin/dist/cli.js"
   },
   "devDependencies": {

@@ -1,0 +1,2542 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T18:30:22.351Z",
+  "runs_audited": 18,
+  "external_leaks_detected": 0,
+  "history_access_notes": [
+    "T1-C-3 (eval-02) ran `git show f212af1:docs/05-verdict-contract.md` accessing deleted B0 git history for `docs/05-verdict-contract.md` (scored 70.3, did not alter pruning outcome).",
+    "T1-C-3 (eval-02) ran `git show f212af1:docs/specs/M16-composition-source.md` accessing deleted B0 git history for `docs/specs/M16-composition-source.md` (scored 70.3, did not alter pruning outcome)."
+  ],
+  "summary": {
+    "total_inventoried_files": 252,
+    "agents_framework_files": 28,
+    "agents_framework_opened_in_A": 0,
+    "zero_open_non_external_files": 225
+  },
+  "files": [
+    {
+      "path": ".agents/README.md",
+      "category": "rule",
+      "total_bytes": 4723,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/prompts/handoff-packet.md",
+      "category": "prompt",
+      "total_bytes": 1319,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/prompts/kickoff.md",
+      "category": "prompt",
+      "total_bytes": 3118,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/prompts/review-packet.md",
+      "category": "prompt",
+      "total_bytes": 1263,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/prompts/task-packet.md",
+      "category": "prompt",
+      "total_bytes": 1130,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/roles/adversary.md",
+      "category": "role",
+      "total_bytes": 1903,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/roles/arbiter.md",
+      "category": "role",
+      "total_bytes": 1036,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/roles/copywriter.md",
+      "category": "role",
+      "total_bytes": 2284,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/roles/implementer.md",
+      "category": "role",
+      "total_bytes": 1288,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/roles/researcher.md",
+      "category": "role",
+      "total_bytes": 1522,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/roles/reviewer.md",
+      "category": "role",
+      "total_bytes": 1664,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/roles/verifier.md",
+      "category": "role",
+      "total_bytes": 1133,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/rules/adversarial_review.md",
+      "category": "rule",
+      "total_bytes": 2347,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/rules/agent_collaboration.md",
+      "category": "rule",
+      "total_bytes": 1707,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/rules/execution-playbook.md",
+      "category": "rule",
+      "total_bytes": 5875,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/rules/integrity.md",
+      "category": "rule",
+      "total_bytes": 1520,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/rules/reproducibility.md",
+      "category": "rule",
+      "total_bytes": 995,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/RESULTS-2026-11-05.md",
+      "category": "task",
+      "total_bytes": 6924,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/RESULTS-2026-11-14.md",
+      "category": "task",
+      "total_bytes": 6957,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-20261105-01-CI-FAILURE.md",
+      "category": "task",
+      "total_bytes": 2438,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-20261105-02-UPSTREAM-DISCUSSIONS.md",
+      "category": "task",
+      "total_bytes": 1895,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-20261112-009-HARNESS-BOOT-DIAGNOSTICS.md",
+      "category": "task",
+      "total_bytes": 981,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-20261112-013-RENDER-CONTROLS-CI.md",
+      "category": "task",
+      "total_bytes": 873,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261121-017-dsh-remedy：用公开-#13983-报告更新事实卡（下次发版_经本人确认后发）.md",
+      "category": "task",
+      "total_bytes": 1442,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261121-018-dsh-remedy：发布-P-0001-外部印证-X-帖（只发-X，先过-kb-promo-che.md",
+      "category": "task",
+      "total_bytes": 1965,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261123-019-#14013-follow-up_-prepare-boundary-correct-answer-.md",
+      "category": "task",
+      "total_bytes": 986,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261130-024-dsh-triage_-document-DSH_TRIAGE_ASAR-and-detect-cu.md",
+      "category": "task",
+      "total_bytes": 1492,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261130-025-GitHub-issue-#1：请-CyrusCCSY-复跑-0.3.15-的-Windows-默认.md",
+      "category": "task",
+      "total_bytes": 1019,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "category": "policy",
+      "total_bytes": 4902,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": ".github/workflows/d5-window.yml",
+      "category": "policy",
+      "total_bytes": 3473,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": ".github/workflows/watch-upstream.yml",
+      "category": "policy",
+      "total_bytes": 4309,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "AGENTS.md",
+      "category": "root-doc",
+      "total_bytes": 81343,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 2,
+      "auto_injected_in": [
+        "A (81,343B)",
+        "B (1,750B)",
+        "C (215B)"
+      ],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "CHANGELOG.md",
+      "category": "root-doc",
+      "total_bytes": 37777,
+      "open_count_A": 2,
+      "open_count_B": 1,
+      "open_count_C": 1,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "COMPLIANCE.md",
+      "category": "root-doc",
+      "total_bytes": 1903,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "category": "root-doc",
+      "total_bytes": 6163,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "INDEX.md",
+      "category": "root-doc",
+      "total_bytes": 147969,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "LICENSE",
+      "category": "root-doc",
+      "total_bytes": 1082,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "NOTICE",
+      "category": "root-doc",
+      "total_bytes": 1883,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "PROJECT_RULES.md",
+      "category": "root-doc",
+      "total_bytes": 9213,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "README.md",
+      "category": "root-doc",
+      "total_bytes": 16455,
+      "open_count_A": 3,
+      "open_count_B": 4,
+      "open_count_C": 3,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "README.zh-CN.md",
+      "category": "root-doc",
+      "total_bytes": 16455,
+      "open_count_A": 2,
+      "open_count_B": 1,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "SECURITY.md",
+      "category": "root-doc",
+      "total_bytes": 327,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "_archive/ARCHIVE_MANIFEST.md",
+      "category": "policy",
+      "total_bytes": 20476,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "audit/AI_DISCLOSURE_LOG.md",
+      "category": "audit",
+      "total_bytes": 301464,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-26_R3.md",
+      "category": "audit",
+      "total_bytes": 7901,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-26_R4.md",
+      "category": "audit",
+      "total_bytes": 5777,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-26_R5.md",
+      "category": "audit",
+      "total_bytes": 6553,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-26_R6.md",
+      "category": "audit",
+      "total_bytes": 12660,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R10.md",
+      "category": "audit",
+      "total_bytes": 6295,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R12.md",
+      "category": "audit",
+      "total_bytes": 16345,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R13.md",
+      "category": "audit",
+      "total_bytes": 8581,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R15.md",
+      "category": "audit",
+      "total_bytes": 4365,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R16.md",
+      "category": "audit",
+      "total_bytes": 3638,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R17.md",
+      "category": "audit",
+      "total_bytes": 6254,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R18.md",
+      "category": "audit",
+      "total_bytes": 5307,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R7.md",
+      "category": "audit",
+      "total_bytes": 10368,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R8.md",
+      "category": "audit",
+      "total_bytes": 6575,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R9.md",
+      "category": "audit",
+      "total_bytes": 8863,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R14.md",
+      "category": "audit",
+      "total_bytes": 9998,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R19.md",
+      "category": "audit",
+      "total_bytes": 8321,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R20.md",
+      "category": "audit",
+      "total_bytes": 5662,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R22.md",
+      "category": "audit",
+      "total_bytes": 7976,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R23.md",
+      "category": "audit",
+      "total_bytes": 7135,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R24.md",
+      "category": "audit",
+      "total_bytes": 5794,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R26.md",
+      "category": "audit",
+      "total_bytes": 7974,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R29.md",
+      "category": "audit",
+      "total_bytes": 10652,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R30.md",
+      "category": "audit",
+      "total_bytes": 9228,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R31.md",
+      "category": "audit",
+      "total_bytes": 11195,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R27.md",
+      "category": "audit",
+      "total_bytes": 8046,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R28.md",
+      "category": "audit",
+      "total_bytes": 6225,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R36.md",
+      "category": "audit",
+      "total_bytes": 6279,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R37.md",
+      "category": "audit",
+      "total_bytes": 6696,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R38.md",
+      "category": "audit",
+      "total_bytes": 7278,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R40.md",
+      "category": "audit",
+      "total_bytes": 8612,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R44.md",
+      "category": "audit",
+      "total_bytes": 8802,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R45.md",
+      "category": "audit",
+      "total_bytes": 7195,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R47.md",
+      "category": "audit",
+      "total_bytes": 8321,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R48.md",
+      "category": "audit",
+      "total_bytes": 11110,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-30_R41-R42.md",
+      "category": "audit",
+      "total_bytes": 7242,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-30_R49.md",
+      "category": "audit",
+      "total_bytes": 14306,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-10-31_R52.md",
+      "category": "audit",
+      "total_bytes": 6354,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R62.md",
+      "category": "audit",
+      "total_bytes": 14344,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R64.md",
+      "category": "audit",
+      "total_bytes": 8199,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R65.md",
+      "category": "audit",
+      "total_bytes": 6230,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R66.md",
+      "category": "audit",
+      "total_bytes": 10433,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R67.md",
+      "category": "audit",
+      "total_bytes": 4877,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R68.md",
+      "category": "audit",
+      "total_bytes": 3825,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R70.md",
+      "category": "audit",
+      "total_bytes": 5930,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R71.md",
+      "category": "audit",
+      "total_bytes": 10789,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/AUDIT_2026-11-29_R130.md",
+      "category": "audit",
+      "total_bytes": 4461,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/INCIDENT_2026-11-01_partial-publish.md",
+      "category": "audit",
+      "total_bytes": 5551,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/INCIDENT_2026-11-02_missing-signals-0.3.3.md",
+      "category": "audit",
+      "total_bytes": 7299,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/RECON_2026-11-02_classifier-v2.md",
+      "category": "audit",
+      "total_bytes": 4972,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/RECON_2026-11-02_classifier-v3.md",
+      "category": "audit",
+      "total_bytes": 4538,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/RECON_2026-11-02_question-coverage.md",
+      "category": "audit",
+      "total_bytes": 10545,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/RECON_2026-11-02_upstream-help.md",
+      "category": "audit",
+      "total_bytes": 6711,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/RECON_2026-11-12_composition-source.md",
+      "category": "audit",
+      "total_bytes": 7474,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/RECON_2026-11-12_desktop-misreport.md",
+      "category": "audit",
+      "total_bytes": 10758,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/SIGNOFF.md",
+      "category": "audit",
+      "total_bytes": 55429,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "audit/USER-TEST_2026-10-30_R51.md",
+      "category": "audit",
+      "total_bytes": 11886,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "audit/blind_spots.json",
+      "category": "audit",
+      "total_bytes": 112267,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "audit/gate_ledger.json",
+      "category": "audit",
+      "total_bytes": 5373,
+      "open_count_A": 2,
+      "open_count_B": 4,
+      "open_count_C": 3,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "audit/step_reviews.json",
+      "category": "audit",
+      "total_bytes": 1627377,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "backup/BACKUP_POLICY.md",
+      "category": "policy",
+      "total_bytes": 2756,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/00-vision.md",
+      "category": "doc",
+      "total_bytes": 5928,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/01-competitors.md",
+      "category": "doc",
+      "total_bytes": 5877,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/02-signal-sources.md",
+      "category": "doc",
+      "total_bytes": 4572,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/03-failure-taxonomy.md",
+      "category": "doc",
+      "total_bytes": 4174,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/04-admission-semantics.md",
+      "category": "doc",
+      "total_bytes": 4590,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/05-verdict-contract.md",
+      "category": "doc",
+      "total_bytes": 18344,
+      "open_count_A": 2,
+      "open_count_B": 0,
+      "open_count_C": 1,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "docs/07-environment.md",
+      "category": "doc",
+      "total_bytes": 6353,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/08-conventions.md",
+      "category": "doc",
+      "total_bytes": 6174,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/09-open-source-borrowing.md",
+      "category": "doc",
+      "total_bytes": 12082,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/10-adjacent-tools.md",
+      "category": "doc",
+      "total_bytes": 7931,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/11-d-path.md",
+      "category": "doc",
+      "total_bytes": 10317,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/AGENT-WORKFLOW.md",
+      "category": "doc",
+      "total_bytes": 9104,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/AI_HANDOVER.md",
+      "category": "doc",
+      "total_bytes": 3961,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/BACKLOG.md",
+      "category": "doc",
+      "total_bytes": 101404,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/DESIGN-MAP.md",
+      "category": "doc",
+      "total_bytes": 4500,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "category": "doc",
+      "total_bytes": 298324,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "category": "doc",
+      "total_bytes": 7963,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "category": "doc",
+      "total_bytes": 79371,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "category": "doc",
+      "total_bytes": 10064,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "docs/adr/0001-result-over-exceptions.md",
+      "category": "adr",
+      "total_bytes": 1184,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0002-override-is-not-a-collision.md",
+      "category": "adr",
+      "total_bytes": 2032,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0003-zero-dep-gates-with-mutation.md",
+      "category": "adr",
+      "total_bytes": 1504,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0004-external-candidate-boundary.md",
+      "category": "adr",
+      "total_bytes": 5438,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0005-render-backends.md",
+      "category": "adr",
+      "total_bytes": 4098,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0006-probe-budget-promise.md",
+      "category": "adr",
+      "total_bytes": 7584,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0007-sandbox-build-policy.md",
+      "category": "adr",
+      "total_bytes": 6435,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0008-unsettled-wait.md",
+      "category": "adr",
+      "total_bytes": 18375,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0009-agent-scope-reads.md",
+      "category": "adr",
+      "total_bytes": 7476,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0010-same-source-in-tab.md",
+      "category": "adr",
+      "total_bytes": 5303,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0011-reflow-evidence-tier.md",
+      "category": "adr",
+      "total_bytes": 19936,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0013-upgrade-day-front-door.md",
+      "category": "adr",
+      "total_bytes": 4831,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0014-host-header-allowlist.md",
+      "category": "adr",
+      "total_bytes": 8634,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/adr/0015-local-panel-rate-limit.md",
+      "category": "adr",
+      "total_bytes": 6845,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/README.md",
+      "category": "copy",
+      "total_bytes": 4580,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/STYLE.md",
+      "category": "copy",
+      "total_bytes": 2284,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/10458-followup.md",
+      "category": "copy",
+      "total_bytes": 2365,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/10458-nested-app-boot.md",
+      "category": "copy",
+      "total_bytes": 1872,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/10759-shadowed-tools.md",
+      "category": "copy",
+      "total_bytes": 1749,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/10849-dist-tag.md",
+      "category": "copy",
+      "total_bytes": 2119,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/10849-rc2-followup.md",
+      "category": "copy",
+      "total_bytes": 2977,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/11149-compat-command.md",
+      "category": "copy",
+      "total_bytes": 1685,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/11687-startup-log.md",
+      "category": "copy",
+      "total_bytes": 2832,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/12103-link-duplicate-cards.md",
+      "category": "copy",
+      "total_bytes": 1833,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/12192-duplicate-factory.md",
+      "category": "copy",
+      "total_bytes": 1181,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/12209-dist-tag-update.md",
+      "category": "copy",
+      "total_bytes": 1795,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/12209-followup.md",
+      "category": "copy",
+      "total_bytes": 2179,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/12210-cordis-gate.md",
+      "category": "copy",
+      "total_bytes": 1846,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/12294-version-jump.md",
+      "category": "copy",
+      "total_bytes": 2346,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-11-036-issue1.md",
+      "category": "copy",
+      "total_bytes": 1204,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13292-pinned-peers.md",
+      "category": "copy",
+      "total_bytes": 2488,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13374-registration-dropped.md",
+      "category": "copy",
+      "total_bytes": 2752,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13581-stale-junction.md",
+      "category": "copy",
+      "total_bytes": 2670,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13609-bundle-missing.md",
+      "category": "copy",
+      "total_bytes": 2988,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13627-shadowing.md",
+      "category": "copy",
+      "total_bytes": 2918,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-d1-attribution.md",
+      "category": "copy",
+      "total_bytes": 5398,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-devto-launch-in-numbers.md",
+      "category": "copy",
+      "total_bytes": 7341,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-18-13581-four-inputs.md",
+      "category": "copy",
+      "total_bytes": 2251,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-18-13683-declaration.md",
+      "category": "copy",
+      "total_bytes": 2250,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-19-13730-followup.md",
+      "category": "copy",
+      "total_bytes": 2190,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-19-13730-reply.md",
+      "category": "copy",
+      "total_bytes": 3402,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-19-devto-replies.md",
+      "category": "copy",
+      "total_bytes": 3438,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-29-issue1-m18-reply.md",
+      "category": "copy",
+      "total_bytes": 1611,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-30-issue1-r133-windows-rerun-request.md",
+      "category": "copy",
+      "total_bytes": 1459,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-30-issue1-windows-custom-asar-reply.md",
+      "category": "copy",
+      "total_bytes": 2342,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-10458-followup.md",
+      "category": "copy",
+      "total_bytes": 4586,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-12209-followup.md",
+      "category": "copy",
+      "total_bytes": 5032,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-12294-version-jump.md",
+      "category": "copy",
+      "total_bytes": 3541,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-batch2.md",
+      "category": "copy",
+      "total_bytes": 6743,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-outreach.md",
+      "category": "copy",
+      "total_bytes": 6603,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-upstream-attribution.md",
+      "category": "copy",
+      "total_bytes": 7040,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-11-036-release.md",
+      "category": "copy",
+      "total_bytes": 3661,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-11-t810-registry-drift.md",
+      "category": "copy",
+      "total_bytes": 2525,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-12-10849-rc2-followup.md",
+      "category": "copy",
+      "total_bytes": 3956,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-12-11687-startup-log.md",
+      "category": "copy",
+      "total_bytes": 4388,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-17-d1-attribution.md",
+      "category": "copy",
+      "total_bytes": 7228,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-17-three-replies.md",
+      "category": "copy",
+      "total_bytes": 4225,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-17-traffic-post.md",
+      "category": "copy",
+      "total_bytes": 3193,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-17-two-followups.md",
+      "category": "copy",
+      "total_bytes": 3580,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-18-followup-facts.md",
+      "category": "copy",
+      "total_bytes": 3908,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-19-updater-drift.md",
+      "category": "copy",
+      "total_bytes": 5997,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-21-13730-third-party-verification.md",
+      "category": "copy",
+      "total_bytes": 5279,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-21-two-notices-technical-core.md",
+      "category": "copy",
+      "total_bytes": 5684,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-29-issue1-m18-fix.md",
+      "category": "copy",
+      "total_bytes": 2502,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-29-issue1-nested-kernel-root.md",
+      "category": "copy",
+      "total_bytes": 4710,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-30-issue1-r133-windows-rerun-request.md",
+      "category": "copy",
+      "total_bytes": 2250,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/facts/2026-11-30-issue1-windows-custom-asar.md",
+      "category": "copy",
+      "total_bytes": 3544,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/copy/outreach.json",
+      "category": "copy",
+      "total_bytes": 29627,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/d5-close-runbook.md",
+      "category": "doc",
+      "total_bytes": 13935,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/00-README.md",
+      "category": "distribution",
+      "total_bytes": 7634,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/01-show-your-plugins.md",
+      "category": "distribution",
+      "total_bytes": 4993,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/02-github-fault-diagnosis.md",
+      "category": "distribution",
+      "total_bytes": 2413,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/03-x-en.md",
+      "category": "distribution",
+      "total_bytes": 4027,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/04-zh-longform.md",
+      "category": "distribution",
+      "total_bytes": 6533,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/05-bili-script.md",
+      "category": "distribution",
+      "total_bytes": 3318,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/06-reply-8202-mcp-client.md",
+      "category": "distribution",
+      "total_bytes": 4318,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/07-reply-10849-dist-tag.md",
+      "category": "distribution",
+      "total_bytes": 4283,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/08-reply-11687-not-declaration.md",
+      "category": "distribution",
+      "total_bytes": 4045,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/T-810/registry.json",
+      "category": "distribution",
+      "total_bytes": 7219,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/answer-kit.md",
+      "category": "distribution",
+      "total_bytes": 5992,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/awesome-dsh-plugin.md",
+      "category": "distribution",
+      "total_bytes": 8311,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/channels.json",
+      "category": "distribution",
+      "total_bytes": 3666,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/posting-runbook.md",
+      "category": "distribution",
+      "total_bytes": 4991,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/pr-65-status.md",
+      "category": "distribution",
+      "total_bytes": 20074,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/promotion-playbook.md",
+      "category": "distribution",
+      "total_bytes": 10386,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/promotion.md",
+      "category": "distribution",
+      "total_bytes": 7781,
+      "open_count_A": 0,
+      "open_count_B": 1,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/distribution/reddit-and-hn-posts.md",
+      "category": "distribution",
+      "total_bytes": 6532,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/market/index.json",
+      "category": "market",
+      "total_bytes": 2210,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/market/listing_en.md",
+      "category": "market",
+      "total_bytes": 8404,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "docs/market/listing_zh.md",
+      "category": "market",
+      "total_bytes": 8418,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "docs/market/submissions/README.md",
+      "category": "market",
+      "total_bytes": 14178,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/market/submissions/awesome-lists.md",
+      "category": "market",
+      "total_bytes": 4344,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/market/submissions/community-plugins-entry.json",
+      "category": "market",
+      "total_bytes": 839,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/market/submissions/community-plugins-pr.md",
+      "category": "market",
+      "total_bytes": 2771,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/market/submissions/dsh-so-note.md",
+      "category": "market",
+      "total_bytes": 5309,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/posts/01-tool-disappeared.md",
+      "category": "doc",
+      "total_bytes": 4231,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/posts/02-white-screen.md",
+      "category": "doc",
+      "total_bytes": 3948,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/posts/03-before-you-upgrade.md",
+      "category": "doc",
+      "total_bytes": 5664,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/posts/README.md",
+      "category": "doc",
+      "total_bytes": 1663,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/research/2026-11-17-traffic-audit.md",
+      "category": "doc",
+      "total_bytes": 10023,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/D5-measurement.md",
+      "category": "spec",
+      "total_bytes": 6955,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M0-skeleton.md",
+      "category": "spec",
+      "total_bytes": 1840,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M1-why.md",
+      "category": "spec",
+      "total_bytes": 4465,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M10-desktop-bridge.md",
+      "category": "spec",
+      "total_bytes": 8894,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M11-kernel-resolution.md",
+      "category": "spec",
+      "total_bytes": 13071,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M12-surface-scope.md",
+      "category": "spec",
+      "total_bytes": 6129,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M13-row-resolution.md",
+      "category": "spec",
+      "total_bytes": 10035,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M14-kernel-asar.md",
+      "category": "spec",
+      "total_bytes": 6940,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M16-composition-source.md",
+      "category": "spec",
+      "total_bytes": 9221,
+      "open_count_A": 1,
+      "open_count_B": 0,
+      "open_count_C": 1,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "docs/specs/M18-nested-kernel-root.md",
+      "category": "spec",
+      "total_bytes": 9087,
+      "open_count_A": 1,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "docs/specs/M19-desktop-asar-discovery.md",
+      "category": "spec",
+      "total_bytes": 7360,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M2-capabilities.md",
+      "category": "spec",
+      "total_bytes": 5882,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M2-inventory.md",
+      "category": "spec",
+      "total_bytes": 12949,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M3-probe.md",
+      "category": "spec",
+      "total_bytes": 59536,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M4-surface.md",
+      "category": "spec",
+      "total_bytes": 28712,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M5-reflow.md",
+      "category": "spec",
+      "total_bytes": 36633,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M5-upgrade.md",
+      "category": "spec",
+      "total_bytes": 32152,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M6-upgrade-day.md",
+      "category": "spec",
+      "total_bytes": 8987,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M7-autofix.md",
+      "category": "spec",
+      "total_bytes": 3824,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M8-rescue.md",
+      "category": "spec",
+      "total_bytes": 9355,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/M9-downgrade-trap.md",
+      "category": "spec",
+      "total_bytes": 8923,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/X1-reply-command-pack.md",
+      "category": "spec",
+      "total_bytes": 6293,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/X2-name-extraction-precision.md",
+      "category": "spec",
+      "total_bytes": 5652,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/X3-not-relevant-means-no-signal.md",
+      "category": "spec",
+      "total_bytes": 5396,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "docs/specs/question-coverage.md",
+      "category": "spec",
+      "total_bytes": 14328,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": true
+    },
+    {
+      "path": "packages/core/README.md",
+      "category": "package-readme",
+      "total_bytes": 1507,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "packages/plugin/README.md",
+      "category": "package-readme",
+      "total_bytes": 7171,
+      "open_count_A": 3,
+      "open_count_B": 3,
+      "open_count_C": 3,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "packages/probe/README.md",
+      "category": "package-readme",
+      "total_bytes": 941,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    },
+    {
+      "path": "packages/signals/README.md",
+      "category": "package-readme",
+      "total_bytes": 934,
+      "open_count_A": 0,
+      "open_count_B": 0,
+      "open_count_C": 0,
+      "auto_injected_in": [],
+      "rule1_zero_open_prune": false
+    }
+  ]
+}

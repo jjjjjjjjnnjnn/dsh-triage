@@ -11,8 +11,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { PUBLISHED_PACKAGES, judgeDistTags } from '../../scripts/lib/dist-tags.mjs'
-import type { PackumentTags } from '../../scripts/lib/dist-tags.mjs'
+import { PUBLISHED_PACKAGES, judgeDistTags } from '../../scripts/lib/publish.mjs'
+import type { PackumentTags } from '../../scripts/lib/publish.mjs'
 
 const VERSIONS = ['0.3.0', '0.3.1', '0.3.2', '0.3.3']
 

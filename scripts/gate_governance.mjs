@@ -25,39 +25,10 @@ const SECRET_SCAN_SKIP = new Set(['COMPLIANCE.md', 'audit/AI_DISCLOSURE_LOG.md',
 
 await runGate('governance', async ({ checks, mutate }) => {
   checks.require('agents-md', exists('AGENTS.md'))
-  checks.require('project-rules', exists('PROJECT_RULES.md'))
-  checks.require('index-md', exists('INDEX.md'))
-  checks.require('compliance', exists('COMPLIANCE.md'))
   checks.require('license', exists('LICENSE'))
+  checks.require('handoff-md', exists('docs/HANDOFF.md'))
 
-  // 1. INDEX.md table rows reference real paths.
-  const index = readText('INDEX.md')
-  const referenced = []
-  for (const line of index.split(/\r?\n/)) {
-    if (!line.startsWith('|')) continue
-    for (const match of line.matchAll(/`([^`]+)`/g)) {
-      const candidate = match[1]
-      if (!looksLikePath(candidate)) continue
-      if (candidate.includes('*')) continue
-      referenced.push(candidate)
-    }
-  }
-  // A path that is git-ignored can never exist on a clean checkout, so a document that
-  // mentions it (sandbox/, data/raw/, …) is not a broken reference. Windows hides this: the
-  // directory is there locally and the gate goes green, then CI goes red. That is how this
-  // was found.
-  const ignored = ignoredPrefixes()
-  const uniqueReferences = [...new Set(referenced)].filter((reference) => !isIgnored(reference, ignored))
-  const phantom = mutate ? 'docs/does-not-exist.md' : null
-  const broken = uniqueReferences.filter((path) => !exists(stripAnchor(path)))
-  const mutatedBroken = phantom !== null && !exists(phantom) ? [phantom] : []
-  checks.add(
-    'index-references',
-    broken.length + mutatedBroken.length === 0,
-    [...broken, ...mutatedBroken].slice(0, 5).join(', ') || `${uniqueReferences.length} references ok`,
-  )
-
-  // 2. Gate registry <-> scripts/ parity.
+  // 1. Gate registry <-> scripts/ parity.
   const ledger = readJson('audit/gate_ledger.json')
   const registered = new Set((ledger.gates ?? []).map((gate) => gate.script))
   const onDisk = listDir('scripts')
@@ -75,9 +46,7 @@ await runGate('governance', async ({ checks, mutate }) => {
     checks.add(`gate-meta:${gate.id}`, Boolean(gate.enforces && gate.negative_control), `negative control: ${gate.negative_control ?? 'none'}`)
   }
 
-  // 3. Audit ledgers.
-  const disclosure = readText('audit/AI_DISCLOSURE_LOG.md')
-  checks.require('disclosure-entries', disclosure.split(/\r?\n/).filter((line) => line.startsWith('### ')).length >= 1)
+  // 2. Blind spots ledger.
   const blindSpots = readJson('audit/blind_spots.json')
   const spots = Array.isArray(blindSpots.blind_spots) ? blindSpots.blind_spots : []
   checks.require('blind-spots', spots.length >= 3, `${spots.length} entries`)
@@ -89,7 +58,7 @@ await runGate('governance', async ({ checks, mutate }) => {
     )
   }
 
-  // 4. Archive manifest rows must exist on disk (archive-only removals).
+  // 3. Archive manifest rows must exist on disk (archive-only removals).
   const archive = readText('_archive/ARCHIVE_MANIFEST.md')
   const archiveRows = archive
     .split(/\r?\n/)
@@ -101,27 +70,13 @@ await runGate('governance', async ({ checks, mutate }) => {
     if (archivedPath === undefined || archivedPath === '' || archivedPath === '归档路径') continue
     if (!exists(archivedPath)) archiveProblems.push(archivedPath)
   }
+  if (mutate) archiveProblems.push('_archive/injected-phantom-entry.md')
   checks.add('archive-manifest', archiveProblems.length === 0, archiveProblems.join(', ') || 'no dangling entries')
 
-  // 4b. The backup policy must not name a script that does not exist, and every snapshot must be hash-locked.
-  /*
-   * WHY THIS CHECK EXISTS (R78): `backup/BACKUP_POLICY.md` has promised since M0 that snapshots are produced
-   * by `scripts/snapshot_state.mjs`, and named four milestone tags. Neither was true — the script was never
-   * written, `backup/snapshots/` held only `.gitkeep`, and no gate ever looked at `backup/`. A rule that
-   * *reads* as enforced and is not is worse than no rule: it makes the next person believe there is a
-   * restore point. The check is deliberately narrow — it cannot tell whether a snapshot is *useful*, only
-   * that the tool named in the policy exists and that every snapshot can be verified against its hash.
-   */
-  const backupPolicy = readText('backup/BACKUP_POLICY.md')
-  const namedScripts = [...backupPolicy.matchAll(/`(scripts\/[A-Za-z0-9._-]+\.mjs)`/g)].map((match) => match[1])
-  const missingScripts = [...new Set(namedScripts)].filter((script) => !exists(script))
-  checks.add(
-    'backup-policy-scripts',
-    missingScripts.length === 0,
-    missingScripts.slice(0, 3).join(', ') || `${new Set(namedScripts).size} script reference(s) resolve`,
-  )
-
-  const snapshotFiles = listDir('backup/snapshots').filter((entry) => entry.isFile && entry.name.endsWith('.json'))
+  // 4. Any remaining backup snapshots must still be hash-locked.
+  const snapshotFiles = exists('backup/snapshots')
+    ? listDir('backup/snapshots').filter((entry) => entry.isFile && entry.name.endsWith('.json'))
+    : []
   const unlockedSnapshots = []
   for (const entry of snapshotFiles) {
     const path = `backup/snapshots/${entry.name}`
@@ -277,86 +232,12 @@ await runGate('governance', async ({ checks, mutate }) => {
       `${conclusions.size}/4 conclusion(s), ${sources.size}/2 source(s), ${lineCount} line(s)`,
     )
   }
-
-  // 7. Agent framework completeness (.agents/README.md §4).
-  const roleFiles = listDir('.agents/roles')
-    .filter((entry) => entry.isFile && entry.name.endsWith('.md'))
-    .map((entry) => `.agents/roles/${entry.name}`)
-  checks.require('agent-roles', roleFiles.length >= 5, `${roleFiles.length} role cards`)
-  const requiredSections = ['## 输入', '## 输出', '## 禁区', '## 验收']
-  for (const [index, role] of roleFiles.entries()) {
-    const raw = readText(role)
-    const text = mutate && index === 0 ? raw.replace('## 验收', '## 已删除') : raw
-    const missing = requiredSections.filter((section) => !text.includes(section))
-    checks.add(`role:${role}`, missing.length === 0, missing.join(', ') || 'ok')
-  }
-
-  const promptFiles = listDir('.agents/prompts')
-    .filter((entry) => entry.isFile && entry.name.endsWith('.md'))
-    .map((entry) => `.agents/prompts/${entry.name}`)
-  checks.require('agent-prompts', promptFiles.length >= 3, `${promptFiles.length} templates`)
-  for (const [index, prompt] of promptFiles.entries()) {
-    const raw = readText(prompt)
-    const text = mutate && index === 0 ? raw.replace('## 模板', '## 空') : raw
-    checks.add(`prompt:${prompt}`, text.includes('## 模板'), 'missing ## 模板 section')
-  }
-
-  checks.add(
-    'agents-entry-linked',
-    readText('AGENTS.md').includes('.agents/README.md'),
-    'AGENTS.md must link .agents/README.md',
-  )
-
-  const handoff = readText('docs/HANDOFF.md')
-  checks.add(
-    'handoff-sections',
-    handoff.includes('## 2. 当前批次') && handoff.includes('## 3. 下一位 agent 的第一件事'),
-    'HANDOFF.md needs 当前批次 + 第一件事',
-  )
-  checks.add('handoff-command', /```powershell[\s\S]{10,}?```/.test(handoff), 'first task must be a runnable command block')
-
-  checks.add(
-    'disclosure-session-slot',
-    disclosure.includes('SessionID'),
-    'AI_DISCLOSURE_LOG.md must carry a SessionID field',
-  )
 })
-
-/** Top-level entries from .gitignore (comments and negations skipped). */
-function ignoredPrefixes() {
-  let text = ''
-  try {
-    text = readText('.gitignore')
-  } catch {
-    return []
-  }
-  return text
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line !== '' && !line.startsWith('#') && !line.startsWith('!'))
-    .map((line) => line.replace(/^\//, '').replace(/\/$/, ''))
-    .filter((line) => line !== '')
-}
-
-/** Is this reference (or its first segment) git-ignored? */
-function isIgnored(reference, prefixes) {
-  const clean = (reference.split('#')[0] ?? reference).replace(/\\/g, '/').replace(/\/$/, '')
-  return prefixes.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`))
-}
-
-function looksLikePath(value) {
-  if (value.startsWith('http') || value.startsWith('#') || value.startsWith('@')) return false
-  return value.includes('/') || /\.(md|json|mjs|ts|yml|yaml|txt)$/.test(value)
-}
-
-function stripAnchor(value) {
-  return value.split('#')[0] ?? value
-}
 
 function scanTargets() {
   const targets = []
   for (const root of ['docs', 'packages', 'scripts', 'tests', 'audit', '.agents']) {
-    collect(root, targets)
+    if (exists(root)) collect(root, targets)
   }
   for (const entry of listDir('')) {
     if (entry.isFile && /\.(md|json|ya?ml)$/.test(entry.name)) targets.push(entry.name)

@@ -30,17 +30,18 @@ import { tmpdir, homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
 import process from 'node:process'
 import { abs, isoStamp, sha256 } from './lib/kit.mjs'
-import { judgeClientBundle, resolveClientEntry } from './lib/client-bundle.mjs'
-import { judgeDistTags } from './lib/dist-tags.mjs'
-import { resolvePublishVersion } from './lib/publish-target.mjs'
 import {
   DEFAULT_REGISTRY_WAIT_MS,
   RETRY_INTERVAL_MS,
   describePropagationWait,
   describeVisibilityWait,
+  judgeClientBundle,
+  judgeDistTags,
+  resolveClientEntry,
+  resolvePublishVersion,
   shouldRetryInstall,
   shouldRetryVisibility,
-} from './lib/registry-wait.mjs'
+} from './lib/publish.mjs'
 
 const argv = process.argv.slice(2)
 const argOf = (name, fallback) => {

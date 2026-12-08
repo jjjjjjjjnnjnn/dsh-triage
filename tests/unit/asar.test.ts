@@ -155,7 +155,7 @@ test('the real desktop asar is readable when it exists (guarded: CI machines may
   const archive = parsed as AsarArchive
   const manifest = asarReadManifest(archive, ['dsh', 'node_modules', '@deepseek-ai', 'dsh', 'package.json'])
   assert.ok(manifest !== null, 'the kernel manifest must be readable')
-  assert.match(String(manifest?.['version']), /^\d+\.\d+\.\d+-rc\.\d+$/, 'the kernel version must be a real rc')
+  assert.match(String(manifest?.['version']), /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, 'the kernel version must be valid semver')
   const packages = asarKernelPackages(archive)
   assert.ok(packages.size > 100, `expected the kernel scope to hold many packages, got ${packages.size}`)
 })

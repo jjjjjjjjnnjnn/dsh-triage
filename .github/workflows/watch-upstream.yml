@@ -10,7 +10,7 @@
 # WHAT THIS JOB DELIBERATELY DOES NOT DO:
 #   - it does not run the upgrade card: the card's numbers come from *this machine's* profile, and a
 #     runner has no DSH profile — a card produced here would look like a statement about everyone;
-#   - it does not post anywhere (deciding to post is a human act, see `docs/distribution/posting-runbook.md`);
+#   - it does not post anywhere (deciding to post is a human act; see `docs/ROADMAP.md` and `scripts/watch_next_release.mjs`);
 #   - it does not commit anything. `data/results/` stays SSOT, written only by recorders run on a real machine.
 #
 # THE EXIT-CODE RULE mirrors the rest of the repo: an unreadable registry FAILS the job. A watcher that

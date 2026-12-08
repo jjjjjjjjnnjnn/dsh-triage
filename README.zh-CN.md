@@ -278,7 +278,7 @@ data/results/        真实评测 JSON 与 .sha256（SSOT）
 
 - [贡献指南](CONTRIBUTING.md)
 - [交接文档](docs/HANDOFF.md)
-- [项目规则](PROJECT_RULES.md)
+- [开发路线图](docs/ROADMAP.md)
 
 ## 许可
 

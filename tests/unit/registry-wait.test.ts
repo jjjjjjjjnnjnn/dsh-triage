@@ -18,7 +18,7 @@ import {
   looksLikePropagationLag,
   shouldRetryInstall,
   shouldRetryVisibility,
-} from '../../scripts/lib/registry-wait.mjs'
+} from '../../scripts/lib/publish.mjs'
 
 const NOTARGET = 'npm error notarget No matching version found for dsh-triage@0.3.2.'
 

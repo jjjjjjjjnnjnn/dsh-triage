@@ -9,7 +9,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-import { REQUIRED_LOADER, REQUIRED_SLOT, judgeClientBundle, resolveClientEntry } from '../../scripts/lib/client-bundle.mjs'
+import { REQUIRED_LOADER, REQUIRED_SLOT, judgeClientBundle, resolveClientEntry } from '../../scripts/lib/publish.mjs'
 
 const MANIFEST = {
   name: 'dsh-triage',

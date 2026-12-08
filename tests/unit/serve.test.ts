@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -71,6 +71,38 @@ test('an artifact name is only ever a name', () => {
   try {
     // summarizeArtifact is the only reader; the HTTP layer rejects these before calling it.
     assert.equal(summarizeArtifact(dir, 'missing.json').generated_at, null)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('updating a .sha256 sidecar in-place invalidates the artifact summary cache', () => {
+  const dir = fixtureDir()
+  try {
+    const name = 'render-fixture-blank-2026-10-27T14-02-15.000Z.json'
+    const shaPath = join(dir, `${name}.sha256`)
+    const first = listArtifacts(dir).find((item) => item.name === name)
+    const oldSha = createHash('sha256').update(
+      JSON.stringify({
+        schema_version: 1,
+        produced_by: 'scripts/record_render_fixture.mjs',
+        generated_at: '2026-10-27T14:02:15.000Z',
+        sample: { kind: 'render-control', mode: 'blank' },
+        render: { state: 'blank', detail: 'mount point "root" has no children' },
+      }),
+    ).digest('hex')
+    assert.equal(first?.sha256, oldSha)
+
+    const newSha = 'a'.repeat(64)
+    const beforeStat = statSync(shaPath)
+    writeFileSync(shaPath, `${newSha}\n`, 'utf8')
+    const bumped = new Date(beforeStat.mtimeMs + 2000)
+    utimesSync(shaPath, bumped, bumped)
+
+    const afterSummary = summarizeArtifact(dir, name)
+    assert.equal(afterSummary.sha256, newSha, 'direct summarizeArtifact must read updated .sha256')
+    const afterList = listArtifacts(dir).find((item) => item.name === name)
+    assert.equal(afterList?.sha256, newSha, 'listArtifacts must invalidate cached .sha256 on sidecar mtime/size change')
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

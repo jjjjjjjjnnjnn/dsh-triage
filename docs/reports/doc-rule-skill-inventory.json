@@ -1,0 +1,4183 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T16:51:03.942Z",
+  "skill_accounting": {
+    "skills_dir_files": 0,
+    "skill_md_files": 0,
+    "skill_equivalent_dirs": [
+      ".agents/roles",
+      ".agents/prompts",
+      ".agents/rules",
+      ".agents/README.md"
+    ],
+    "skill_equivalent_count": 17,
+    "breakdown": {
+      "roles": 7,
+      "prompts": 4,
+      "rules": 5,
+      "framework_readme": 1,
+      "tasks": 11
+    },
+    "note": "dsh-triage contains 0 SKILL.md / skills/ files; the 17 instruction files under .agents/ (7 roles, 4 prompts, 5 rules, 1 README) act as the repository skill-equivalent instruction artifacts (plus 11 task packets = 28 total .agents/ files)."
+  },
+  "summary": {
+    "total_files": 252,
+    "total_bytes": 4405380,
+    "skills_files_count": 0,
+    "skill_equivalent_agents_role_prompt_rule_count": 17,
+    "agents_roles_prompts_rules_only_count": 16,
+    "agents_total_files": 28,
+    "by_category": {
+      "rule": 6,
+      "prompt": 4,
+      "role": 7,
+      "task": 11,
+      "policy": 5,
+      "root-doc": 11,
+      "audit": 60,
+      "doc": 25,
+      "adr": 14,
+      "copy": 54,
+      "distribution": 18,
+      "market": 8,
+      "spec": 25,
+      "package-readme": 4
+    },
+    "by_file_disposition": {
+      "ABLATION_CANDIDATE": 61,
+      "MECHANIZE_THEN_DELETE": 2,
+      "DELETE": 166,
+      "KEEP_EXTERNAL_USER_DOC": 23
+    },
+    "by_claim_classification": {
+      "RESTATES_CODE_DELETE": 212,
+      "MECHANIZE_THEN_DELETE": 16,
+      "IRREDUCIBLE_CANDIDATE": 37
+    }
+  },
+  "files": [
+    {
+      "path": ".agents/README.md",
+      "category": "rule",
+      "bytes": 4723,
+      "sha256": "f958cdd4482e515a386eb84d612cdaf8d6624f10b9b29af4d1f146b1fe5e70aa",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-README-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/prompts/handoff-packet.md",
+      "category": "prompt",
+      "bytes": 1319,
+      "sha256": "91fa14ae19a1621cc5e432f7a394aded3c195f42d084db55366a27289b297ceb",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-prompts-handoff-packet-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/prompts/kickoff.md",
+      "category": "prompt",
+      "bytes": 3118,
+      "sha256": "3ae4dafd9508719a6d12941b037505e049af981fe2148d410e72565624c53dd2",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-prompts-kickoff-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/prompts/review-packet.md",
+      "category": "prompt",
+      "bytes": 1263,
+      "sha256": "ff8378664d26e67320cbb50c80b931f48291a5ec5bb4ffe314648bb465405b26",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-prompts-review-packet-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/prompts/task-packet.md",
+      "category": "prompt",
+      "bytes": 1130,
+      "sha256": "764bc8989983cc47d8722839835fd06a109a5ee1383059b64e6e51246db8c427",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-prompts-task-packet-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/roles/adversary.md",
+      "category": "role",
+      "bytes": 1903,
+      "sha256": "a787cbf3ac6758590165aa05b47b5cb8c5691d21765d57969e6ee0008c25ae36",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-roles-adversary-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/roles/arbiter.md",
+      "category": "role",
+      "bytes": 1036,
+      "sha256": "b87beb9dad916bc2d167415cba62ae51d63cb749f70ff465ce59015f50abe771",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-roles-arbiter-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/roles/copywriter.md",
+      "category": "role",
+      "bytes": 2284,
+      "sha256": "bb3d2df7c537391413944f64520eb5797f4cfecca0cc8d854c2657c275d12880",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-roles-copywriter-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/roles/implementer.md",
+      "category": "role",
+      "bytes": 1288,
+      "sha256": "d37498e21c5eacd3015a36590d7198e2a31703184f4e457d476cdbdd4a528b37",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-roles-implementer-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/roles/researcher.md",
+      "category": "role",
+      "bytes": 1522,
+      "sha256": "06105cd8983bcd82e829ef62f52391130878664de382578fa0d3484b99c3db19",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-roles-researcher-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/roles/reviewer.md",
+      "category": "role",
+      "bytes": 1664,
+      "sha256": "fc78afdbd7a7c78f168e9902584d82aec86683c56d1b357f464850c555b36dde",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-roles-reviewer-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/roles/verifier.md",
+      "category": "role",
+      "bytes": 1133,
+      "sha256": "950c310499e256ea3e12c858ff06e650e85bca9cac2c73ee8ffa9df7e7e13a20",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-roles-verifier-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/rules/adversarial_review.md",
+      "category": "rule",
+      "bytes": 2347,
+      "sha256": "72d7c1e6685030cd4bacba8e7f889e928bcf3c15b9b8f92f7325e5f4e0d4883f",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-rules-adversarial-review-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/rules/agent_collaboration.md",
+      "category": "rule",
+      "bytes": 1707,
+      "sha256": "11a9dce846403e045f91a86cea03bef192151d3603485fa51bd1c35863911ea7",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-rules-agent-collaboration-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/rules/execution-playbook.md",
+      "category": "rule",
+      "bytes": 5875,
+      "sha256": "0b61fd7341acbf0de1eb4eb63ac16193d10d6c91af89bce51e91fe4e0aede7bd",
+      "claims": [
+        {
+          "id": "C-AGENTS-FW--agents-rules-execution-playbook-md",
+          "summary": "Internal multi-agent role/prompt/playbook process ceremony",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts & scripts/gate.mjs",
+          "disposition": "mechanized-and-deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/rules/integrity.md",
+      "category": "rule",
+      "bytes": 1520,
+      "sha256": "e8726b7e25833c51434843d435be5b9e69ff50a127e654c7c42438a53618e62c",
+      "claims": [
+        {
+          "id": "C-INT-01",
+          "summary": "SSOT produced_by/sha256 requirement and 4-state verdict/unknown missingEvidence contract",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "scripts/gate_ssot.mjs & scripts/gate_verdict_contract.mjs",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-INT-02",
+          "summary": "Negative marketing claims & A/B/C citation grading prose",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": ".agents/rules/reproducibility.md",
+      "category": "rule",
+      "bytes": 995,
+      "sha256": "53ec25cbb43d3b01c29106019ad59059bc8c43ebf3058cc2bc73f295a1abfdf9",
+      "claims": [
+        {
+          "id": "C-REPRO-01",
+          "summary": "erasableSyntaxOnly, zero Date.now()/Math.random(), deterministic sorting (compareAscii), zero-network core",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-REPRO-02",
+          "summary": "Temp DSH_HOME isolation & SSOT sha256 convention",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "scripts/gate_ssot.mjs & tests/unit/*",
+          "disposition": "mechanized-and-deleted"
+        }
+      ],
+      "file_disposition": "MECHANIZE_THEN_DELETE"
+    },
+    {
+      "path": ".agents/tasks/RESULTS-2026-11-05.md",
+      "category": "task",
+      "bytes": 6924,
+      "sha256": "dece9e5e3b5c0830f0068b62ba779ab070dc1ec8c86dbb5a3dc88bf7fe7dfa06",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-RESULTS-2026-11-05-md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/RESULTS-2026-11-14.md",
+      "category": "task",
+      "bytes": 6957,
+      "sha256": "84729b59a2c4f1b19c0fc3881b04e856a3c5da00d2dd5028a4764e32ed7bb60d",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-RESULTS-2026-11-14-md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-20261105-01-CI-FAILURE.md",
+      "category": "task",
+      "bytes": 2438,
+      "sha256": "60147995cb102d40f14416e105ecfefa4880ca0eb93dc5c492123e309d7f0c2e",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-20261105-01-CI-FAILURE-md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-20261105-02-UPSTREAM-DISCUSSIONS.md",
+      "category": "task",
+      "bytes": 1895,
+      "sha256": "f1afe2fe9d5b2661ef85b6d0d09507177e24ce55f9bd3001d95469fba989bfb1",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-20261105-02-UPSTREAM-DISCUSSIONS-md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-20261112-009-HARNESS-BOOT-DIAGNOSTICS.md",
+      "category": "task",
+      "bytes": 981,
+      "sha256": "06aca5f5984758beab53bc5ba62290278771031b5fa89c53b279ff0d7d69291b",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-20261112-009-HARNESS-BOOT-DIAGNOSTICS-md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-20261112-013-RENDER-CONTROLS-CI.md",
+      "category": "task",
+      "bytes": 873,
+      "sha256": "ebfab93ca22baabcfaef57f5a5ba6f9c3f9f95db944fcbddd67639f78b80128f",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-20261112-013-RENDER-CONTROLS-CI-md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261121-017-dsh-remedy：用公开-#13983-报告更新事实卡（下次发版_经本人确认后发）.md",
+      "category": "task",
+      "bytes": 1442,
+      "sha256": "95b35c6427b0d680f1f30b773856ecbb763e35c58f8947cd9a30ebd771b9fa6e",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-TSK-20261121-017-dsh-remedy------13983-----------------------md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261121-018-dsh-remedy：发布-P-0001-外部印证-X-帖（只发-X，先过-kb-promo-che.md",
+      "category": "task",
+      "bytes": 1965,
+      "sha256": "940faad397aa6f61571482c0bb6509e26e09172ae852e3e11e9cf493c313b5c5",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-TSK-20261121-018-dsh-remedy----P-0001------X------X----kb-promo-che-md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261123-019-#14013-follow-up_-prepare-boundary-correct-answer-.md",
+      "category": "task",
+      "bytes": 986,
+      "sha256": "7cf96ca59321148cc054706d207acb1f5de6bef7a382eeee9216e23bc37d1c28",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-TSK-20261123-019--14013-follow-up--prepare-boundary-correct-answer--md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261130-024-dsh-triage_-document-DSH_TRIAGE_ASAR-and-detect-cu.md",
+      "category": "task",
+      "bytes": 1492,
+      "sha256": "eb048201a5d97250b2ca78e0a0c7a7d9c6fd44b7a082fe10729c7a013a840d75",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-TSK-20261130-024-dsh-triage--document-DSH-TRIAGE-ASAR-and-detect-cu-md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".agents/tasks/TASK-TSK-20261130-025-GitHub-issue-#1：请-CyrusCCSY-复跑-0.3.15-的-Windows-默认.md",
+      "category": "task",
+      "bytes": 1019,
+      "sha256": "d5cefa673aa3a02967de1411e0625341837fcb529b0894c79c443880b0cc6459",
+      "claims": [
+        {
+          "id": "C-TASK--agents-tasks-TASK-TSK-20261130-025-GitHub-issue--1---CyrusCCSY----0-3-15---Windows----md",
+          "summary": "Historical completed/external task packet or results log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "category": "policy",
+      "bytes": 4902,
+      "sha256": "bc11b197ca4e182adccdc385bace84447e7731dacce4a321e832f74e746a8845",
+      "claims": [
+        {
+          "id": "C-GH--github-workflows-ci-yml",
+          "summary": "GitHub workflow definition & inline CI step comments",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/path-integrity.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": ".github/workflows/d5-window.yml",
+      "category": "policy",
+      "bytes": 3473,
+      "sha256": "b857a990319e537549b60e8b6adb5f80ef6865aa4ae9b06ef86fc2146cb5f516",
+      "claims": [
+        {
+          "id": "C-GH--github-workflows-d5-window-yml",
+          "summary": "GitHub workflow definition & inline CI step comments",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/path-integrity.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": ".github/workflows/watch-upstream.yml",
+      "category": "policy",
+      "bytes": 4309,
+      "sha256": "45975b4afe64105a34ffe833510b3ca3cbecb46977cd315552be0c4d1fcfb933",
+      "claims": [
+        {
+          "id": "C-GH--github-workflows-watch-upstream-yml",
+          "summary": "GitHub workflow definition & inline CI step comments",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/path-integrity.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "AGENTS.md",
+      "category": "root-doc",
+      "bytes": 81343,
+      "sha256": "b846ce466d38a5f76a3f4ae6e396c2cfef05d8bffc3d225c3b33b9db90316359",
+      "claims": [
+        {
+          "id": "C-AGENTS-01",
+          "summary": "Giant Stand historical log paragraph (~60KB of R96-R133 summaries) and Mission prose",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        },
+        {
+          "id": "C-AGENTS-02",
+          "summary": "Architecture Map directory/file table duplicating package layout",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        },
+        {
+          "id": "C-AGENTS-03",
+          "summary": "TypeScript ESM + erasableSyntaxOnly + zero-dep gates + read-only/sandbox rules + no external agy/gemini CLI",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts#erasable-and-zero-dep",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-AGENTS-04",
+          "summary": "Minimal root boundary: container scope, UTF-8 Windows shell note, pnpm run verify command",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "category": "root-doc",
+      "bytes": 37777,
+      "sha256": "b3950085f0b65e8a69eabb4f810bc4c108694661e966d0ccd305114ff8b7a8df",
+      "claims": [
+        {
+          "id": "C-EXT-CHANGELOG-md",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "COMPLIANCE.md",
+      "category": "root-doc",
+      "bytes": 1903,
+      "sha256": "e48988367ced13cb72005a46d16bb9100514fa1e8abbc9df448b9db7f2f074d4",
+      "claims": [
+        {
+          "id": "C-COMP-01",
+          "summary": "Zero-network core, zero credentials in SSOT, candidate sandbox isolation",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts & scripts/gate_governance.mjs",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-COMP-02",
+          "summary": "External data licensing (dsh.so CC BY 4.0, npm TOS) and no security assurances boundary",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "category": "root-doc",
+      "bytes": 6163,
+      "sha256": "26cb3c51adcc8e01934977a0426ee95eade72166a6171b487409551c54ffd424",
+      "claims": [
+        {
+          "id": "C-CONTRIB-01",
+          "summary": "Repo structure tree, pure core/zero-dep gates/verify commands",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts",
+          "disposition": "deleted"
+        },
+        {
+          "id": "C-CONTRIB-02",
+          "summary": "External contributor workflow & honest read-only / --apply boundary",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "INDEX.md",
+      "category": "root-doc",
+      "bytes": 147969,
+      "sha256": "c24d5f7766475522e2df0719d1b18863cbfc40f97b71eef306af5c2c3a6fb7fd",
+      "claims": [
+        {
+          "id": "C-INDEX-01",
+          "summary": "148KB manually maintained table of repo files and round logs",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/path-integrity.test.ts & scripts/check_integrity.mjs",
+          "disposition": "mechanized-and-deleted"
+        }
+      ],
+      "file_disposition": "MECHANIZE_THEN_DELETE"
+    },
+    {
+      "path": "LICENSE",
+      "category": "root-doc",
+      "bytes": 1082,
+      "sha256": "acf9f8e730e08d194f37cb42521378dbe3a4773508a7fe7722af0cda3c79c049",
+      "claims": [
+        {
+          "id": "C-EXT-LICENSE",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "NOTICE",
+      "category": "root-doc",
+      "bytes": 1883,
+      "sha256": "f6546188be7eab7f305b0c84ef86fe1acdf7f4410306d645046c0c77590607c5",
+      "claims": [
+        {
+          "id": "C-EXT-NOTICE",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "PROJECT_RULES.md",
+      "category": "root-doc",
+      "bytes": 9213,
+      "sha256": "3f333e37137fa260134e787ac6eab0c1ec444a28246318a0e5ae78da62400e02",
+      "claims": [
+        {
+          "id": "C-PR-01",
+          "summary": "Verdict evidence/unknown rules & admission parity with dsh-app-boot",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "scripts/gate_verdict_contract.mjs & scripts/gate_admission_parity.mjs",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-PR-02",
+          "summary": "Zero-dep/zero-network gates, namespace prefix compat-, SSOT produced_by/sha256",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts & scripts/gate_namespace.mjs & scripts/gate_ssot.mjs",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-PR-03",
+          "summary": "Frozen Stand header, Sync Rule (manual INDEX/AGENTS sync), manual step_reviews.json ledger, Roadmap/4-question decision prose",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        },
+        {
+          "id": "C-PR-04",
+          "summary": "Read-only default / two --apply seams / no credentials / honest boundaries",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "README.md",
+      "category": "root-doc",
+      "bytes": 16455,
+      "sha256": "549aa6be73dede3872c512e6f5887cb337bade1dd863c045e0d3d0e9e2c80c00",
+      "claims": [
+        {
+          "id": "C-EXT-README-md",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "README.zh-CN.md",
+      "category": "root-doc",
+      "bytes": 16455,
+      "sha256": "549aa6be73dede3872c512e6f5887cb337bade1dd863c045e0d3d0e9e2c80c00",
+      "claims": [
+        {
+          "id": "C-EXT-README-zh-CN-md",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "SECURITY.md",
+      "category": "root-doc",
+      "bytes": 327,
+      "sha256": "ba2efece17884de355e19de6384c7ef05a360cb1543c0259e475cf200d810bf3",
+      "claims": [
+        {
+          "id": "C-EXT-SECURITY-md",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "_archive/ARCHIVE_MANIFEST.md",
+      "category": "policy",
+      "bytes": 20476,
+      "sha256": "56bdc50c05868563969e119f278d67ad020fca11b5e638ef5e704412c2156164",
+      "claims": [
+        {
+          "id": "C-ARCHIVE-01",
+          "summary": "Archive manifest index checked by gate_governance",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "scripts/gate_governance.mjs#archive-manifest",
+          "disposition": "mechanized-and-deleted"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "audit/AI_DISCLOSURE_LOG.md",
+      "category": "audit",
+      "bytes": 301464,
+      "sha256": "172ae5ec8057c552c589f6097415122bcc6620ba8140d760ca99773785fe9573",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AI-DISCLOSURE-LOG-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-26_R3.md",
+      "category": "audit",
+      "bytes": 7901,
+      "sha256": "a5784d9057208ff4612b29a0770eeb5cabc38377ac42c0a63cf4117b6961f2f0",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-26-R3-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-26_R4.md",
+      "category": "audit",
+      "bytes": 5777,
+      "sha256": "1334558d198edae8f4e110ae93d7a54465d6efb7c86af284b3369f8d31445999",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-26-R4-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-26_R5.md",
+      "category": "audit",
+      "bytes": 6553,
+      "sha256": "d6d4d88125fd99a5f26aacc2e94d355132a257d2143f3980ab458ce6376ab34e",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-26-R5-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-26_R6.md",
+      "category": "audit",
+      "bytes": 12660,
+      "sha256": "daae4b3564697e6c328a5cbfd8a2dae885b61039536c69f2804c960d3cf5cb70",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-26-R6-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R10.md",
+      "category": "audit",
+      "bytes": 6295,
+      "sha256": "ec1db8f5b05e30284a53d42dbb3109ca2d84eecd0afff5e17232f63f5dd0ae42",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R10-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R12.md",
+      "category": "audit",
+      "bytes": 16345,
+      "sha256": "8d16ceda4e8e8b07d4098d84e0c10f81ac79b0e1e89122c59d0b81762d792c6e",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R12-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R13.md",
+      "category": "audit",
+      "bytes": 8581,
+      "sha256": "e95fc2894351ef67bf518a30ee2d043921226d86d17ef213bf7216cf0f6c1b13",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R13-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R15.md",
+      "category": "audit",
+      "bytes": 4365,
+      "sha256": "2336872334ba3ce85ae847c66196fb61c276303d52e389f3317c12198d70f03e",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R15-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R16.md",
+      "category": "audit",
+      "bytes": 3638,
+      "sha256": "ad4eeaf0d3161029400d3a1ab1ed88d66339ad8c01e5ab839c0dc0494c5e75bd",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R16-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R17.md",
+      "category": "audit",
+      "bytes": 6254,
+      "sha256": "68d0c794116376cdad8f6047ee02aad6bed13b871e4a2fb0ad9a0f493dbbf0e0",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R17-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R18.md",
+      "category": "audit",
+      "bytes": 5307,
+      "sha256": "c0a862e7757519ce6ce48e74b6ea8d14b2006bfb9151f17927ee59ea03396c31",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R18-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R7.md",
+      "category": "audit",
+      "bytes": 10368,
+      "sha256": "3039420dfd3e25fa984ad604ebb84e43bc19d792fe5904db054d1da494a85507",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R7-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R8.md",
+      "category": "audit",
+      "bytes": 6575,
+      "sha256": "e039fe8eb274f7a289628438f633b5f60481aefd8eb74292c856f1537bb7c015",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R8-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-27_R9.md",
+      "category": "audit",
+      "bytes": 8863,
+      "sha256": "4ee206935dd3611b6725251c3b52a6689cfad77937691f582c88932cb36771d3",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-27-R9-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R14.md",
+      "category": "audit",
+      "bytes": 9998,
+      "sha256": "e9a89d0febddb8e1127028a0429de6fac7c19a32aaaadb1b879f0fc0638b187c",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R14-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R19.md",
+      "category": "audit",
+      "bytes": 8321,
+      "sha256": "2c2ecac96242f91d2c287103cbfc92a5b2a99417e41b450b3234daa4444e4803",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R19-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R20.md",
+      "category": "audit",
+      "bytes": 5662,
+      "sha256": "572cc9a5a7a24a189e32c9f9c321425c20ebb565dd5277a2d89620d3352b57d8",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R20-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R22.md",
+      "category": "audit",
+      "bytes": 7976,
+      "sha256": "96cb654b35f5adb3ce0fae735433aa468c71142e06d12becbdd37527aefe116f",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R22-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R23.md",
+      "category": "audit",
+      "bytes": 7135,
+      "sha256": "b697af9be35366e71b0fec814003cf69e4b873c9e1a632401f0680f2000ab9f4",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R23-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R24.md",
+      "category": "audit",
+      "bytes": 5794,
+      "sha256": "8d29b7462d78fdc4e99db9031d2665c4a6e660b5b48a4ae5df45cc1625e4c8d8",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R24-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R26.md",
+      "category": "audit",
+      "bytes": 7974,
+      "sha256": "127aee969343eb5099ad235ce5aa199df30ece496ec9892bf69ab3680c5c5d59",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R26-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R29.md",
+      "category": "audit",
+      "bytes": 10652,
+      "sha256": "055472d4ff87207ac524d5d0b0cb83a3cf14715507abcc33a8760884832ba783",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R29-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R30.md",
+      "category": "audit",
+      "bytes": 9228,
+      "sha256": "5ca56045ed208f8bf6a1be2b24c4074d9518e9a2e0c620021d8788c41b5b166a",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R30-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-28_R31.md",
+      "category": "audit",
+      "bytes": 11195,
+      "sha256": "bf785dae23052190c0d66e04f19a7aa3c1b1ed1cadc83f1df727dad8e9bbd20a",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-28-R31-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R27.md",
+      "category": "audit",
+      "bytes": 8046,
+      "sha256": "1c4c77204f2f2fbc7d8359e6a6e798bd1c7d4f09e4505b1755e9b5fa6e50c974",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R27-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R28.md",
+      "category": "audit",
+      "bytes": 6225,
+      "sha256": "e5d881f1d59e93bb47861ee3189f818ae655a7b91ad6f3053fa8d36e113875fd",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R28-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R36.md",
+      "category": "audit",
+      "bytes": 6279,
+      "sha256": "2dbee17e80ce0347816808702d8dfb8911e55afa44ecfa92219996290db1ee6a",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R36-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R37.md",
+      "category": "audit",
+      "bytes": 6696,
+      "sha256": "c2efdb5c9abe350ebfd91bf7c521ad0609fd354fab0bd6c59892fca9e5a89b6d",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R37-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R38.md",
+      "category": "audit",
+      "bytes": 7278,
+      "sha256": "b62e94867daa307b0e2a739ba47963ca3e7520add013a75182ce768edd47f0b1",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R38-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R40.md",
+      "category": "audit",
+      "bytes": 8612,
+      "sha256": "dbe10e3a26111a9d1c33507d5e2f3ca4defc014c51c258a39ed0364f8ec84ecd",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R40-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R44.md",
+      "category": "audit",
+      "bytes": 8802,
+      "sha256": "2cf80744bbe781431710d4618c32015786d12a882c8f35c48f453e9f4660cbf1",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R44-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R45.md",
+      "category": "audit",
+      "bytes": 7195,
+      "sha256": "570ec5ba2200d4340132469d7056f385f84a1a8450500a1bc695d9e6c83b8a21",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R45-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R47.md",
+      "category": "audit",
+      "bytes": 8321,
+      "sha256": "56abbf4ab870fe1481e21e9b7ae369009b11468e44ecc6392daa249e40bc43f9",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R47-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-29_R48.md",
+      "category": "audit",
+      "bytes": 11110,
+      "sha256": "62f4f248392c2bf4e0aa5d528f8e7ae9d7c9d30aa68b875a0a2fb66d2c2b1435",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-29-R48-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-30_R41-R42.md",
+      "category": "audit",
+      "bytes": 7242,
+      "sha256": "3faa2c059c698842215da38f73c6d1a3f377e6fa6fc521326a6d7936f8924fa6",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-30-R41-R42-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-30_R49.md",
+      "category": "audit",
+      "bytes": 14306,
+      "sha256": "ec7790a7675eb94d7062c708f5332c3193334ce063692922e4132d2b3c91d287",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-30-R49-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-10-31_R52.md",
+      "category": "audit",
+      "bytes": 6354,
+      "sha256": "986ee53477c8db063ed571f712d5bff490885ca0778982c727ec60921227ae72",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-10-31-R52-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R62.md",
+      "category": "audit",
+      "bytes": 14344,
+      "sha256": "f1c4c4a379b7283706fdedded40dee5e78e62f44eead04085703329c6c754c5c",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-02-R62-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R64.md",
+      "category": "audit",
+      "bytes": 8199,
+      "sha256": "cdd3f60ff278c9ffdac6ecbe3b4ef914ba1ee8d0ea6bedff0dd03e471dffd28f",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-02-R64-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R65.md",
+      "category": "audit",
+      "bytes": 6230,
+      "sha256": "ce78b25d78bae2ab6e13545d44a800d0f044e381a5c86f4e61b0bd3cf62a3536",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-02-R65-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R66.md",
+      "category": "audit",
+      "bytes": 10433,
+      "sha256": "1c444221028195ae74a7ad255ea5e977d9d618db01b11fa9d940f29bb5cbca11",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-02-R66-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R67.md",
+      "category": "audit",
+      "bytes": 4877,
+      "sha256": "def4156f77d9d65d833dcdc29ca788b948b3bf668bd1ce4547c995f6d772b336",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-02-R67-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R68.md",
+      "category": "audit",
+      "bytes": 3825,
+      "sha256": "b906ba6eba20a8d75a209d75d77762266e6ccd7a8a2aa08371d83ee65962e20f",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-02-R68-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R70.md",
+      "category": "audit",
+      "bytes": 5930,
+      "sha256": "26a3712c635b796885ad55e9d4e786f527f9671ee81b6671b50e1c065e8d9913",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-02-R70-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-02_R71.md",
+      "category": "audit",
+      "bytes": 10789,
+      "sha256": "d7d6faf647d80eb35d8175475b950748ccf8aa532321a160aa97782748f1e7b5",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-02-R71-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/AUDIT_2026-11-29_R130.md",
+      "category": "audit",
+      "bytes": 4461,
+      "sha256": "7081ea9e8df788469aeea93ff67acb85e73048c6c71349f0a655c8dd9df4a690",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-AUDIT-2026-11-29-R130-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/INCIDENT_2026-11-01_partial-publish.md",
+      "category": "audit",
+      "bytes": 5551,
+      "sha256": "c8d7beda26245757dda9e855beb7d1472f9551dd8c332a4c913eece39dd43e74",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-INCIDENT-2026-11-01-partial-publish-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/INCIDENT_2026-11-02_missing-signals-0.3.3.md",
+      "category": "audit",
+      "bytes": 7299,
+      "sha256": "94cfbfa358c6214d94925760eebabe8b91c21b3d143b5ea243cc34735fd01c68",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-INCIDENT-2026-11-02-missing-signals-0-3-3-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/RECON_2026-11-02_classifier-v2.md",
+      "category": "audit",
+      "bytes": 4972,
+      "sha256": "d609cd6248dbbd3056d4e407f7d9be4a7d6a57bb6d4377a2740999ae878bd4c3",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-RECON-2026-11-02-classifier-v2-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/RECON_2026-11-02_classifier-v3.md",
+      "category": "audit",
+      "bytes": 4538,
+      "sha256": "e55c32548541c267aaafb552cd77650dadef3b9f8bceca4995ff0973d923f34b",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-RECON-2026-11-02-classifier-v3-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/RECON_2026-11-02_question-coverage.md",
+      "category": "audit",
+      "bytes": 10545,
+      "sha256": "2f7f41506391aa5c68a67f768e667e48cf10f3b799b0f716182a794414830117",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-RECON-2026-11-02-question-coverage-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/RECON_2026-11-02_upstream-help.md",
+      "category": "audit",
+      "bytes": 6711,
+      "sha256": "49afc71c39a0df44574de138a99b404e9740c140266ff97636218741138e5d5a",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-RECON-2026-11-02-upstream-help-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/RECON_2026-11-12_composition-source.md",
+      "category": "audit",
+      "bytes": 7474,
+      "sha256": "36e5039c16cb57a77a67b4fcfd0a83396c33a784f3d8f6dcd83c2e5fe1513613",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-RECON-2026-11-12-composition-source-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/RECON_2026-11-12_desktop-misreport.md",
+      "category": "audit",
+      "bytes": 10758,
+      "sha256": "01e348db157cc02509f223d2a91781d9c345e8c4c572237e2c234d9e5dfd3e99",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-RECON-2026-11-12-desktop-misreport-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/SIGNOFF.md",
+      "category": "audit",
+      "bytes": 55429,
+      "sha256": "c39284c9810abda95ef9e399b81386baf30ec19b796e21971f50473cc8487fe2",
+      "claims": [
+        {
+          "id": "C-AUDIT-ACT-audit-SIGNOFF-md",
+          "summary": "Active governance ledger (gate_ledger / blind_spots / SIGNOFF)",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "scripts/gate_governance.mjs & tests/governance/ledgers.test.ts",
+          "disposition": "mechanized-and-deleted"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "audit/USER-TEST_2026-10-30_R51.md",
+      "category": "audit",
+      "bytes": 11886,
+      "sha256": "a4099f12946a0b03fcae0d10aa8ebe835667e628e172e4cafb7de4b7f0ce86a1",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-USER-TEST-2026-10-30-R51-md",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "audit/blind_spots.json",
+      "category": "audit",
+      "bytes": 112267,
+      "sha256": "0417106fbecb458a47516013a53b9e3f1a2c4bb16e4b5bbfe72abd1ebda621d8",
+      "claims": [
+        {
+          "id": "C-AUDIT-ACT-audit-blind-spots-json",
+          "summary": "Active governance ledger (gate_ledger / blind_spots / SIGNOFF)",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "scripts/gate_governance.mjs & tests/governance/ledgers.test.ts",
+          "disposition": "mechanized-and-deleted"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "audit/gate_ledger.json",
+      "category": "audit",
+      "bytes": 5373,
+      "sha256": "83c57e9f6cd02daa30b15bb2332c6e3198f1acf602f8558e9faccdda7a368183",
+      "claims": [
+        {
+          "id": "C-AUDIT-ACT-audit-gate-ledger-json",
+          "summary": "Active governance ledger (gate_ledger / blind_spots / SIGNOFF)",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "scripts/gate_governance.mjs & tests/governance/ledgers.test.ts",
+          "disposition": "mechanized-and-deleted"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "audit/step_reviews.json",
+      "category": "audit",
+      "bytes": 1627377,
+      "sha256": "bf1f2c8f245769553dfcd09b6bda6c9cda02c601cb181ddc83bc247a9e8222f7",
+      "claims": [
+        {
+          "id": "C-AUDIT-HIST-audit-step-reviews-json",
+          "summary": "Historical round audit/recon/step-review prose log",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "backup/BACKUP_POLICY.md",
+      "category": "policy",
+      "bytes": 2756,
+      "sha256": "fea53ff2b614bb15598319877bc7ba1764368cf10580ff1fa2fba42f5fc86ce8",
+      "claims": [
+        {
+          "id": "C-BACKUP-01",
+          "summary": "Manual snapshot policy prose superseded by git + test fixtures",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/00-vision.md",
+      "category": "doc",
+      "bytes": 5928,
+      "sha256": "948c3cce270eb214c99ca383c9bb797f88952bc34ccd289f6cc694aecc2466c5",
+      "claims": [
+        {
+          "id": "C-DOC-docs-00-vision-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/01-competitors.md",
+      "category": "doc",
+      "bytes": 5877,
+      "sha256": "292978e501319f5b7dda6599905cb6b23fc91e12174ed2ed8ccc731c95c8da57",
+      "claims": [
+        {
+          "id": "C-DOC-docs-01-competitors-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/02-signal-sources.md",
+      "category": "doc",
+      "bytes": 4572,
+      "sha256": "5573a6b397176d5110b908267a23bb4237f334eb837bb9e0bfdd787a92eb772c",
+      "claims": [
+        {
+          "id": "C-DOC-docs-02-signal-sources-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/03-failure-taxonomy.md",
+      "category": "doc",
+      "bytes": 4174,
+      "sha256": "fb7fee3de7364333e98d7f533cf49b4cd242d2ef2d1fb21fde5398c37182ce12",
+      "claims": [
+        {
+          "id": "C-DOC-docs-03-failure-taxonomy-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/04-admission-semantics.md",
+      "category": "doc",
+      "bytes": 4590,
+      "sha256": "bf2d38313f41d6b56356a8f7a8130f0f812ed284db0f1f32a37a6823ce778559",
+      "claims": [
+        {
+          "id": "C-ARCH-01-docs/04-admission-semantics.md",
+          "summary": "Restates TypeScript types, admission precedence, verdict schema, and deterministic rules",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts & scripts/gate_verdict_contract.mjs & scripts/gate_admission_parity.mjs",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-ARCH-02-docs/04-admission-semantics.md",
+          "summary": "Domain rationale for compat-channel, unknown vs go, and serialization redaction boundaries",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/05-verdict-contract.md",
+      "category": "doc",
+      "bytes": 18344,
+      "sha256": "84772854fbaa87d187bbeee2f11a061f2f1e067d601fb85467d5f6e4078d42be",
+      "claims": [
+        {
+          "id": "C-ARCH-01-docs/05-verdict-contract.md",
+          "summary": "Restates TypeScript types, admission precedence, verdict schema, and deterministic rules",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts & scripts/gate_verdict_contract.mjs & scripts/gate_admission_parity.mjs",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-ARCH-02-docs/05-verdict-contract.md",
+          "summary": "Domain rationale for compat-channel, unknown vs go, and serialization redaction boundaries",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/07-environment.md",
+      "category": "doc",
+      "bytes": 6353,
+      "sha256": "c5f516ee672e441fb6e2bc5eb4c55c49cb12143548b0f78808d0da564c5a9d03",
+      "claims": [
+        {
+          "id": "C-DOC-docs-07-environment-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/08-conventions.md",
+      "category": "doc",
+      "bytes": 6174,
+      "sha256": "18dadb5d24496971cc0496ff2d2527aa29eb00f968d90c6854785f4fac9c04c9",
+      "claims": [
+        {
+          "id": "C-ARCH-01-docs/08-conventions.md",
+          "summary": "Restates TypeScript types, admission precedence, verdict schema, and deterministic rules",
+          "classification": "MECHANIZE_THEN_DELETE",
+          "mechanized_by": "tests/governance/static-invariants.test.ts & scripts/gate_verdict_contract.mjs & scripts/gate_admission_parity.mjs",
+          "disposition": "mechanized-and-deleted"
+        },
+        {
+          "id": "C-ARCH-02-docs/08-conventions.md",
+          "summary": "Domain rationale for compat-channel, unknown vs go, and serialization redaction boundaries",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/09-open-source-borrowing.md",
+      "category": "doc",
+      "bytes": 12082,
+      "sha256": "e0253b46bb416677cba9340d9ae3e0899fd8952aeec7d03d57afba4689fe04ae",
+      "claims": [
+        {
+          "id": "C-DOC-docs-09-open-source-borrowing-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/10-adjacent-tools.md",
+      "category": "doc",
+      "bytes": 7931,
+      "sha256": "bf1b34067f67df26c6676dc15314c41089059e4eb7dbe6581deb20f1d64cbfb6",
+      "claims": [
+        {
+          "id": "C-DOC-docs-10-adjacent-tools-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/11-d-path.md",
+      "category": "doc",
+      "bytes": 10317,
+      "sha256": "44b160f9e328f30a7d7b1e8d438b466d6d0ed2bcee75484d78759906840fc9ee",
+      "claims": [
+        {
+          "id": "C-DOC-docs-11-d-path-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/AGENT-WORKFLOW.md",
+      "category": "doc",
+      "bytes": 9104,
+      "sha256": "57907e9076b04d8b0486d46c4d24b280b1f4661b7934e6491367294c12449e23",
+      "claims": [
+        {
+          "id": "C-DOC-docs-AGENT-WORKFLOW-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/AI_HANDOVER.md",
+      "category": "doc",
+      "bytes": 3961,
+      "sha256": "4003c25586865c675cdd87b3ae829904a91db038d0ac3a37f5f0f2eba42a13eb",
+      "claims": [
+        {
+          "id": "C-DOC-docs-AI-HANDOVER-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/BACKLOG.md",
+      "category": "doc",
+      "bytes": 101404,
+      "sha256": "0d98fd0e6962a870bd915a2048ce2f06a39db677c5e92063598721df0f7a4f8f",
+      "claims": [
+        {
+          "id": "C-DOC-docs-BACKLOG-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/DESIGN-MAP.md",
+      "category": "doc",
+      "bytes": 4500,
+      "sha256": "1662192cf660137fbe1b47c3ef719414bbccf18be733975a497b1ccab4d1b12a",
+      "claims": [
+        {
+          "id": "C-DOC-docs-DESIGN-MAP-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/HANDOFF.md",
+      "category": "doc",
+      "bytes": 298324,
+      "sha256": "360fb8c110a90a36793bf55668eeb25baadf008f874ace1e80259bdb18697a06",
+      "claims": [
+        {
+          "id": "C-CORE-DOC-docs/HANDOFF.md",
+          "summary": "Active operational handoff / roadmap (to be replaced with concise <10KB version in R5)",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "docs/OPERATIONS.md",
+      "category": "doc",
+      "bytes": 7963,
+      "sha256": "a502135e4af663acf02f3c505d0d044daab6a5a17cd98036ddb6a377868ef6c1",
+      "claims": [
+        {
+          "id": "C-DOC-docs-OPERATIONS-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "category": "doc",
+      "bytes": 79371,
+      "sha256": "26c24d8a5fbad67abe15ad9d7c7985f2c5ae8b43fabf822f900fc3bb307f8080",
+      "claims": [
+        {
+          "id": "C-CORE-DOC-docs/ROADMAP.md",
+          "summary": "Active operational handoff / roadmap (to be replaced with concise <10KB version in R5)",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "category": "doc",
+      "bytes": 10064,
+      "sha256": "c97ad6fc73ac212ffe134f191430a20b58decaa3dd04490cd7c14d2e431dd047",
+      "claims": [
+        {
+          "id": "C-CORE-DOC-docs/SECURITY.md",
+          "summary": "Security boundary documentation",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "docs/adr/0001-result-over-exceptions.md",
+      "category": "adr",
+      "bytes": 1184,
+      "sha256": "a577f17ab710e811184c1167d1a6bcb21b5e839c85575244728b15fe77508f5c",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0001-result-over-exceptions-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0002-override-is-not-a-collision.md",
+      "category": "adr",
+      "bytes": 2032,
+      "sha256": "56a0b25d3b8650128c28740d87b9ffc4d5e648547683eae40508acdac5e99724",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0002-override-is-not-a-collision-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0003-zero-dep-gates-with-mutation.md",
+      "category": "adr",
+      "bytes": 1504,
+      "sha256": "5851cd1af917641ec3c2d9fe5f92cfbcef3424e8aa890224a2a320e681afb5f4",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0003-zero-dep-gates-with-mutation-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0004-external-candidate-boundary.md",
+      "category": "adr",
+      "bytes": 5438,
+      "sha256": "b4698256572cffcdfb41120ebc37d64379c190ae1e87435261f49228d1213e55",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0004-external-candidate-boundary-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0005-render-backends.md",
+      "category": "adr",
+      "bytes": 4098,
+      "sha256": "1c64189f74524c01b492f0879e7bae7555b59b1b0734ae6fb3d3bbb2f4cf5274",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0005-render-backends-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0006-probe-budget-promise.md",
+      "category": "adr",
+      "bytes": 7584,
+      "sha256": "c661a0b792342dad0d3dd91810d1aceeebac3500d2f5597fe435fa1a11104913",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0006-probe-budget-promise-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0007-sandbox-build-policy.md",
+      "category": "adr",
+      "bytes": 6435,
+      "sha256": "0d024fefbadd75e36347c202dbc9b66910ee92583c64bc7e92346ca6ad0ac633",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0007-sandbox-build-policy-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0008-unsettled-wait.md",
+      "category": "adr",
+      "bytes": 18375,
+      "sha256": "5a3e0bbfe7e11e9d9e5a6494c9abdcdd8d67cfe037bea2df3ca2d60968fa74be",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0008-unsettled-wait-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0009-agent-scope-reads.md",
+      "category": "adr",
+      "bytes": 7476,
+      "sha256": "e6ddafa5eddad7748b8148aac36642a45c536901cccb37c38147d15beabaf6f9",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0009-agent-scope-reads-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0010-same-source-in-tab.md",
+      "category": "adr",
+      "bytes": 5303,
+      "sha256": "ba90c5ea4fd60c640e363988fe31a06d3342f0442a2bb9f258ad9719c768d9d7",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0010-same-source-in-tab-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0011-reflow-evidence-tier.md",
+      "category": "adr",
+      "bytes": 19936,
+      "sha256": "9ffc28b1932e85fccb7f37cba19d15e49fbbbc63fc52f1f1682fde0575806ae6",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0011-reflow-evidence-tier-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0013-upgrade-day-front-door.md",
+      "category": "adr",
+      "bytes": 4831,
+      "sha256": "313de3e24fb9e5dbaac1817cde7d7d45f35a25b2e89b7c353a774eb4b0a9ed74",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0013-upgrade-day-front-door-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0014-host-header-allowlist.md",
+      "category": "adr",
+      "bytes": 8634,
+      "sha256": "c2ef7cd6413afbe9da7a2988ae6a8193a31c510609f6077edbb6a5c06d9a681c",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0014-host-header-allowlist-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/adr/0015-local-panel-rate-limit.md",
+      "category": "adr",
+      "bytes": 6845,
+      "sha256": "3be7667d4da29012fd77a4b19e062f0abb479d28b6a71e0c7fc2f45ebb1a7efc",
+      "claims": [
+        {
+          "id": "C-ADR-docs-adr-0015-local-panel-rate-limit-md",
+          "summary": "Architectural decision record explaining why chosen mechanism exists",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": null,
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/copy/README.md",
+      "category": "copy",
+      "bytes": 4580,
+      "sha256": "25f740ed2b4c83b9d6cfc2b89d94520cba110e5e180b8aae64991049e6db1346",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-README-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/STYLE.md",
+      "category": "copy",
+      "bytes": 2284,
+      "sha256": "2d4424d1ec001d763dcebb65e52aaaa79023a67492558c293c5503c41a9b815d",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-STYLE-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/10458-followup.md",
+      "category": "copy",
+      "bytes": 2365,
+      "sha256": "1f6d0d0d014f9065cf414e8b2702d109ed22e10c1f70fe6e5fb32665318cb30f",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-10458-followup-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/10458-nested-app-boot.md",
+      "category": "copy",
+      "bytes": 1872,
+      "sha256": "31db980f53c5fab7cab0fb2b6bec63dbf26b38cb68ff3e8693b045efc041ff1e",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-10458-nested-app-boot-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/10759-shadowed-tools.md",
+      "category": "copy",
+      "bytes": 1749,
+      "sha256": "0edfde7599090ed470970234fbc84d3ca1fef5f7ab6b08af59a8d5db0130f2d5",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-10759-shadowed-tools-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/10849-dist-tag.md",
+      "category": "copy",
+      "bytes": 2119,
+      "sha256": "39bb6abfbe24dd4392b6d172fe2b03c0c010beaa8356f53b60128e93e8dec1b8",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-10849-dist-tag-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/10849-rc2-followup.md",
+      "category": "copy",
+      "bytes": 2977,
+      "sha256": "e8cd484e504747e02852685b2815db76ccf10a53cffe9216a3ec9dc133bfc117",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-10849-rc2-followup-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/11149-compat-command.md",
+      "category": "copy",
+      "bytes": 1685,
+      "sha256": "e2e0a115841aa2aba81a29be2232235446cb57646c19fc017b62066461fd3aca",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-11149-compat-command-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/11687-startup-log.md",
+      "category": "copy",
+      "bytes": 2832,
+      "sha256": "40a3c5b222eaeb4f4950a25a407bb361da87ce47474af1e78eb182a28c6573c2",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-11687-startup-log-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/12103-link-duplicate-cards.md",
+      "category": "copy",
+      "bytes": 1833,
+      "sha256": "ce872e46b923299ceeab40859bb9d804dbc0204b00bd3b8eded114d69acdd086",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-12103-link-duplicate-cards-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/12192-duplicate-factory.md",
+      "category": "copy",
+      "bytes": 1181,
+      "sha256": "dd8bc4ae44784fdfb75ca52a2dd7e83a9021f92e9e1bd8d8fab3e9d2d8f2f39f",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-12192-duplicate-factory-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/12209-dist-tag-update.md",
+      "category": "copy",
+      "bytes": 1795,
+      "sha256": "8cd6e6a8f3f09736cf3179c947ce82cf79da38722b707ffe873f40ee2056c809",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-12209-dist-tag-update-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/12209-followup.md",
+      "category": "copy",
+      "bytes": 2179,
+      "sha256": "2c0646a3e55c0937469bfb59e34e94b7b8b5ad164181d8da19c9d55c6eb7cdfb",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-12209-followup-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/12210-cordis-gate.md",
+      "category": "copy",
+      "bytes": 1846,
+      "sha256": "27e3e06d969cdee951f333f38075dcc008ba29ca388c6b6c62d0e5f2ecad1faf",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-12210-cordis-gate-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/12294-version-jump.md",
+      "category": "copy",
+      "bytes": 2346,
+      "sha256": "6d4b4688703d1da3e0a18004678150955c630ccc942a921e0fa50d758c47f987",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-12294-version-jump-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-11-036-issue1.md",
+      "category": "copy",
+      "bytes": 1204,
+      "sha256": "977ee1e136c6249f8c90f6704c31b190b5c8d1f7428f78010bb754c18a0951d6",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-11-036-issue1-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13292-pinned-peers.md",
+      "category": "copy",
+      "bytes": 2488,
+      "sha256": "3161af11630b62c54113d4c799bcccc3dea76ce47111ad322fe7895e6c1680fd",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-17-13292-pinned-peers-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13374-registration-dropped.md",
+      "category": "copy",
+      "bytes": 2752,
+      "sha256": "c1d6648a231e106124df08c310df9692ecf550b404f60a5d68bb4c69b0389d8c",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-17-13374-registration-dropped-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13581-stale-junction.md",
+      "category": "copy",
+      "bytes": 2670,
+      "sha256": "0ad4529233d66971413da7fea981dcdebf2262c7e9e5d14546273eb17ed1b32b",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-17-13581-stale-junction-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13609-bundle-missing.md",
+      "category": "copy",
+      "bytes": 2988,
+      "sha256": "1bc170b18461f7d584cf39e20123d7d9082988548298c52845a7debcaefb91c5",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-17-13609-bundle-missing-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-13627-shadowing.md",
+      "category": "copy",
+      "bytes": 2918,
+      "sha256": "38609cdf892edc547456c78c5671ad73b54d6a4c1a8607735064f2aa915c3c7d",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-17-13627-shadowing-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-d1-attribution.md",
+      "category": "copy",
+      "bytes": 5398,
+      "sha256": "68a13ad3a9067381357e0db690636645b3d19973c53c87f3386010ba63840ea9",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-17-d1-attribution-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-17-devto-launch-in-numbers.md",
+      "category": "copy",
+      "bytes": 7341,
+      "sha256": "2a92293c1f84c55f5c51ddf964782e81fb762bb1f7930df9ef8877c883e339e5",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-17-devto-launch-in-numbers-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-18-13581-four-inputs.md",
+      "category": "copy",
+      "bytes": 2251,
+      "sha256": "a6a9d5632b4722b4a9e5d02b58f7011f54b024ff7bac40ed8bca11d81efc28d5",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-18-13581-four-inputs-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-18-13683-declaration.md",
+      "category": "copy",
+      "bytes": 2250,
+      "sha256": "a30bca4e96e27cfb8f1a2bb13a767580815317ebb58723fc1b3305d239348bce",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-18-13683-declaration-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-19-13730-followup.md",
+      "category": "copy",
+      "bytes": 2190,
+      "sha256": "7e7f6b6a1160d4f5bbc05419e063c2a497f80f5f8a5787b5a29529ad4ab8874f",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-19-13730-followup-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-19-13730-reply.md",
+      "category": "copy",
+      "bytes": 3402,
+      "sha256": "e4f9440394b65eeb34ff64a2975710b0011b1f7673cc2da1ddb6dfe8b210d8ed",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-19-13730-reply-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-19-devto-replies.md",
+      "category": "copy",
+      "bytes": 3438,
+      "sha256": "c284b195cb77b1d63a4d5b721ec9c834dfae4c8aee4cb7bc42f7c8a6ddda332b",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-19-devto-replies-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-29-issue1-m18-reply.md",
+      "category": "copy",
+      "bytes": 1611,
+      "sha256": "92c3e023abc3a478e765e196c0dd4c35b7087ec7728bb3c63ede1413b60397bf",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-29-issue1-m18-reply-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-30-issue1-r133-windows-rerun-request.md",
+      "category": "copy",
+      "bytes": 1459,
+      "sha256": "1662af58f1493f3fc8171d69a777c14ff4cb4f4c020327d1c670b06e9881fdb0",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-30-issue1-r133-windows-rerun-request-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/drafts/2026-11-30-issue1-windows-custom-asar-reply.md",
+      "category": "copy",
+      "bytes": 2342,
+      "sha256": "26aa920d24898b73904be91dcea6fd4290d27c92a57381c6a206aeb986f76e24",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-drafts-2026-11-30-issue1-windows-custom-asar-reply-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-10458-followup.md",
+      "category": "copy",
+      "bytes": 4586,
+      "sha256": "c3cc593f1dc587708a8a66bcb5b6f26c3a9a78c93784cb4f6b15c9c559ee6b07",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-05-10458-followup-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-12209-followup.md",
+      "category": "copy",
+      "bytes": 5032,
+      "sha256": "15faea2a18d4a04eaf8ee42d55d4894d52051747156effeecd01432d3fcc35ce",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-05-12209-followup-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-12294-version-jump.md",
+      "category": "copy",
+      "bytes": 3541,
+      "sha256": "d47029b5f4f867ded71bca998f5f9bc11b2dc84f6c49bf4ec6fca948c734daae",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-05-12294-version-jump-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-batch2.md",
+      "category": "copy",
+      "bytes": 6743,
+      "sha256": "79a6d18699ca8b78a9110a8fd4a06a42f3aed37ce95a6047e502abd0f4afe96f",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-05-batch2-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-outreach.md",
+      "category": "copy",
+      "bytes": 6603,
+      "sha256": "8a832eee4b37b6ef371434c7af165faaff313ff16c2172b56d5bac89a6ef17aa",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-05-outreach-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-05-upstream-attribution.md",
+      "category": "copy",
+      "bytes": 7040,
+      "sha256": "d731aa276ab56828ad00f59e4b4f5f54e97cb937ee41e0e9551fb60969c170db",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-05-upstream-attribution-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-11-036-release.md",
+      "category": "copy",
+      "bytes": 3661,
+      "sha256": "3af0a4bfc59080a9494b2d07a8b2da03f80124ecabb032cbc183fc0d90b63266",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-11-036-release-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-11-t810-registry-drift.md",
+      "category": "copy",
+      "bytes": 2525,
+      "sha256": "f273dc4719f4f6d4fc5ce7e414acde352aa797940b4ad8baad42b55c428a3b27",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-11-t810-registry-drift-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-12-10849-rc2-followup.md",
+      "category": "copy",
+      "bytes": 3956,
+      "sha256": "a07c0e1136b2f8b60d65035b23c3944e38ba00e0127ad2103fdbff84bc2991af",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-12-10849-rc2-followup-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-12-11687-startup-log.md",
+      "category": "copy",
+      "bytes": 4388,
+      "sha256": "ce6fe3508a7ce989a55b94c92dbc780a5201273f417808928feb81d5fe6bfaa8",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-12-11687-startup-log-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-17-d1-attribution.md",
+      "category": "copy",
+      "bytes": 7228,
+      "sha256": "18c69037428c70eb8080a08ab2c8db32d648d67bd8c9977fbb6aaf43a4ad4177",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-17-d1-attribution-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-17-three-replies.md",
+      "category": "copy",
+      "bytes": 4225,
+      "sha256": "ca5eaaf3cf3f232057596796fa9ac6de899b6fa44114c5c33b17d23445a6acf5",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-17-three-replies-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-17-traffic-post.md",
+      "category": "copy",
+      "bytes": 3193,
+      "sha256": "72a38d47d9e1f045e3f3dfdc62ba3e7e07d5acf3d5e9b8630107046e5e1dbb4f",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-17-traffic-post-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-17-two-followups.md",
+      "category": "copy",
+      "bytes": 3580,
+      "sha256": "1e9ac2041a0911823f69346b859fb9ee9285f641e1d5bfc0f9103e62bec66083",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-17-two-followups-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-18-followup-facts.md",
+      "category": "copy",
+      "bytes": 3908,
+      "sha256": "6916ceb0bdeac91cba1b84ae8ba3d4d8e3613e55c6b0f44599735c2293ee1eb2",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-18-followup-facts-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-19-updater-drift.md",
+      "category": "copy",
+      "bytes": 5997,
+      "sha256": "d71d891d4a14a1200a835a76d9cb9bb98d750c8064bc81e614e9672ed2441a9d",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-19-updater-drift-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-21-13730-third-party-verification.md",
+      "category": "copy",
+      "bytes": 5279,
+      "sha256": "1953df5e7c933007b76aa0583f258ceddd3a170341055a1dd5ad386cc9f5310d",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-21-13730-third-party-verification-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-21-two-notices-technical-core.md",
+      "category": "copy",
+      "bytes": 5684,
+      "sha256": "5980648b3ba209e4e40b671efbf7d6776e086dfcc0c4208ede376989173a1702",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-21-two-notices-technical-core-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-29-issue1-m18-fix.md",
+      "category": "copy",
+      "bytes": 2502,
+      "sha256": "d6f07f8c105d82c39f7210a8dc49110bd876d023d16c4c6164f550fde2f4585c",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-29-issue1-m18-fix-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-29-issue1-nested-kernel-root.md",
+      "category": "copy",
+      "bytes": 4710,
+      "sha256": "b13311a2b00a48395de94ee25692f55f0ecec5b1a1c1c0e33557dbe30e3cfdda",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-29-issue1-nested-kernel-root-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-30-issue1-r133-windows-rerun-request.md",
+      "category": "copy",
+      "bytes": 2250,
+      "sha256": "aa4629936615ace51b931c9c0127928bcf9ac0a38eb818d547582bb90039431d",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-30-issue1-r133-windows-rerun-request-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/facts/2026-11-30-issue1-windows-custom-asar.md",
+      "category": "copy",
+      "bytes": 3544,
+      "sha256": "7809bbaf4083c40e7a0b75863f52e76b97d1f9ab8db7336ad794702bcbcc9364",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-facts-2026-11-30-issue1-windows-custom-asar-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/copy/outreach.json",
+      "category": "copy",
+      "bytes": 29627,
+      "sha256": "e6fbe30128304647f7f72aabfdc1b89dd8e3e99bf4e61cf011c94ece00e38315",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-copy-outreach-json",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/d5-close-runbook.md",
+      "category": "doc",
+      "bytes": 13935,
+      "sha256": "83d84d9fa548f42068fde13c540afd52c25fc368f46944c01dbc87e08d751626",
+      "claims": [
+        {
+          "id": "C-DOC-docs-d5-close-runbook-md",
+          "summary": "Internal reference/operations/backlog/runbook prose superseded by code, tests, or Promotion Bus",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/00-README.md",
+      "category": "distribution",
+      "bytes": 7634,
+      "sha256": "6e8b51839f88f9bfd42fe3fbd8bb59d005e03a748977cc1a19b81d2e0ee4c6d6",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-00-README-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/01-show-your-plugins.md",
+      "category": "distribution",
+      "bytes": 4993,
+      "sha256": "a4709253c175428f991aebf4d9994749e4b8edfe0830bb21de51150e4a14ff46",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-01-show-your-plugins-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/02-github-fault-diagnosis.md",
+      "category": "distribution",
+      "bytes": 2413,
+      "sha256": "1fb0676f9dea6b8d8ce04bfbe8b4f4db3ed7ad57309bdc232d306801a0783234",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-02-github-fault-diagnosis-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/03-x-en.md",
+      "category": "distribution",
+      "bytes": 4027,
+      "sha256": "ef4ff71b47c7bf4f598a16c729b399bd5368bd56f8883166deba72e2496f94fd",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-03-x-en-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/04-zh-longform.md",
+      "category": "distribution",
+      "bytes": 6533,
+      "sha256": "b070bbb7a63053dbe32366cf63f10d4023ac31a37e91b960adaa23816f41ba73",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-04-zh-longform-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/05-bili-script.md",
+      "category": "distribution",
+      "bytes": 3318,
+      "sha256": "1cb3a23507fec47933c12daba37cdeccb172ba4255b6ce3f408078297d3e3c9d",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-05-bili-script-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/06-reply-8202-mcp-client.md",
+      "category": "distribution",
+      "bytes": 4318,
+      "sha256": "3b79f1e9139bff87826a582ccf7a5c85200d8e0a015bad7e0ebafde9569d08bc",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-06-reply-8202-mcp-client-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/07-reply-10849-dist-tag.md",
+      "category": "distribution",
+      "bytes": 4283,
+      "sha256": "1d011fa7ac31be2bfdc8dbfff8a2665a5b12dc6da7175489ff6029c6997c8b2a",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-07-reply-10849-dist-tag-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/08-reply-11687-not-declaration.md",
+      "category": "distribution",
+      "bytes": 4045,
+      "sha256": "69d951e32fce9d4ed961f6f4ba291ac4aa75a31ce28267bb8636ad77202dfa41",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-08-reply-11687-not-declaration-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/T-810/registry.json",
+      "category": "distribution",
+      "bytes": 7219,
+      "sha256": "74d23d5802d443733c368a719bc85e42f8c59ea57c7a8663fac8060a9a185d4c",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-T-810-registry-json",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/answer-kit.md",
+      "category": "distribution",
+      "bytes": 5992,
+      "sha256": "eb25f07a42d379e4e4cc743a57090e69d1614a79a5429d5337ab8748d7df6b82",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-answer-kit-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/awesome-dsh-plugin.md",
+      "category": "distribution",
+      "bytes": 8311,
+      "sha256": "57cb51b19427f23b1df80f2ed011d96f5a3c7657afbcea7632aca4ad1e3bb6a9",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-awesome-dsh-plugin-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/channels.json",
+      "category": "distribution",
+      "bytes": 3666,
+      "sha256": "afabc852efc265845b351522798e1b3cd9d5763cd084f61c26c7a3a409cfa59c",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-channels-json",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/posting-runbook.md",
+      "category": "distribution",
+      "bytes": 4991,
+      "sha256": "cb05e1c6ea2d64118214ea6597190d4581526fe09cbc9e996e40420328bc80d7",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-posting-runbook-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/pr-65-status.md",
+      "category": "distribution",
+      "bytes": 20074,
+      "sha256": "f9316045c431522f6a2bd3eae781bd5f58d665d1830e24a48c08c3c1bf560d99",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-pr-65-status-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/promotion-playbook.md",
+      "category": "distribution",
+      "bytes": 10386,
+      "sha256": "de76bd12bbdd071057089841a63659ced3dc193947378b5f291b8bcd097f62d4",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-promotion-playbook-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/promotion.md",
+      "category": "distribution",
+      "bytes": 7781,
+      "sha256": "896f51fea4f668ef9e1310f056ba4126cd710c35a61c4185fa85d6ef8393f091",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-promotion-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/distribution/reddit-and-hn-posts.md",
+      "category": "distribution",
+      "bytes": 6532,
+      "sha256": "23e0d4a4cefab0baedc6cc7574d6ca83a0e08e197c40a8f3f4f3afd85a24c7af",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-distribution-reddit-and-hn-posts-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/market/index.json",
+      "category": "market",
+      "bytes": 2210,
+      "sha256": "7a3cc01a883199f5d1d548a06e7d3fa0899832ccf60d18cbf830be11b187a667",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-market-index-json",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/market/listing_en.md",
+      "category": "market",
+      "bytes": 8404,
+      "sha256": "3d5f1c386c5a3ae6992bc012ecb43b583631f708cfe9a2bcbc4aa544263373cb",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-market-listing-en-md",
+          "summary": "Active market listing text verified by public-boundary/check_listing",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "docs/market/listing_zh.md",
+      "category": "market",
+      "bytes": 8418,
+      "sha256": "0ee5fedab6f71888d87097ba241a97011efcfdd6233695a0458ed0f0d733131d",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-market-listing-zh-md",
+          "summary": "Active market listing text verified by public-boundary/check_listing",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "docs/market/submissions/README.md",
+      "category": "market",
+      "bytes": 14178,
+      "sha256": "089a4b8817f946303619a8b66f31ee838d4c777a8570f0a0e8b276c51cf1d3a0",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-market-submissions-README-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/market/submissions/awesome-lists.md",
+      "category": "market",
+      "bytes": 4344,
+      "sha256": "b92e142a7c4c950beca0ca4db2064079ac00af19f0a632cfc2ed2b9215238720",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-market-submissions-awesome-lists-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/market/submissions/community-plugins-entry.json",
+      "category": "market",
+      "bytes": 839,
+      "sha256": "a06de614180f2af9e1f48011c669d648c6d7081aa89fe70873ce17fee410f2e8",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-market-submissions-community-plugins-entry-json",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/market/submissions/community-plugins-pr.md",
+      "category": "market",
+      "bytes": 2771,
+      "sha256": "f091211f19d21cbf8575c2dea516c9967f2b7fdafab5e25148ee1d8591605794",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-market-submissions-community-plugins-pr-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/market/submissions/dsh-so-note.md",
+      "category": "market",
+      "bytes": 5309,
+      "sha256": "5f64a0d41744779886323d300651385e0adf0093d3d7eb15016a6358a5614784",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-market-submissions-dsh-so-note-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/posts/01-tool-disappeared.md",
+      "category": "doc",
+      "bytes": 4231,
+      "sha256": "7ab2eb483d6586401d2e6f3ecced754d4ead0eaa4732dd30b4864d966982c7e7",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-posts-01-tool-disappeared-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/posts/02-white-screen.md",
+      "category": "doc",
+      "bytes": 3948,
+      "sha256": "9daecf1397a9e3055f2a4d8b380414c49a12cb0b28a7f21d7124c6ff04e56847",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-posts-02-white-screen-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/posts/03-before-you-upgrade.md",
+      "category": "doc",
+      "bytes": 5664,
+      "sha256": "85dff673bb69d3b790a418134bba108fe5f5d583e0216fa15530a7ed687239b4",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-posts-03-before-you-upgrade-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/posts/README.md",
+      "category": "doc",
+      "bytes": 1663,
+      "sha256": "d187665fe39d37364292a365b7b988555c8ce0bb7db6801ab0a245cbaeac4c74",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-posts-README-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/research/2026-11-17-traffic-audit.md",
+      "category": "doc",
+      "bytes": 10023,
+      "sha256": "76c88a445bd61d3bce6ce9e17ccf3cdac44d7c66f6fc602049fc422e3c0b7b03",
+      "claims": [
+        {
+          "id": "C-CAMPAIGN-docs-research-2026-11-17-traffic-audit-md",
+          "summary": "Historical outreach/copy/distribution/research campaign document",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": null,
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "DELETE"
+    },
+    {
+      "path": "docs/specs/D5-measurement.md",
+      "category": "spec",
+      "bytes": 6955,
+      "sha256": "8b2e1c98d23b9ab085cb55b1176ae38b0e355769c801285350bcc9ab2b6c54d4",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-D5-measurement-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M0-skeleton.md",
+      "category": "spec",
+      "bytes": 1840,
+      "sha256": "21e27e946025e26c908489d9b8ea57fbb72483ad79de8af968f8d1fcac6ebca2",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M0-skeleton-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M1-why.md",
+      "category": "spec",
+      "bytes": 4465,
+      "sha256": "2398768f854e5ed2f8a373ee19b61e4acc2b74e5f04157ea4ddaab02f703ff2b",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M1-why-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M10-desktop-bridge.md",
+      "category": "spec",
+      "bytes": 8894,
+      "sha256": "bd819e395318bb947a04365578fd9387f07046f10ae8282ce4d93ab6cea152bf",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M10-desktop-bridge-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M11-kernel-resolution.md",
+      "category": "spec",
+      "bytes": 13071,
+      "sha256": "eb18ba5541c13e455caeda08c752d27ad0581969945f55c75aa99140d85c718b",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M11-kernel-resolution-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M12-surface-scope.md",
+      "category": "spec",
+      "bytes": 6129,
+      "sha256": "f32dad3d52b910aa7aa522ddc59e169f1352eea1b18729b4eb9a78b3f8d7763a",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M12-surface-scope-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M13-row-resolution.md",
+      "category": "spec",
+      "bytes": 10035,
+      "sha256": "faebd67590c47a44215fac54749706e8501ac9247ac594d340a68232278b89bb",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M13-row-resolution-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M14-kernel-asar.md",
+      "category": "spec",
+      "bytes": 6940,
+      "sha256": "c223cab9ad6caa7e134212895dab9c592c76c6992c378f0f995d06ad8978fb15",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M14-kernel-asar-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M16-composition-source.md",
+      "category": "spec",
+      "bytes": 9221,
+      "sha256": "3bf87316c5b2a4c5258615760fd26c9ee8913b7cadffc50a98fa0c86bb486913",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M16-composition-source-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M18-nested-kernel-root.md",
+      "category": "spec",
+      "bytes": 9087,
+      "sha256": "aebc4bcb14a10753aa8649801a55ab1fcee1be910e0e882e8522206b033c8b58",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M18-nested-kernel-root-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M19-desktop-asar-discovery.md",
+      "category": "spec",
+      "bytes": 7360,
+      "sha256": "c24598d450761a4fdaae1a10de086a3d8ce8aca7a515c2f39cc42048e07282f8",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M19-desktop-asar-discovery-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M2-capabilities.md",
+      "category": "spec",
+      "bytes": 5882,
+      "sha256": "e63554061e673857a5f1beb10b7a80efdae8fe647c7249d9495c96c30a29c8db",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M2-capabilities-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M2-inventory.md",
+      "category": "spec",
+      "bytes": 12949,
+      "sha256": "d6031267e422c2fe8500e35241f9578895e553955559fc75051e337e0c1bb40e",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M2-inventory-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M3-probe.md",
+      "category": "spec",
+      "bytes": 59536,
+      "sha256": "acc358c7b5b62eef7fc429be9d47e8056d6e0ee0d66907dd39fcd495d96a506e",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M3-probe-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M4-surface.md",
+      "category": "spec",
+      "bytes": 28712,
+      "sha256": "acbfa4a626cb68ec160d88c0bf8172bcc5e3f2acf736a9b728276999fe1e0360",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M4-surface-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M5-reflow.md",
+      "category": "spec",
+      "bytes": 36633,
+      "sha256": "256746fe6aff01b45a1a511e21ee9c7fbb05a4213214c0e4991edd5ad1e6261b",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M5-reflow-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M5-upgrade.md",
+      "category": "spec",
+      "bytes": 32152,
+      "sha256": "69ff7183b54a98f2492d4825783f5121c89ee059cfc86775775d153f9533cea0",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M5-upgrade-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M6-upgrade-day.md",
+      "category": "spec",
+      "bytes": 8987,
+      "sha256": "18cb50f3c575f40117510ebcf9759ec8fa5cd93a7cc7acd5d889de43064bef42",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M6-upgrade-day-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M7-autofix.md",
+      "category": "spec",
+      "bytes": 3824,
+      "sha256": "50f4561c1ac6741ab98cc5d7142dd162f9ba047a70a088b6fea1cd56f17e5692",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M7-autofix-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M8-rescue.md",
+      "category": "spec",
+      "bytes": 9355,
+      "sha256": "bd5b95d36b9e7c07c69ba1ce5f1a384e748c93db80bc8a82f33a967d937e421e",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M8-rescue-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/M9-downgrade-trap.md",
+      "category": "spec",
+      "bytes": 8923,
+      "sha256": "1825f117e45c409224fcd5e86b60247532147faef5ddecfc9f8fd6fdb1fdae1a",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-M9-downgrade-trap-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/X1-reply-command-pack.md",
+      "category": "spec",
+      "bytes": 6293,
+      "sha256": "ddc9dc123fe35e3c91b4c5f47eb6b705be7ffe02817b5242558141a38f75dcc7",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-X1-reply-command-pack-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/X2-name-extraction-precision.md",
+      "category": "spec",
+      "bytes": 5652,
+      "sha256": "eff36d4e83cabdf7c87ae6ca48b54be8065e6833290fb8aecece0c4d5ebd80f2",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-X2-name-extraction-precision-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/X3-not-relevant-means-no-signal.md",
+      "category": "spec",
+      "bytes": 5396,
+      "sha256": "b217ad0d19965870b8f21e8cbff8e27f91812da331743d40613fbc6335ae1092",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-X3-not-relevant-means-no-signal-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "docs/specs/question-coverage.md",
+      "category": "spec",
+      "bytes": 14328,
+      "sha256": "e1bb497d9b6be0aab70ee8b50cccd54a6fa828fe21996586b1d82001c7deb396",
+      "claims": [
+        {
+          "id": "C-SPEC-docs-specs-question-coverage-md",
+          "summary": "Milestone/feature specification (already implemented & locked by unit/contract/gate tests)",
+          "classification": "RESTATES_CODE_DELETE",
+          "mechanized_by": "tests/unit/* & scripts/gate_*.mjs",
+          "disposition": "deleted"
+        }
+      ],
+      "file_disposition": "ABLATION_CANDIDATE"
+    },
+    {
+      "path": "packages/core/README.md",
+      "category": "package-readme",
+      "bytes": 1507,
+      "sha256": "80ab770cd023636f986e00a94762688f62a4fee92a4619af76ea6febd981033d",
+      "claims": [
+        {
+          "id": "C-EXT-packages-core-README-md",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "packages/plugin/README.md",
+      "category": "package-readme",
+      "bytes": 7171,
+      "sha256": "667d9132800656772ada252bdafa1f0ce109ebf43ffe1fad922136f3f9733ef5",
+      "claims": [
+        {
+          "id": "C-EXT-packages-plugin-README-md",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "packages/probe/README.md",
+      "category": "package-readme",
+      "bytes": 941,
+      "sha256": "98c006e8a202e0f893d5137be842ff052180a52c942e4f1d16061b3c33d000b8",
+      "claims": [
+        {
+          "id": "C-EXT-packages-probe-README-md",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    },
+    {
+      "path": "packages/signals/README.md",
+      "category": "package-readme",
+      "bytes": 934,
+      "sha256": "57ffb7d2898c00fccf16bed92db5daa8d1599cc537e4afdf53dcfd96df27111c",
+      "claims": [
+        {
+          "id": "C-EXT-packages-signals-README-md",
+          "summary": "User-facing product documentation / license / changelog / security notice",
+          "classification": "IRREDUCIBLE_CANDIDATE",
+          "mechanized_by": "tests/governance/public-boundary.test.ts",
+          "disposition": "ablation-candidate"
+        }
+      ],
+      "file_disposition": "KEEP_EXTERNAL_USER_DOC"
+    }
+  ]
+}

@@ -1,972 +1,443 @@
-/**
- * Verdict assembly.
- *
- * Design rules enforced by `scripts/gate_verdict_contract.mjs`:
- * - conclusions come from {@link Conclusion} only;
- * - `blocked` and `risky` must carry at least one remediation;
- * - `unknown` must carry `missingEvidence`;
- * - `evidence` is never empty;
- * - output is deterministic for identical input (stable sort, no `Date.now()`).
- */
+/** Verdict builder & renderer. */
 
-import { gt, minVersion } from 'semver'
-import type { AdmissionResult } from './admission.js'
-import { evaluateAdmission } from './admission.js'
+import { prerelease, rsort, valid, validRange } from 'semver'
+import { compareVerStr, evaluateAdmission, evaluateRange, fastMinGt, getTuple, normSemver, onClearAdmissionCache, type AdmissionResult } from './admission.js'
 import { isExempted } from './exemption.js'
-import { judgeCompatChannel } from './compat-channel.js'
 import type { EntryCollision } from './ledger.js'
-import { catalogFor, format, type Locale } from './messages.js'
-import type { VersionDrift } from './version-drift.js'
-import { judgeRangeShape } from './version-drift.js'
-import type {
-  Conclusion,
-  Confidence,
-  EnvFingerprint,
-  Evidence,
-  Reason,
-  Remediation,
-  Verdict,
-  VerdictSubject,
-} from './types.js'
+import { say, type Locale } from './messages.js'
+import { compareAscii, isRecord, pushBucket, uniqSort } from './result.js'
+import type { Conclusion, Confidence, EnvFingerprint, Evidence, EvidenceTier, Reason, ReasonSeverity, Remediation, RemediationKind, Verdict, VerdictSubject } from './types.js'
 
-export interface AdmissionVerdictInput {
-  readonly subject: VerdictSubject
-  readonly env: EnvFingerprint
-  readonly admission: AdmissionResult
-  readonly generatedAt: string
-  /**
-   * The resolved manifest, when the caller has it. Only used to read
-   * `dsh.compatibility` as secondary evidence (T-108); the admission decision
-   * itself is already made by `admission`, so omitting this never changes it.
-   */
-  readonly manifest?: unknown
-  /**
-   * Registry facts for the version under discussion (T-109). Only `check` supplies
-   * them: `why`/`audit` describe an installed set, where the dist-tag is irrelevant.
-   */
-  readonly registryDrift?: VersionDrift
-  /**
-   * Author-side advice about the shape of each declared range (T-115). Off by
-   * default: it is shopping advice for `check`, not a diagnosis of a broken profile.
-   */
-  readonly rangeAdvice?: boolean
+type S = string
+export type AdmissionVerdictInput = Readonly<{ subject: VerdictSubject; env: EnvFingerprint; admission: AdmissionResult; generatedAt: S; manifest?: unknown; registryDrift?: VersionDrift; rangeAdvice?: boolean }>
+export type CollisionVerdictInput = Readonly<{ env: EnvFingerprint; collisions: readonly EntryCollision[]; generatedAt: S }>
+export type InstallOrigin = Readonly<{ name: S; version: S | null; field: 'dependencies' | 'devDependencies' | 'peerDependencies' | 'optionalDependencies' }>
+export type RowDeclaration = Readonly<{ rowId: S; module: S; source: S; manifest: unknown | null; version: S | null; unverifiable?: boolean; declaredBy?: readonly InstallOrigin[] }>
+export type RowAdmissionInput = Readonly<{ env: EnvFingerprint; rows: readonly RowDeclaration[]; generatedAt: S; exemptions?: Readonly<Record<S, readonly S[]>> }>
+
+const RANK: Readonly<Record<Conclusion, number>> = { go: 0, unknown: 1, risky: 2, blocked: 3 }, U = 'unknown'
+const DRIFT: Readonly<Record<string, { severity: 'warn' | 'info'; messageId: string }>> = {
+  'latest-behind': { severity: 'warn', messageId: 'registry.latest-behind' },
+  'prerelease-ahead': { severity: 'info', messageId: 'registry.prerelease-ahead' },
+  'latest-missing': { severity: 'warn', messageId: 'registry.latest-missing' },
+  'latest-unpublished': { severity: 'warn', messageId: 'registry.latest-unpublished' },
+  'latest-deprecated': { severity: 'warn', messageId: 'registry.latest-deprecated' },
 }
 
-export interface CollisionVerdictInput {
-  readonly env: EnvFingerprint
-  readonly collisions: readonly EntryCollision[]
-  readonly generatedAt: string
+const rsn = (messageId: S, severity: ReasonSeverity, params?: Readonly<Record<S, S | number>>, code = messageId.replaceAll('.', '-')): Reason =>
+  params === undefined ? { code, severity, messageId } : { code, severity, messageId, params }
+const evd = (id: S, tier: EvidenceTier, source: S, method: S, at: S, detail?: S): Evidence =>
+  detail === undefined ? { id, tier, source, method, at } : { id, tier, source, method, at, detail }
+const rem = (kind: RemediationKind, messageId: S, note: S, params?: Readonly<Record<S, S | number>>, command?: S): Remediation => {
+  const o = { kind, messageId, note } as { kind: RemediationKind; messageId: S; note: S; params?: Readonly<Record<S, S | number>>; command?: S }
+  if (params !== undefined) o.params = params
+  if (command !== undefined) o.command = command
+  return o
+}
+let rtEvKey = '', rtEvVal: Evidence | null = null
+export const rtEv = (env: EnvFingerprint, at: S): Evidence => {
+  const k = `${env.profileDir}\u0000${env.dsh ?? ''}\u0000${at}`
+  if (rtEvVal !== null && rtEvKey === k) return rtEvVal
+  rtEvKey = k
+  return (rtEvVal = evd('runtime', 'measured-local', env.profileDir, 'profile-scan', at, env.dsh === null ? 'runtime version not found' : `dsh ${env.dsh}`))
+}
+const CONF_MAP: Readonly<Record<Confidence['level'], Confidence>> = { low: { level: 'low', basis: 'declared' }, medium: { level: 'medium', basis: 'declared' }, high: { level: 'high', basis: 'declared' } }
+const EMPTY: readonly never[] = []
+const REM_PROBE_DENIED = rem('probe', 'remediation.probe', 'an exemption bypasses the declaration only; behaviour is still unproven')
+let lastAdmRt = '', lastAdmReasons: readonly Reason[] | null = null
+const admOkReasons = (rt: S): readonly Reason[] => {
+  if (lastAdmReasons !== null && lastAdmRt === rt) return lastAdmReasons
+  lastAdmRt = rt
+  return (lastAdmReasons = [rsn('admission.admitted', 'info', { runtime: rt }, 'admission-admitted'), rsn('admission.declared-only', 'info', { runtime: rt }, 'admission-declared-only')])
+}
+const mkRaw = (
+  subject: VerdictSubject, env: EnvFingerprint, conclusion: Conclusion, level: Confidence['level'],
+  reasons: readonly Reason[], evidence: readonly Evidence[], remediation: readonly Remediation[], missingEvidence: readonly S[], generatedAt: S,
+): Verdict => ({ schemaVersion: 1, subject, env, conclusion, confidence: CONF_MAP[level], reasons, evidence, remediation, missingEvidence, generatedAt })
+
+export type VerdictMemo = { readonly rsn: Map<object, Reason>; readonly rem: Map<S, Remediation>; readonly tail: Map<object | S, readonly Remediation[]>; ap: S; as: S }
+export const mkVerdictMemo = (): VerdictMemo => ({ rsn: new Map(), rem: new Map(), tail: new Map(), ap: '', as: '' })
+export function clearVerdictCache(): void {
+  rtEvKey = ''
+  rtEvVal = null
+  lastAdmRt = ''
+  lastAdmReasons = null
+  SHAPE_CACHE.clear()
+}
+onClearAdmissionCache(clearVerdictCache)
+
+export function verdictFromAdmission(input: AdmissionVerdictInput, cachedRtEv?: Evidence, memo?: VerdictMemo): Verdict {
+  const { admission: adm, env, subject, generatedAt: at } = input, rt = env.dsh ?? U
+  const baseEv = [evd('admission', 'declared', `${subject.name}@${subject.version ?? U}`, 'declared-range', at, adm.mode === 'none' ? 'no declaration' : adm.mode), cachedRtEv ?? rtEv(env, at)]
+  const compat = isRecord(input.manifest) && input.manifest['dsh'] !== undefined ? compatSurfacing(input.manifest, env.dsh, at, adm.status === 'unconstrained') : null
+  const reg = input.registryDrift === undefined ? null : registrySurfacing(input.registryDrift, subject.name, at)
+  const advice: readonly Reason[] = input.rangeAdvice === true ? rangeShapeReasons(adm) : EMPTY
+  const raw = compat === null && reg === null && advice.length === 0, fn = raw ? mkRaw : finish
+  if (adm.status === 'indeterminate') return fn(subject, env, U, 'low', [rsn('admission.indeterminate', 'info', { runtime: rt })], baseEv, [rem('report', 'remediation.report', 'cannot resolve the DSH runtime version for this profile')], ['missing.runtime'], at)
+  const ev = raw ? baseEv : [...baseEv, ...(compat?.evidence ?? EMPTY), ...(reg?.evidence ?? EMPTY)]
+  if (adm.status === 'unconstrained') return fn(subject, env, U, 'low', raw ? [rsn('admission.unconstrained', 'warn', { runtime: rt })] : [rsn('admission.unconstrained', 'warn', { runtime: rt }), ...(compat?.reasons ?? EMPTY), ...(reg?.reasons ?? EMPTY)], ev, [rem('probe', 'remediation.probe', 'declaration is absent; only an isolated probe can resolve behaviour')], ['missing.admission', 'missing.probe'], at)
+  if (adm.status === 'admitted') return fn(subject, env, 'go', 'medium', raw ? admOkReasons(rt) : [...admOkReasons(rt), ...(compat?.reasons ?? EMPTY), ...advice, ...(reg?.reasons ?? EMPTY)], ev, EMPTY, EMPTY, at)
+  const ur = adm.unmet.length === 1 && raw ? [unmetReason(adm.unmet[0]!, rt, memo)] : adm.unmet.map((r) => unmetReason(r, rt, memo))
+  const rs = raw ? (adm.unmet.length > 1 ? dedupeBy(ur, reasonKey) : ur) : [...ur, ...advice, ...(reg?.reasons ?? EMPTY)]
+  return fn(subject, env, 'blocked', 'high', rs, raw ? baseEv : [...baseEv, ...(reg?.evidence ?? EMPTY)], denialRemediations(adm.unmet, rt, env.profile, subject, undefined, undefined, memo), EMPTY, at)
 }
 
-const REASON_ORDER: readonly Reason[] = []
-
-/** Build a verdict from an admission decision. */
-export function verdictFromAdmission(input: AdmissionVerdictInput): Verdict {
-  const { admission, env, subject, generatedAt } = input
-  const runtime = env.dsh ?? 'unknown'
-  const baseEvidence: Evidence = {
-    id: 'admission',
-    tier: 'declared',
-    source: `${subject.name}@${subject.version ?? 'unknown'}`,
-    method: 'declared-range',
-    at: generatedAt,
-    detail: admission.mode === 'none' ? 'no declaration' : admission.mode,
-  }
-  const runtimeEvidence: Evidence = {
-    id: 'runtime',
-    tier: 'measured-local',
-    source: env.profileDir,
-    method: 'profile-scan',
-    at: generatedAt,
-    detail: env.dsh === null ? 'runtime version not found' : `dsh ${env.dsh}`,
-  }
-  const evidence = [baseEvidence, runtimeEvidence]
-  // Secondary channel (T-108). Never feeds the conclusion: `reportSecondaryOnly`
-  // is true exactly when there is no peer range to judge, so the user learns which
-  // channel the author actually used instead of getting silence.
-  const compat = compatSurfacing(input.manifest, env.dsh, generatedAt, {
-    reportSecondaryOnly: admission.status === 'unconstrained',
-  })
-  // Registry facts (T-109) and range-shape advice (T-115). Both are additive: they
-  // append `info`/`warn` reasons plus tiered evidence and never touch `conclusion`.
-  const registry =
-    input.registryDrift === undefined
-      ? { reasons: [] as readonly Reason[], evidence: [] as readonly Evidence[] }
-      : registrySurfacing(input.registryDrift, subject.name, generatedAt)
-  const advice = input.rangeAdvice === true ? rangeShapeReasons(admission) : []
-
-  if (admission.status === 'indeterminate') {
-    return finish({
-      subject,
-      env,
-      conclusion: 'unknown',
-      confidence: { level: 'low', basis: 'declared' },
-      reasons: [
-        { code: 'admission-indeterminate', severity: 'info', messageId: 'admission.indeterminate', params: { runtime } },
-      ],
-      evidence,
-      remediation: [{ kind: 'report', messageId: 'remediation.report', note: 'cannot resolve the DSH runtime version for this profile' }],
-      missingEvidence: ['missing.runtime'],
-      generatedAt,
-    })
-  }
-
-  if (admission.status === 'unconstrained') {
-    return finish({
-      subject,
-      env,
-      conclusion: 'unknown',
-      confidence: { level: 'low', basis: 'declared' },
-      reasons: [
-        { code: 'admission-unconstrained', severity: 'warn', messageId: 'admission.unconstrained', params: { runtime } },
-        ...compat.reasons,
-        ...registry.reasons,
-      ],
-      evidence: [...evidence, ...compat.evidence, ...registry.evidence],
-      remediation: [{ kind: 'probe', messageId: 'remediation.probe', note: 'declaration is absent; only an isolated probe can resolve behaviour' }],
-      missingEvidence: ['missing.admission', 'missing.probe'],
-      generatedAt,
-    })
-  }
-
-  if (admission.status === 'admitted') {
-    return finish({
-      subject,
-      env,
-      conclusion: 'go',
-      confidence: { level: 'medium', basis: 'declared' },
-      reasons: [
-        { code: 'admission-admitted', severity: 'info', messageId: 'admission.admitted', params: { runtime } },
-        {
-          code: 'admission-declared-only',
-          severity: 'info',
-          messageId: 'admission.declared-only',
-          params: { runtime },
-        },
-        ...compat.reasons,
-        ...advice,
-        ...registry.reasons,
-      ],
-      evidence: [...evidence, ...compat.evidence, ...registry.evidence],
-      remediation: [],
-      missingEvidence: [],
-      generatedAt,
-    })
-  }
-
-  // denied
-  const reasons: Reason[] = [
-    ...admission.unmet.map((requirement) => unmetReason(requirement, runtime)),
-    ...advice,
-    ...registry.reasons,
-  ]
-  const remediation = remediationForDenial(admission.unmet, runtime, env.profile, subject)
-
-  return finish({
-    subject,
-    env,
-    conclusion: 'blocked',
-    confidence: { level: 'high', basis: 'declared' },
-    reasons,
-    evidence: [...evidence, ...registry.evidence],
-    remediation,
-    missingEvidence: [],
-    generatedAt,
-  })
-}
-
-/** Build one verdict per collision; each is blocked because boot fails on duplicate ids. */
-export function verdictsFromCollisions(input: CollisionVerdictInput): readonly Verdict[] {
-  return input.collisions.map((collision) =>
-    finish({
-      subject: { name: collision.id, version: null, kind: 'entry' },
-      env: input.env,
-      conclusion: 'blocked',
-      confidence: { level: 'high', basis: 'declared' },
-      reasons: [
-        {
-          code: collision.kind === 'conflicting-definitions' ? 'entry-id-collision' : 'entry-id-duplicate',
-          severity: 'block',
-          messageId: collision.kind === 'conflicting-definitions' ? 'collision.entry-id' : 'collision.duplicate-in-source',
-          params: {
-            id: collision.id,
-            owner: collision.owners.join(', '),
-            count: collision.count,
-            source: collision.owners[0] ?? '',
-          },
-        },
-      ],
-      evidence: collision.owners.map((owner, index) => ({
-        id: `entry-${index}`,
-        tier: 'declared' as const,
-        source: owner,
-        method: 'patch-parse',
-        at: input.generatedAt,
-        detail: `entry id ${collision.id}`,
-      })),
-      remediation: [
-        {
-          kind: 'disable-entry',
-          messageId: 'remediation.disable-entry',
-          params: { id: collision.id, owners: collision.owners.join(', ') },
-          note: `set \`disabled: true\` on entry "${collision.id}" in the later patch layer, or remove one of: ${collision.owners.join(', ')} (definitions: ${collision.names.join(' vs ')})`,
-        },
-        {
-          kind: 'report',
-          messageId: 'remediation.report',
-          note: 'upstream boots fail outright on duplicate loader entry ids',
-        },
-      ],
-      missingEvidence: [],
-      generatedAt: input.generatedAt,
-    }),
-  )
-}
-
-/** One patch row that names an importable module, with its resolved package.json. */
-export interface RowDeclaration {
-  readonly rowId: string
-  /** Bare module specifier the row imports, e.g. `@deepseek-ai/dsh-hooks-claude-code`. */
-  readonly module: string
-  /** Patch layer that declares the row, e.g. `patch:profile` or `bundle:@deepseek-ai/dsh-base`. */
-  readonly source: string
-  /** Resolved `package.json` of the module; `null` when the package is not installed here. */
-  readonly manifest: unknown | null
-  readonly version: string | null
-  /**
-   * `manifest` is null for a reason that is NOT "not installed" (M14-C3, R101).
-   *
-   * A kernel-scope package that the desktop archive does not ship has a manifest on disk that belongs to
-   * a *different* runtime, so it cannot be cross-checked against the version we judged. Reporting that as
-   * "not installed" is a false statement about the user's disk, and reporting a denial is worse; the
-   * honest answer is `unknown` + this flag.
-   */
-  readonly unverifiable?: boolean
-  /**
-   * Installed packages whose *dependency* fields pulled this module's copy into
-   * the profile (the `npm explain` / Maven "paths to dependency" idea).
-   *
-   * WHY: for the shadowing cases (CASE-10364 / CASE-10759) the expensive part was
-   * not knowing the row was denied — the stderr line said that — but finding out
-   * which plugin's `dependencies` placed the stale copy. The source-level reply in
-   * #10364 said exactly this line would have saved the reporter.
-   */
-  readonly declaredBy?: readonly InstallOrigin[]
-}
-
-/** Where an installed copy came from: which package declared it, and in which field. */
-export interface InstallOrigin {
-  readonly name: string
-  readonly version: string | null
-  readonly field: 'dependencies' | 'devDependencies' | 'peerDependencies' | 'optionalDependencies'
-}
-
-export interface RowAdmissionInput {
-  readonly env: EnvFingerprint
-  readonly rows: readonly RowDeclaration[]
-  readonly generatedAt: string
-  /**
-   * The profile's own exemptions (`compatibility.json`). When one covers this exact
-   * module@version on this exact runtime, the loader admits the row, so we must not report it as
-   * blocked — a tool that disagrees with the running profile is worse than a tool that says nothing.
-   */
-  readonly exemptions?: Readonly<Record<string, readonly string[]>>
-}
-
-/**
- * Row-level admission attribution.
- *
- * WHY THIS EXISTS (CASE-11080): upstream admits or rejects **each loader row's
- * module**, not each bundle. A row mounted in `cordis.patch.yml` that pins a peer
- * version the running build no longer satisfies is disabled at startup, and the
- * only trace is one stderr line ("disabling profile plugin row … incompatible
- * with dsh …"). Evaluating bundles alone answered "no denials" for a profile
- * whose hooks had silently stopped firing — a false negative, and exactly the
- * failure this product exists to catch.
- *
- * Rows are grouped by module so a bundle that pins one package in 20 rows yields
- * one verdict that names every affected row, instead of 20 near-identical cards.
- */
-export function verdictsFromRowAdmission(input: RowAdmissionInput): readonly Verdict[] {
-  const runtime = input.env.dsh
-  // Without a runtime version every row would be `unknown`; the bundle verdicts
-  // already say that once, so row-level noise would add nothing.
-  if (runtime === null || runtime.trim() === '') return []
-
-  const out: Verdict[] = []
-  for (const [module, rows] of groupRowsByModule(input.rows)) {
-    const first = rows[0]
-    if (first === undefined) continue
-    const rowIds = rows.map((row) => row.rowId).join(', ')
-    const sources = [...new Set(rows.map((row) => row.source))].sort((a, b) => a.localeCompare(b))
-    const subject: VerdictSubject = { name: module, version: first.version, kind: 'entry' }
-    const scopeReason: Reason = {
-      code: 'admission-row-scope',
-      severity: 'info',
-      messageId: 'admission.row-scope',
-      params: { rows: rowIds, module, source: sources.join(', ') },
-    }
-    const rowEvidence: Evidence = {
-      id: 'row',
-      tier: 'declared',
-      source: sources[0] ?? 'patch',
-      method: 'patch-parse',
-      at: input.generatedAt,
-      detail: `row(s) ${rowIds}`,
-    }
-    const runtimeEvidence: Evidence = {
-      id: 'runtime',
-      tier: 'measured-local',
-      source: input.env.profileDir,
-      method: 'profile-scan',
-      at: input.generatedAt,
-      detail: `dsh ${runtime}`,
-    }
-
-    if (first.manifest === null) {
-      /*
-       * R101/M14-C3: two different things can land here, and conflating them was the 9-false-denial bug.
-       *   - `unverifiable`: the module IS installed, but its manifest belongs to a different runtime than
-       *     the kernel archive we judged against, so cross-checking is impossible (kernel-scope package the
-       *     archive does not ship).
-       *   - `missing`: nothing installed it.
-       * Saying "not installed" for the first case is a wrong statement about the user's disk.
-       */
-      const unverifiable = first.unverifiable === true
-      out.push(
-        finish({
-          subject,
-          env: input.env,
-          conclusion: 'unknown',
-          confidence: { level: 'low', basis: 'declared' },
-          reasons: [
-            scopeReason,
-            {
-              code: unverifiable ? 'admission-row-unverifiable' : 'admission-row-missing',
-              severity: 'warn',
-              messageId: unverifiable ? 'admission.row-unverifiable' : 'admission.row-missing',
-              params: { rows: rowIds, module },
-            },
-          ],
-          evidence: [rowEvidence, runtimeEvidence],
-          remediation: unverifiable
-            ? []
-            : [
-                {
-                  kind: 'remove-plugin',
-                  messageId: 'remediation.remove-plugin',
-                  note: `row(s) ${rowIds} import ${module}, which is not installed under this profile`,
-                },
-              ],
-          missingEvidence: [unverifiable ? 'missing.cross-runtime-manifest' : 'missing.row-module'],
-          generatedAt: input.generatedAt,
-        }),
-      )
-      continue
-    }
-
-    const admission = evaluateAdmission(first.manifest, runtime)
-    // R9 / T-107: a row module that declares *nothing* used to fall through the
-    // "stay silent" branch below, so a profile whose only broken plugin has no
-    // declaration produced zero verdicts (CASE-7590). Silence is what "fine" looks
-    // like to a user, so the honest answer is `unknown` plus what is missing.
-    if (admission.status === 'unconstrained') {
-      const compat = compatSurfacing(first.manifest, runtime, input.generatedAt, { reportSecondaryOnly: true })
-      out.push(
-        finish({
-          subject,
-          env: input.env,
-          conclusion: 'unknown',
-          confidence: { level: 'low', basis: 'declared' },
-          reasons: [
-            scopeReason,
-            {
-              code: 'admission-row-unconstrained',
-              severity: 'warn',
-              messageId: 'admission.row-unconstrained',
-              params: { rows: rowIds, module },
-            },
-            ...compat.reasons,
-          ],
-          evidence: [rowEvidence, runtimeEvidence, ...compat.evidence],
-          remediation: [
-            {
-              kind: 'report',
-              messageId: 'remediation.declare-peer',
-              params: { module },
-              note: `row(s) ${rowIds} import ${module}, which declares no @deepseek-ai/dsh* range; behaviour on ${runtime} is unproven`,
-            },
-          ],
-          missingEvidence: ['missing.peer-declaration'],
-          generatedAt: input.generatedAt,
-        }),
-      )
-      continue
-    }
-
-    // Admitted / indeterminate rows stay silent: the bundle-level verdict already
-    // covers them, and repeating "fine" for 80 rows is noise.
-    if (admission.status !== 'denied') continue
-
-    // Name the copy's origin only when it changes the advice: "install a build
-    // that admits this runtime" is wrong when the copy was dragged in by another
-    // plugin's dependency and nobody asked for it (CASE-10364 / CASE-10759).
-    const declaredBy = (first.declaredBy ?? []).filter((origin) => origin.field !== 'peerDependencies')
-    const shadowReasons: Reason[] =
-      declaredBy.length === 0
-        ? []
-        : [
-            {
-              code: 'admission-row-declared-by',
-              severity: 'info',
-              messageId: 'admission.row-declared-by',
-              params: {
-                module,
-                by: declaredBy.map((origin) => `${origin.name}@${origin.version ?? 'unknown'}`).join(', '),
-                fields: [...new Set(declaredBy.map((origin) => origin.field))].sort().join(', '),
-              },
-            },
-          ]
-    const shadowRemediation: Remediation[] =
-      declaredBy.length === 0
-        ? []
-        : [
-            {
-              kind: 'remove-plugin',
-              messageId: 'remediation.declared-by',
-              params: {
-                module,
-                by: declaredBy.map((origin) => origin.name).join(', '),
-              },
-              note: `"${module}" is in this profile because ${declaredBy
-                .map((origin) => origin.name)
-                .join(', ')} lists it under ${[...new Set(declaredBy.map((origin) => origin.field))].join('/')}; moving it to peerDependencies (or removing the declaring plugin) removes the shadowing copy`,
-            },
-          ]
-
-    if (isExempted(input.exemptions ?? {}, module, first.version, runtime)) {
-      // The profile granted this exact pair; the loader will admit the row. Report the row as
-      // admitted and keep the risk visible, rather than a `blocked` the runtime disagrees with.
-      out.push(
-        finish({
-          subject,
-          env: input.env,
-          conclusion: 'go',
-          confidence: { level: 'medium', basis: 'declared' },
-          reasons: [
-            scopeReason,
-            {
-              code: 'admission-exempted',
-              severity: 'warn',
-              messageId: 'admission.exempted',
-              params: { module, version: first.version ?? 'unknown', runtime },
-            },
-            ...admission.unmet.map((requirement) => unmetReason(requirement, runtime)),
-          ],
-          evidence: [rowEvidence, runtimeEvidence],
-          remediation: [
-            {
-              kind: 'probe',
-              messageId: 'remediation.probe',
-              params: { module },
-              note: 'the exemption bypasses the declaration only; behaviour is still unproven',
-            },
-          ],
-          missingEvidence: [],
-          generatedAt: input.generatedAt,
-        }),
-      )
-      continue
-    }
-
-    out.push(
-      finish({
-        subject,
-        env: input.env,
-        conclusion: 'blocked',
-        confidence: { level: 'high', basis: 'declared' },
-        reasons: [scopeReason, ...shadowReasons, ...admission.unmet.map((requirement) => unmetReason(requirement, runtime))],
-        evidence: [
-          {
-            id: 'admission',
-            tier: 'declared',
-            source: `${module}@${first.version ?? 'unknown'}`,
-            method: 'declared-range',
-            at: input.generatedAt,
-            detail: admission.mode,
-          },
-          ...(declaredBy.length === 0
-            ? []
-            : [
-                {
-                  id: 'install-origin',
-                  tier: 'scanned' as const,
-                  source: declaredBy[0]?.name ?? 'profile',
-                  method: 'node_modules-scan',
-                  at: input.generatedAt,
-                  detail: `${module} copy declared by ${declaredBy.map((origin) => `${origin.name} (${origin.field})`).join(', ')}`,
-                },
-              ]),
-          rowEvidence,
-          runtimeEvidence,
-        ],
-        remediation: [
-          ...remediationForDenial(admission.unmet, runtime, input.env.profile, subject),
-          ...shadowRemediation,
-          ...rows.map((row) => ({
-            kind: 'disable-entry' as const,
-            messageId: 'remediation.disable-entry' as const,
-            params: { id: row.rowId, owners: row.source },
-            note: `disable row "${row.rowId}" in ${row.source} when ${module} is no longer needed`,
-          })),
-        ],
-        missingEvidence: [],
-        generatedAt: input.generatedAt,
-      }),
+export const verdictsFromCollisions = (input: CollisionVerdictInput): readonly Verdict[] =>
+  input.collisions.map((c) => {
+    const owners = c.owners.join(', '), cf = c.kind === 'conflicting-definitions'
+    return finish(
+      { name: c.id, version: null, kind: 'entry' }, input.env, 'blocked', 'high',
+      [rsn(cf ? 'collision.entry-id' : 'collision.duplicate-in-source', 'block', { id: c.id, owner: owners, count: c.count, source: c.owners[0] ?? '' }, cf ? 'entry-id-collision' : 'entry-id-duplicate')],
+      c.owners.map((o, i) => evd(`entry-${i}`, 'declared', o, 'patch-parse', input.generatedAt, `entry id ${c.id}`)),
+      [rem('disable-entry', 'remediation.disable-entry', `set \`disabled: true\` on entry "${c.id}" in the later patch layer, or remove one of: ${owners} (definitions: ${c.names.join(' vs ')})`, { id: c.id, owners }), rem('report', 'remediation.report', 'upstream boots fail outright on duplicate loader entry ids')],
+      EMPTY, input.generatedAt,
     )
+  })
+
+function rowGroupVerdict(
+  env: EnvFingerprint, rt: S, mod: S, rows: readonly RowDeclaration[], first: RowDeclaration, at: S,
+  rEv: Evidence, exemptions?: Readonly<Record<S, readonly S[]>>, preAdm?: AdmissionResult, memo?: VerdictMemo,
+): Verdict | null {
+  const adm = first.manifest === null ? null : (preAdm ?? evaluateAdmission(first.manifest, rt))
+  if (adm !== null && adm.status !== 'denied' && adm.status !== 'unconstrained') return null
+  const one = rows.length === 1, rowIds = one ? first.rowId : rows.map((r) => r.rowId).join(', ')
+  const src0 = first.source, srcLabel = one ? src0 : uniqSort(rows.map((r) => r.source)).join(', ')
+  const subject: VerdictSubject = { name: mod, version: first.version, kind: 'entry' }, scopeR = rsn('admission.row-scope', 'info', { rows: rowIds, module: mod, source: srcLabel }, 'admission-row-scope')
+  const rowEv = evd('row', 'declared', src0 || 'patch', 'patch-parse', at, `row(s) ${rowIds}`)
+  if (adm === null) {
+    const unv = first.unverifiable === true
+    return mkRaw(subject, env, U, 'low', [scopeR, rsn(unv ? 'admission.row-unverifiable' : 'admission.row-missing', 'warn', { rows: rowIds, module: mod })], [rowEv, rEv], unv ? EMPTY : [rem('remove-plugin', 'remediation.remove-plugin', `row(s) ${rowIds} import ${mod}, which is not installed under this profile`)], [unv ? 'missing.cross-runtime-manifest' : 'missing.row-module'], at)
+  }
+  if (adm.status === 'unconstrained') {
+    const compat = isRecord(first.manifest) && first.manifest['dsh'] !== undefined ? compatSurfacing(first.manifest, rt, at, true) : null
+    const rs = [scopeR, rsn('admission.row-unconstrained', 'warn', { rows: rowIds, module: mod }), ...(compat?.reasons ?? EMPTY)]
+    const uncRem = [rem('report', 'remediation.declare-peer', `row(s) ${rowIds} import ${mod}, which declares no @deepseek-ai/dsh* range; behaviour on ${rt} is unproven`, { module: mod })]
+    return (compat === null ? mkRaw : finish)(subject, env, U, 'low', rs, compat === null ? [rowEv, rEv] : [rowEv, rEv, ...compat.evidence], uncRem, ['missing.peer-declaration'], at)
+  }
+  const unmetR = adm.unmet.length === 1 ? [unmetReason(adm.unmet[0]!, rt, memo)] : adm.unmet.map((r) => unmetReason(r, rt, memo))
+  if (exemptions !== undefined && isExempted(exemptions, mod, first.version, rt)) return finish(subject, env, 'go', 'medium', [scopeR, rsn('admission.exempted', 'warn', { module: mod, version: first.version ?? U, runtime: rt }), ...unmetR], [rowEv, rEv], [rem('probe', 'remediation.probe', 'the exemption bypasses the declaration only; behaviour is still unproven', { module: mod })], EMPTY, at)
+  const decBy: readonly InstallOrigin[] = first.declaredBy !== undefined && first.declaredBy.length > 0 ? first.declaredBy.filter((o) => o.field !== 'peerDependencies') : EMPTY
+  const hasDec = decBy.length > 0, fields = hasDec ? [...new Set(decBy.map((o) => o.field))] : EMPTY, byNames = hasDec ? decBy.map((o) => o.name).join(', ') : ''
+  const dis = (r: RowDeclaration) => rem('disable-entry', 'remediation.disable-entry', `disable row "${r.rowId}" in ${r.source} when ${mod} is no longer needed`, { id: r.rowId, owners: r.source })
+  const disRem = one ? dis(first) : rows.map(dis)
+  const shadowRem = hasDec ? [rem('remove-plugin', 'remediation.declared-by', `"${mod}" is in this profile because ${byNames} lists it under ${fields.join('/')}; moving it to peerDependencies (or removing the declaring plugin) removes the shadowing copy`, { module: mod, by: byNames })] : undefined
+  const rs = !hasDec
+    ? (unmetR.length === 1 ? [scopeR, unmetR[0]!] : [scopeR, ...dedupeBy(unmetR, reasonKey)])
+    : dedupeBy([scopeR, rsn('admission.row-declared-by', 'info', { module: mod, by: decBy.map((o) => `${o.name}@${o.version ?? U}`).join(', '), fields: uniqSort(fields).join(', ') }), ...unmetR], reasonKey)
+  const admEv = evd('admission', 'declared', `${mod}@${first.version ?? U}`, 'declared-range', at, adm.mode)
+  const evs = hasDec ? [admEv, evd('install-origin', 'scanned', decBy[0]!.name, 'node_modules-scan', at, `${mod} copy declared by ${decBy.map((o) => `${o.name} (${o.field})`).join(', ')}`), rowEv, rEv] : [admEv, rowEv, rEv]
+  const rems = denialRemediations(adm.unmet, rt, env.profile, subject, disRem, shadowRem, memo)
+  return mkRaw(subject, env, 'blocked', 'high', rs, evs, one ? rems : dedupeBy(rems, (x) => `${x.kind}|${x.command ?? ''}|${x.note}`), EMPTY, at)
+}
+
+export function rowVerdictWithAdmission(env: EnvFingerprint, row: RowDeclaration, adm: AdmissionResult | undefined, at: S, rEv = rtEv(env, at), memo?: VerdictMemo): Verdict | null {
+  const rt = env.dsh
+  if (rt === null || rt.trim() === '') return null
+  return rowGroupVerdict(env, rt, row.module, [row], row, at, rEv, undefined, adm, memo)
+}
+
+export function verdictsFromRowAdmission(input: RowAdmissionInput): readonly Verdict[] {
+  const rt = input.env.dsh
+  if (rt === null || rt.trim() === '' || input.rows.length === 0) return []
+  const at = input.generatedAt, rEv = rtEv(input.env, at), rawEx = input.exemptions, ex = rawEx !== undefined && Object.keys(rawEx).length > 0 ? rawEx : undefined, memo = input.rows.length > 4 ? mkVerdictMemo() : undefined
+  if (input.rows.length === 1) {
+    const r = input.rows[0]!, v = rowGroupVerdict(input.env, rt, r.module, input.rows, r, at, rEv, ex)
+    return v === null ? [] : [v]
+  }
+  const out: Verdict[] = [], grouped = new Map<S, RowDeclaration | RowDeclaration[]>(), mods: S[] = []
+  let sorted = true, prev = ''
+  for (const r of input.rows) {
+    const m = r.module, cur = grouped.get(m)
+    if (cur === undefined) {
+      grouped.set(m, r)
+      mods.push(m)
+      if (sorted && mods.length > 1 && m < prev) sorted = false
+      prev = m
+    } else if (Array.isArray(cur)) cur.push(r)
+    else grouped.set(m, [cur, r])
+  }
+  if (!sorted) mods.sort(compareAscii)
+  for (const mod of mods) {
+    const val = grouped.get(mod)!
+    if (Array.isArray(val)) val.sort((a, x) => compareAscii(a.rowId, x.rowId))
+    const rows = Array.isArray(val) ? val : [val]
+    const v = rowGroupVerdict(input.env, rt, mod, rows, rows[0]!, at, rEv, ex, undefined, memo)
+    if (v !== null) out.push(v)
   }
   return out
 }
 
-function groupRowsByModule(rows: readonly RowDeclaration[]): ReadonlyMap<string, readonly RowDeclaration[]> {
-  const grouped = new Map<string, RowDeclaration[]>()
-  for (const row of rows) {
-    const bucket = grouped.get(row.module)
-    if (bucket === undefined) grouped.set(row.module, [row])
-    else bucket.push(row)
-  }
-  for (const bucket of grouped.values()) bucket.sort((a, b) => a.rowId.localeCompare(b.rowId))
-  return new Map([...grouped.entries()].sort(([a], [b]) => a.localeCompare(b)))
-}
-
-/** Merge verdicts into one: worst conclusion wins, evidence/reasons/remediation are unioned. */
 export function mergeVerdicts(verdicts: readonly Verdict[]): Verdict {
-  if (verdicts.length === 0) {
-    throw new Error('mergeVerdicts requires at least one verdict')
-  }
-  const [first, ...rest] = verdicts as [Verdict, ...Verdict[]]
-  let worst: Verdict = first
-  for (const candidate of rest) {
-    if (conclusionRank(candidate.conclusion) > conclusionRank(worst.conclusion)) worst = candidate
-  }
-  return finish({
-    subject: worst.subject,
-    env: worst.env,
-    conclusion: worst.conclusion,
-    confidence: worst.confidence,
-    reasons: dedupeReasons(verdicts.flatMap((verdict) => verdict.reasons)),
-    evidence: dedupeEvidence(verdicts.flatMap((verdict) => verdict.evidence)),
-    remediation: dedupeRemediation(verdicts.flatMap((verdict) => verdict.remediation)),
-    missingEvidence: [...new Set(verdicts.flatMap((verdict) => verdict.missingEvidence))],
-    generatedAt: worst.generatedAt,
-  })
+  if (verdicts.length === 0) throw new Error('mergeVerdicts requires at least one verdict')
+  let w = verdicts[0]!
+  for (let i = 1; i < verdicts.length; i++) if (RANK[verdicts[i]!.conclusion] > RANK[w.conclusion]) w = verdicts[i]!
+  const all = <T>(f: (v: Verdict) => readonly T[]): T[] => verdicts.flatMap(f)
+  return finish(w.subject, w.env, w.conclusion, w.confidence.level, all((v) => v.reasons), all((v) => v.evidence), all((v) => v.remediation), [...new Set(all((v) => v.missingEvidence))], w.generatedAt)
 }
 
-export function conclusionRank(conclusion: Conclusion): number {
-  switch (conclusion) {
-    case 'unknown':
-      return 0
-    case 'go':
-      return 1
-    case 'risky':
-      return 2
-    case 'blocked':
-      return 3
-  }
-}
+export const conclusionRank = (c: Conclusion): number => RANK[c]
 
-/** Human-readable rendering. Pure: takes a locale, returns text. */
-export function renderVerdict(verdict: Verdict, locale: Locale): string {
-  const catalog = catalogFor(locale)
-  const lines: string[] = []
-  const label = verdict.conclusion.toUpperCase()
-  const subject = `${verdict.subject.name}${verdict.subject.version === null ? '' : `@${verdict.subject.version}`}`
-  lines.push(`[${label}] ${subject} — ${message(catalog, `conclusion.${verdict.conclusion}`)}`)
-  lines.push(`  env      dsh ${verdict.env.dsh ?? 'unknown'} · ${verdict.env.platform}/${verdict.env.arch} · profile ${verdict.env.profile}`)
-  for (const reason of renderOrder(verdict.reasons).slice(0, MAX_RENDERED_REASONS)) {
-    lines.push(`  reason   ${message(catalog, reason.messageId, reason.params)}`)
-  }
-  if (verdict.reasons.length > MAX_RENDERED_REASONS) {
-    lines.push(
-      `  ...      ${message(catalog, 'ui.more-reasons', { count: verdict.reasons.length - MAX_RENDERED_REASONS })}`,
-    )
-  }
-  for (const remediation of verdict.remediation) {
-    const command = remediation.command === undefined ? '' : ` -> ${remediation.command}`
-    // Localized copy when available; the English `note` stays as machine-stable fallback.
-    const text =
-      remediation.messageId === undefined
-        ? remediation.note
-        : message(catalog, remediation.messageId, remediation.params)
-    lines.push(`  fix      [${remediation.kind}] ${text}${command}`)
-  }
-  for (const missing of verdict.missingEvidence) {
-    lines.push(`  missing  ${message(catalog, missing)}`)
-  }
-  lines.push(`  evidence ${verdict.evidence.map((item) => `${item.tier}:${item.id}`).join(', ')}`)
+export function renderVerdict(v: Verdict, locale: Locale): S {
+  const s = v.subject, R = renderOrder(v.reasons), lines = [
+    `[${v.conclusion.toUpperCase()}] ${s.name}${s.version === null ? '' : `@${s.version}`} — ${say(locale, `conclusion.${v.conclusion}`)}`,
+    `  env      dsh ${v.env.dsh ?? U} · ${v.env.platform}/${v.env.arch} · profile ${v.env.profile}`,
+    ...R.slice(0, 3).map((r) => `  reason   ${say(locale, r.messageId, r.params)}`),
+  ]
+  if (v.reasons.length > 3) lines.push(`  ...      ${say(locale, 'ui.more-reasons', { count: v.reasons.length - 3 })}`)
+  for (const rm of v.remediation) lines.push(`  fix      [${rm.kind}] ${rm.messageId === undefined ? rm.note : say(locale, rm.messageId, rm.params)}${rm.command === undefined ? '' : ` -> ${rm.command}`}`)
+  for (const m of v.missingEvidence) lines.push(`  missing  ${say(locale, m)}`)
+  lines.push(`  evidence ${v.evidence.map((e) => `${e.tier}:${e.id}`).join(', ')}`)
   return lines.join('\n')
 }
 
-/**
- * Terminal output must stay readable: a plugin with 10 stale peer ranges must not
- * print 32 lines. Full detail is always available via `--json`.
- */
-const MAX_RENDERED_REASONS = 3
-
-/**
- * Order for the terminal: the loudest reason first, so a `warn` is never hidden by
- * two `info` lines. The row-scope line stays pinned first because it carries the row
- * id the user needs to act on (documented in `docs/05` §2b); everything else sorts by
- * severity with a stable sort, so output stays deterministic.
- *
- * WHY (R10 adversary finding): the registry drift warn is appended after two `info`
- * reasons, so the headline finding of the round was silently cut to "…2 more".
- */
+const sevRank = (s: ReasonSeverity) => (s === 'block' ? 3 : s === 'warn' ? 2 : 1)
 function renderOrder(reasons: readonly Reason[]): readonly Reason[] {
-  const rank = (severity: string): number => (severity === 'block' ? 3 : severity === 'warn' ? 2 : 1)
-  const ordered = [...reasons].sort((left, right) => rank(right.severity) - rank(left.severity))
-  const scopeIndex = ordered.findIndex((reason) => reason.messageId === 'admission.row-scope')
-  if (scopeIndex > 0) {
-    const [scope] = ordered.splice(scopeIndex, 1)
-    if (scope !== undefined) ordered.unshift(scope)
-  }
-  return ordered
+  const sorted = [...reasons].sort((a, b) => sevRank(b.severity) - sevRank(a.severity))
+  const idx = sorted.findIndex((r) => r.messageId === 'admission.row-scope')
+  if (idx > 0) sorted.unshift(sorted.splice(idx, 1)[0]!)
+  return sorted
 }
 
-function message(
-  catalog: ReturnType<typeof catalogFor>,
-  id: string,
-  params?: Readonly<Record<string, string | number>>,
-): string {
-  const template = catalog.messages[id]
-  return template === undefined ? `?${id}` : format(template, params)
+function compatSurfacing(manifest: unknown, runtime: S | null, at: S, secondaryOnly: boolean): { reasons: readonly Reason[]; evidence: readonly Evidence[] } {
+  const rd = judgeCompatChannel(manifest, runtime)
+  if (rd === null) return { reasons: EMPTY, evidence: EMPTY }
+  const { channel, standing } = rd, rt = runtime ?? 'unknown'
+  const ev = evd('compat-channel', 'declared', 'manifest:dsh.compatibility', 'manifest-compat', at, standing === 'unknown' ? `${channel.claim} (no per-version statement for this runtime)` : `${channel.claim} → ${standing} against ${rt}`)
+  if (standing === 'mismatch') return { reasons: [rsn('admission.compat-channel-mismatch', 'warn', { claim: channel.claim, runtime: rt })], evidence: [ev] }
+  return { reasons: secondaryOnly ? [rsn('admission.compat-channel', 'info', { claim: channel.claim, runtime: rt })] : [], evidence: [ev] }
 }
 
-/**
- * Secondary evidence from `dsh.compatibility` (R9 / T-108).
- *
- * Tier discipline, enforced by tests: this helper can add `info`/`warn` reasons and
- * `declared` evidence, and nothing else. No caller may fold it into the admission
- * decision — a self-declared channel is not a measurement, so it can never block a
- * plugin and can never turn `unknown` into `go`/`blocked`.
- */
-function compatSurfacing(
-  manifest: unknown,
-  runtime: string | null,
-  generatedAt: string,
-  options: { readonly reportSecondaryOnly: boolean },
-): { readonly reasons: readonly Reason[]; readonly evidence: readonly Evidence[] } {
-  const reading = judgeCompatChannel(manifest, runtime)
-  if (reading === null) return { reasons: [], evidence: [] }
-
-  const { channel, standing } = reading
-  const evidence: Evidence = {
-    id: 'compat-channel',
-    tier: 'declared',
-    source: 'manifest:dsh.compatibility',
-    method: 'manifest-compat',
-    at: generatedAt,
-    detail:
-      standing === 'unknown'
-        ? `${channel.claim} (no per-version statement for this runtime)`
-        : `${channel.claim} → ${standing} against ${runtime ?? 'unknown'}`,
-  }
-
-  if (standing === 'mismatch') {
-    return {
-      reasons: [
-        {
-          code: 'admission-compat-channel-mismatch',
-          severity: 'warn',
-          messageId: 'admission.compat-channel-mismatch',
-          params: { claim: channel.claim, runtime: runtime ?? 'unknown' },
-        },
-      ],
-      evidence: [evidence],
-    }
-  }
-
-  if (options.reportSecondaryOnly) {
-    return {
-      reasons: [
-        {
-          code: 'admission-compat-channel',
-          severity: 'info',
-          messageId: 'admission.compat-channel',
-          params: { claim: channel.claim, runtime: runtime ?? 'unknown' },
-        },
-      ],
-      evidence: [evidence],
-    }
-  }
-
-  return { reasons: [], evidence: [evidence] }
-}
-
-/**
- * Registry dist-tag facts as reasons + evidence (T-109).
- *
- * Only problems produce a reason; a healthy tag still leaves a tiered evidence entry
- * so `--json` consumers can see what was checked. Nothing here can change
- * `conclusion`: a stale dist-tag is a reason to pin a version, not a judgement that
- * the plugin does or does not work on this machine.
- */
-function registrySurfacing(
-  drift: VersionDrift,
-  subjectName: string,
-  generatedAt: string,
-): { readonly reasons: readonly Reason[]; readonly evidence: readonly Evidence[] } {
-  const published = dateNote(drift.newestPublishedAt)
-  const evidence: Evidence = {
-    id: 'registry-tags',
-    tier: 'measured-registry',
-    source: `npm:${subjectName}`,
-    method: 'registry-metadata',
-    at: generatedAt,
-    detail: drift.detail,
-  }
-  const params = { latest: drift.latest ?? '—', newest: drift.newest ?? '—', published }
-
-  switch (drift.standing) {
-    case 'latest-behind':
-      return {
-        reasons: [{ code: 'registry-latest-behind', severity: 'warn', messageId: 'registry.latest-behind', params }],
-        evidence: [evidence],
-      }
-    case 'prerelease-ahead':
-      return {
-        reasons: [
-          { code: 'registry-prerelease-ahead', severity: 'info', messageId: 'registry.prerelease-ahead', params },
-        ],
-        evidence: [evidence],
-      }
-    case 'latest-missing':
-      return {
-        reasons: [
-          { code: 'registry-latest-missing', severity: 'warn', messageId: 'registry.latest-missing', params },
-        ],
-        evidence: [evidence],
-      }
-    case 'latest-unpublished':
-      return {
-        reasons: [
-          { code: 'registry-latest-unpublished', severity: 'warn', messageId: 'registry.latest-unpublished', params },
-        ],
-        evidence: [evidence],
-      }
-    case 'latest-deprecated':
-      return {
-        reasons: [
-          { code: 'registry-latest-deprecated', severity: 'warn', messageId: 'registry.latest-deprecated', params },
-        ],
-        evidence: [evidence],
-      }
-    default:
-      return { reasons: [], evidence: [evidence] }
+function registrySurfacing(drift: VersionDrift, subjectName: S, at: S): { reasons: readonly Reason[]; evidence: readonly Evidence[] } {
+  const pub = drift.newestPublishedAt === null ? ' (publish date unknown)' : ` (published ${drift.newestPublishedAt.slice(0, 10)})`, spec = DRIFT[drift.standing]
+  return {
+    reasons: spec === undefined ? EMPTY : [rsn(spec.messageId, spec.severity, { latest: drift.latest ?? '—', newest: drift.newest ?? '—', published: pub })],
+    evidence: [evd('registry-tags', 'measured-registry', `npm:${subjectName}`, 'registry-metadata', at, drift.detail)],
   }
 }
 
-/** ` (published 2026-10-20)` — always non-empty, so the copy never keeps a placeholder. */
-function dateNote(iso: string | null): string {
-  return iso === null ? ' (publish date unknown)' : ` (published ${iso.slice(0, 10)})`
-}
-
-/**
- * Author-side advice about how each declared range will age (T-115).
- *
- * An exact pin is denied by the next upstream patch; an unbounded range admits the
- * next breaking major. Both are `info`/`warn` only — the user asked "can I install
- * this", not "is the author's semver style good".
- */
-function rangeShapeReasons(admission: AdmissionResult): readonly Reason[] {
+function rangeShapeReasons(adm: AdmissionResult): readonly Reason[] {
   const out: Reason[] = []
-  for (const requirement of admission.requirements) {
-    const reading = judgeRangeShape(requirement.range)
-    if (reading.shape === 'exact') {
-      out.push({
-        code: 'admission-range-exact-pin',
-        severity: 'info',
-        messageId: 'admission.range-exact-pin',
-        params: { key: requirement.key, range: reading.range },
-      })
-    } else if (reading.shape === 'unbounded') {
-      out.push({
-        code: 'admission-range-unbounded',
-        severity: 'warn',
-        messageId: 'admission.range-unbounded',
-        params: { key: requirement.key, range: reading.range },
-      })
-    }
+  for (const r of adm.requirements) {
+    const rd = judgeRangeShape(r.range)
+    if (rd.shape === 'exact' || rd.shape === 'unbounded') out.push(rsn(`admission.range-${rd.shape === 'exact' ? 'exact-pin' : 'unbounded'}`, rd.shape === 'exact' ? 'info' : 'warn', { key: r.key, range: rd.range }))
   }
   return out
 }
 
-function unmetReason(requirement: { key: string; range: string; failure: string | null }, runtime: string): Reason {
-  if (requirement.failure !== null) {
-    return {
-      code: `admission-${requirement.failure}`,
-      severity: 'block',
-      messageId: `admission.failure.${requirement.failure}`,
-      params: { range: requirement.range, runtime },
-    }
+const unmetReason = (r: { key: S; range: S; failure: S | null }, runtime: S, memo?: VerdictMemo): Reason => {
+  if (memo !== undefined) {
+    const hit = memo.rsn.get(r)
+    if (hit !== undefined) return hit
   }
-  const isEngines = requirement.key === 'dsh'
-  return {
-    code: isEngines ? 'admission-denied-engines' : 'admission-denied-peer',
-    severity: 'block',
-    messageId: isEngines ? 'admission.unmet.engines' : 'admission.unmet.peer',
-    params: { key: requirement.key, range: requirement.range, runtime },
-  }
+  const f = r.failure
+  const val = f !== null
+    ? rsn(`admission.failure.${f}`, 'block', { range: r.range, runtime }, `admission-${f}`)
+    : rsn(r.key === 'dsh' ? 'admission.unmet.engines' : 'admission.unmet.peer', 'block', { key: r.key, range: r.range, runtime }, r.key === 'dsh' ? 'admission-denied-engines' : 'admission-denied-peer')
+  memo?.rsn.set(r, val)
+  return val
 }
 
-/**
- * Turn a denial into at most a handful of actionable lines.
- *
- * WHY NOT per-requirement: a plugin with 10 stale peer ranges produced 32 output
- * lines, which is unusable. Users need one direction ("upgrade DSH"), one
- * alternative ("pin an older plugin build"), one escape hatch ("exempt this exact
- * pair"), and the caveat ("behaviour is still unproven"). The per-requirement
- * detail stays in `reasons` and in `--json`.
- */
-function remediationForDenial(
-  unmet: readonly { key: string; range: string; failure: string | null }[],
-  runtime: string,
-  profile: string,
-  subject: VerdictSubject,
+function pushMemoRem(out: Remediation[], memo: VerdictMemo | undefined, key: S, kind: RemediationKind, id: S, note: S, p?: Readonly<Record<S, S | number>>): void {
+  let x = memo?.rem.get(key)
+  if (x === undefined) {
+    x = rem(kind, id, note, p)
+    memo?.rem.set(key, x)
+  }
+  out.push(x)
+}
+
+function denialRemediations(
+  unmet: readonly { key: S; range: S; failure: S | null }[], runtime: S, profile: S, subject: VerdictSubject,
+  disableRems?: Remediation | readonly Remediation[], removeRems?: readonly Remediation[], memo?: VerdictMemo,
 ): readonly Remediation[] {
-  const out: Remediation[] = []
-
-  const malformed = unmet.filter((requirement) => requirement.failure !== null)
-
-  const parsed = unmet
-    .filter((requirement) => requirement.failure === null)
-    .map((requirement) => ({ requirement, lower: minVersion(requirement.range, true) }))
-  const newer = parsed.filter((entry) => entry.lower !== null && gt(entry.lower, runtime))
-  const older = parsed.filter((entry) => entry.lower === null || !gt(entry.lower, runtime))
-
-  if (malformed.length > 0) {
-    out.push({
-      kind: 'pin-version',
-      messageId: 'remediation.pin-version-unusable',
-      params: {
-        count: malformed.length,
-        failures: [...new Set(malformed.map((r) => r.failure))].join(', '),
-        runtime,
-      },
-      note: `${malformed.length} declaration(s) are unusable (${[...new Set(malformed.map((r) => r.failure))].join(', ')}); install a build that declares a range including ${runtime}`,
-    })
-  } else {
-    out.push({
-      kind: 'pin-version',
-      messageId: 'remediation.pin-version',
-      params: { runtime, profile },
-      note: `install a plugin build whose declarations include ${runtime} (profile: ${profile})`,
-    })
-  }
-
-  if (newer.length > 0) {
-    const highest = newer
-      .map((entry) => entry.lower)
-      .filter((value): value is NonNullable<typeof value> => value !== null)
-      .sort((a, b) => (gt(a, b) ? -1 : 1))[0]
-    out.push({
-      kind: 'upgrade-dsh',
-      messageId: 'remediation.upgrade-dsh',
-      params: { count: newer.length, runtime, highest: highest?.version ?? 'unknown' },
-      note: `${newer.length} requirement(s) need a newer DSH (highest lower bound: ${highest?.version ?? 'unknown'}); this profile runs ${runtime}`,
-    })
-  }
-  if (older.length > 0) {
-    out.push({
-      kind: 'downgrade-dsh',
-      messageId: 'remediation.downgrade-dsh',
-      params: { count: older.length, runtime },
-      note: `${older.length} requirement(s) exclude ${runtime}; either upgrade the plugin or stay on a runtime it declares`,
-    })
-  }
-
-  out.push({
-    kind: 'allow-version',
-    command: allowVersionCommand(subject, runtime, profile),
-    messageId: 'remediation.allow-version',
-    note: 'explicit exemption for this exact plugin version and runtime version',
-  })
-  out.push({
-    kind: 'probe',
-    messageId: 'remediation.probe',
-    note: 'an exemption bypasses the declaration only; behaviour is still unproven',
-  })
-  return out
-}
-
-function allowVersionCommand(subject: VerdictSubject, runtime: string, profile: string): string {
   const target = subject.version === null ? subject.name : `${subject.name}@${subject.version}`
-  return `dsh plugin --profile ${profile} allow-version ${target} --dsh-version ${runtime} --accept-risk`
+  if (memo !== undefined && memo.ap === '') {
+    memo.ap = `dsh plugin --profile ${profile} allow-version `
+    memo.as = ` --dsh-version ${runtime} --accept-risk`
+  }
+  const cmd = memo !== undefined ? `${memo.ap}${target}${memo.as}` : `dsh plugin --profile ${profile} allow-version ${target} --dsh-version ${runtime} --accept-risk`
+  const allowRem: Remediation = { kind: 'allow-version', messageId: 'remediation.allow-version', note: 'explicit exemption for this exact plugin version and runtime version', command: cmd }
+  const tk: object | S = memo === undefined ? ''
+    : unmet.length === 1 ? unmet[0]!
+    : unmet.length === 2 ? `${unmet[0]!.range}\0${unmet[0]!.failure ?? ''}\x01${unmet[1]!.range}\0${unmet[1]!.failure ?? ''}`
+    : ''
+  let tail = tk === '' ? undefined : memo!.tail.get(tk)
+  if (tail === undefined) {
+    let bad0: S | null = null, badSet: Set<S> | null = null, badCount = 0, older = 0, newerCount = 0, highest: S | null = null
+    for (const r of unmet) {
+      if (r.failure !== null) {
+        badCount++
+        if (bad0 === null) bad0 = r.failure
+        else if (r.failure !== bad0) (badSet ??= new Set([bad0])).add(r.failure)
+        continue
+      }
+      const { min, above } = fastMinGt(r.range, runtime)
+      if (min !== null && above) {
+        newerCount++
+        if (highest === null || compareVerStr(min, highest) > 0) highest = min
+      } else older++
+    }
+    const tOut: Remediation[] = []
+    if (older > 0) pushMemoRem(tOut, memo, `d\0${older}`, 'downgrade-dsh', 'remediation.downgrade-dsh', `${older} requirement(s) exclude ${runtime}; either upgrade the plugin or stay on a runtime it declares`, { count: older, runtime })
+    if (badCount > 0) {
+      const fs = badSet !== null ? [...badSet].join(', ') : bad0!
+      pushMemoRem(tOut, memo, `pu\0${badCount}\0${fs}`, 'pin-version', 'remediation.pin-version-unusable', `${badCount} declaration(s) are unusable (${fs}); install a build that declares a range including ${runtime}`, { count: badCount, failures: fs, runtime })
+    } else pushMemoRem(tOut, memo, 'p', 'pin-version', 'remediation.pin-version', `install a plugin build whose declarations include ${runtime} (profile: ${profile})`, { runtime, profile })
+    tOut.push(REM_PROBE_DENIED)
+    if (newerCount > 0) pushMemoRem(tOut, memo, `u\0${newerCount}\0${highest ?? U}`, 'upgrade-dsh', 'remediation.upgrade-dsh', `${newerCount} requirement(s) need a newer DSH (highest lower bound: ${highest ?? U}); this profile runs ${runtime}`, { count: newerCount, runtime, highest: highest ?? U })
+    tail = tOut
+    if (tk !== '') memo!.tail.set(tk, tail)
+  }
+  const hasRem = removeRems !== undefined && removeRems.length > 0
+  if (disableRems === undefined && !hasRem) return [allowRem, ...tail]
+  if (disableRems !== undefined && !hasRem && !Array.isArray(disableRems)) return [allowRem, disableRems as Remediation, ...tail]
+  const remIdx = hasRem ? tail.indexOf(REM_PROBE_DENIED) + 1 : tail.length
+  const mid = disableRems === undefined ? EMPTY : Array.isArray(disableRems) ? disableRems : [disableRems as Remediation]
+  return [allowRem, ...mid, ...tail.slice(0, remIdx), ...(removeRems ?? EMPTY), ...tail.slice(remIdx)]
 }
 
-function finish(input: {
-  subject: VerdictSubject
-  env: EnvFingerprint
-  conclusion: Conclusion
-  confidence: Confidence
-  reasons: readonly Reason[]
-  evidence: readonly Evidence[]
-  remediation: readonly Remediation[]
-  missingEvidence: readonly string[]
-  generatedAt: string
-}): Verdict {
+function reasonKey(r: Reason): S {
+  const p = r.params
+  if (p === undefined) return r.code
+  const ks = Object.keys(p)
+  if (ks.length === 0) return r.code
+  if (ks.length === 1) return `${r.code}\u0000${ks[0]!}=${String(p[ks[0]!])}`
+  if (ks.length === 2) {
+    const a = ks[0]!, b = ks[1]!
+    return a <= b ? `${r.code}\u0000${a}=${String(p[a])}\u0000${b}=${String(p[b])}` : `${r.code}\u0000${b}=${String(p[b])}\u0000${a}=${String(p[a])}`
+  }
+  ks.sort(compareAscii)
+  let out = r.code
+  for (const k of ks) out += `\u0000${k}=${String(p[k])}`
+  return out
+}
+
+function finish(
+  subject: VerdictSubject, env: EnvFingerprint, conclusion: Conclusion, level: Confidence['level'],
+  reasons: readonly Reason[], evidence: readonly Evidence[], remediation: readonly Remediation[], missingEvidence: readonly S[], generatedAt: S,
+): Verdict {
+  const rm = dedupeBy(remediation, (x) => `${x.kind}|${x.command ?? ''}|${x.note}`)
+  if (rm.length > 1) rm.sort((a, b) => compareAscii(a.kind, b.kind) || compareAscii(a.note, b.note))
   return {
-    schemaVersion: 1,
-    subject: input.subject,
-    env: input.env,
-    conclusion: input.conclusion,
-    confidence: input.confidence,
-    reasons: dedupeReasons(input.reasons),
-    evidence: dedupeEvidence(input.evidence),
-    remediation: dedupeRemediation(input.remediation),
-    missingEvidence: [...input.missingEvidence].sort((a, b) => a.localeCompare(b)),
-    generatedAt: input.generatedAt,
+    schemaVersion: 1, subject, env, conclusion, confidence: { level, basis: 'declared' },
+    reasons: dedupeBy(reasons, reasonKey), evidence: dedupeBy(evidence, (e) => e.id), remediation: rm,
+    missingEvidence: missingEvidence.length > 1 ? [...missingEvidence].sort(compareAscii) : [...missingEvidence], generatedAt,
   }
 }
 
-function dedupeReasons(reasons: readonly Reason[]): readonly Reason[] {
-  const seen = new Set<string>()
-  const out: Reason[] = []
-  for (const reason of reasons) {
-    const key =
-      reason.code +
-      JSON.stringify(reason.params === undefined ? {} : Object.entries(reason.params).sort(([a], [b]) => a.localeCompare(b)))
-    if (seen.has(key)) continue
-    seen.add(key)
-    out.push(reason)
+function dedupeBy<T>(items: readonly T[], keyOf: (item: T) => S): T[] {
+  if (items.length <= 1) return [...items]
+  if (items.length === 2) return items[0] === items[1] || keyOf(items[0]!) === keyOf(items[1]!) ? [items[0]!] : [items[0]!, items[1]!]
+  const seen = new Set<S>(), out: T[] = []
+  for (const x of items) {
+    const k = keyOf(x)
+    if (!seen.has(k)) {
+      seen.add(k)
+      out.push(x)
+    }
   }
   return out
 }
 
-function dedupeEvidence(evidence: readonly Evidence[]): readonly Evidence[] {
-  const seen = new Set<string>()
-  const out: Evidence[] = []
-  for (const item of evidence) {
-    if (seen.has(item.id)) continue
-    seen.add(item.id)
-    out.push(item)
+export const reasonOrder = (): readonly Reason[] => []
+
+export type CompatRelease = Readonly<{ version: S; status: S }>
+export type CompatChannel = Readonly<{ claim: S; pinned: S | null; releases: readonly CompatRelease[]; profiles: readonly S[] }>
+export type CompatStanding = 'match' | 'mismatch' | 'unknown'
+export type CompatReading = Readonly<{ channel: CompatChannel; standing: CompatStanding }>
+const OK_STATUS = new Set(['compatible', 'ok', 'supported', 'yes', 'true'])
+
+export function readCompatChannel(manifest: unknown): CompatChannel | null {
+  const dsh = isRecord(manifest) ? manifest['dsh'] : null, c = isRecord(dsh) ? dsh['compatibility'] : null
+  if (!isRecord(c)) return null
+  const rp = c['dsh'], pinned = typeof rp === 'string' && rp.trim() !== '' ? rp.trim() : null, rels: CompatRelease[] = []
+  if (isRecord(c['dshReleases'])) {
+    for (const [v, val] of Object.entries(c['dshReleases'])) if (typeof val === 'string' && val.trim() !== '') rels.push({ version: v, status: val.trim() })
+    rels.sort((a, b) => compareAscii(a.version, b.version))
+  }
+  const profs = Array.isArray(c['profiles']) ? c['profiles'].filter((v): v is S => typeof v === 'string' && v.trim() !== '').map((v) => v.trim()).sort(compareAscii) : []
+  if (pinned === null && rels.length === 0 && profs.length === 0) return null
+  const claim = pinned !== null ? `dsh ${pinned}` : rels.length > 0 ? `dshReleases ${rels.map((r) => `${r.version}: ${r.status}`).join(', ')}` : `profiles ${profs.join(', ')}`
+  return { claim, pinned, releases: rels, profiles: profs }
+}
+
+export function judgeCompatChannel(manifest: unknown, runtime: S | null): CompatReading | null {
+  const ch = readCompatChannel(manifest)
+  if (ch === null) return null
+  if (runtime === null || runtime.trim() === '') return { channel: ch, standing: U }
+  const w = normSemver(runtime), ex = ch.releases.find((r) => normSemver(r.version) === w)
+  if (ex !== undefined) return { channel: ch, standing: OK_STATUS.has(ex.status.toLowerCase()) ? 'match' : 'mismatch' }
+  return { channel: ch, standing: ch.pinned !== null ? (evaluateRange(ch.pinned, runtime).satisfied ? 'match' : 'mismatch') : U }
+}
+
+export type RegistryFacts = Readonly<{ latest: S | null; next: S | null; versions: readonly S[]; publishedAt?: Readonly<Record<S, S>>; deprecated?: readonly S[] }>
+export type DriftStanding = 'none' | 'latest-behind' | 'prerelease-ahead' | 'latest-missing' | 'latest-unpublished' | 'latest-deprecated' | 'unknown'
+export type VersionDrift = Readonly<{ latest: S | null; next: S | null; newest: S | null; newestStable: S | null; newestPublishedAt: S | null; standing: DriftStanding; detail: S }>
+export type RangeShape = 'exact' | 'unbounded' | 'bounded' | 'unusable' | 'absent'
+export type RangeShapeReading = Readonly<{ shape: RangeShape; range: S }>
+
+const isPre = (v: S): boolean => {
+  const t = getTuple(v)
+  return t !== null ? t.pre !== null : (prerelease(v)?.length ?? 0) > 0
+}
+const hasVer = (v: S): boolean => getTuple(v) !== null || valid(v) !== null
+const EXACT_SHAPE = /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, SHAPE_CACHE = new Map<S, RangeShapeReading>()
+
+export function judgeVersionDrift(facts: RegistryFacts): VersionDrift {
+  const dep = new Set((facts.deprecated ?? []).map(normSemver)), vv = facts.versions.filter(hasVer), kn = vv.filter((v) => !dep.has(normSemver(v)))
+  const base = { latest: facts.latest, next: facts.next, newest: null as S | null, newestStable: null as S | null, newestPublishedAt: null as S | null }
+  if (kn.length === 0) return { ...base, standing: U, detail: vv.length === 0 ? 'no published version is valid semver' : 'every published version is deprecated' }
+  const sorted = rsort([...kn]), newest = sorted[0] ?? null, stable = sorted.find((v) => !isPre(v)) ?? null
+  const out = { ...base, newest, newestStable: stable, newestPublishedAt: newest === null ? null : (facts.publishedAt?.[newest] ?? null) }
+  const ret = (standing: DriftStanding, detail: S): VersionDrift => ({ ...out, standing, detail }), lat = facts.latest
+  if (lat === null) return ret('latest-missing', 'no "latest" dist-tag is published')
+  if (!hasVer(lat)) return ret(U, `"latest" tag value "${lat}" is not a valid version`)
+  const pub = new Set(vv.map(normSemver)), nLat = normSemver(lat), none = `"latest" points at the newest published build (${lat})`
+  if (!pub.has(nLat)) return ret('latest-unpublished', `"latest" names ${lat}, which is not in the published version list`)
+  if (dep.has(nLat)) return ret('latest-deprecated', `"latest" points at ${lat}, which the author deprecated`)
+  if (isPre(lat)) return newest !== null && compareVerStr(newest, lat) > 0 ? ret('latest-behind', `"latest" is ${lat} but ${newest} is already published`) : ret('none', none)
+  if (stable !== null && compareVerStr(stable, lat) > 0) return ret('latest-behind', `"latest" is ${lat} but ${stable} is already published`)
+  return newest !== null && compareVerStr(newest, lat) > 0 ? ret('prerelease-ahead', `"latest" stays on the stable build ${lat}; a newer prerelease ${newest} is published`) : ret('none', none)
+}
+
+export function judgeRangeShape(range: unknown): RangeShapeReading {
+  if (typeof range !== 'string' || range.trim() === '') return { shape: 'absent', range: typeof range === 'string' ? range : '' }
+  const hit = SHAPE_CACHE.get(range)
+  if (hit !== undefined) return hit
+  const val = range.trim(), peeled = val.replace(/^=\s*/, ''), normR = val.startsWith('workspace:') || EXACT_SHAPE.test(peeled) ? null : validRange(peeled)
+  const shape: RangeShape = val.startsWith('workspace:') ? 'unusable' : EXACT_SHAPE.test(peeled) ? 'exact' : normR === null ? 'unusable' : normR.split('||').every((arm) => {
+    const a = arm.trim()
+    return a.includes('<') || EXACT_SHAPE.test(a.replace(/^=\s*/, ''))
+  }) ? 'bounded' : 'unbounded'
+  const res: RangeShapeReading = { shape, range: val }
+  if (SHAPE_CACHE.size >= 4096) SHAPE_CACHE.clear()
+  SHAPE_CACHE.set(range, res)
+  return res
+}
+
+export type CopyLocation = Readonly<{ path: S; version: S | null; scope: 'profile' | 'shared' | 'nested'; linked?: boolean }>
+export type DuplicateCopy = Readonly<{ name: S; copies: readonly CopyLocation[]; kind: 'different-versions' | 'same-version'; surface?: boolean }>
+export type DuplicateCopyInput = Readonly<{ env: EnvFingerprint; duplicates: readonly DuplicateCopy[]; generatedAt: S }>
+const byVersion = (a: S, b: S): number => { try { return compareVerStr(a, b) } catch { return compareAscii(a, b) } }
+
+export function verdictsFromDuplicateCopies(input: DuplicateCopyInput): readonly Verdict[] {
+  const out: Verdict[] = []
+  for (const d of [...input.duplicates].sort((a, b) => compareAscii(a.name, b.name))) {
+    if (d.surface === false || d.copies.length < 2) continue
+    const known = [...new Set(d.copies.map((c) => c.version).filter((v): v is S => v !== null))]
+    if (known.length < 2) continue
+    const vs = known.sort(byVersion), unk = d.copies.filter((c) => c.version === null).length, vers = vs.join(' vs '), cp = d.copies
+    out.push({
+      schemaVersion: 1, subject: { name: d.name, version: vs.at(-1) ?? null, kind: 'plugin' }, env: input.env,
+      conclusion: 'risky', confidence: { level: 'high', basis: 'scanned' },
+      reasons: [rsn('collision.duplicate-copy', 'warn', { name: d.name, versions: vers, paths: cp.map((c) => `${c.scope}:${c.path}`).join(' | ') }, 'collision-duplicate-copy')],
+      evidence: cp.map((c, idx) => evd(`copy-${idx + 1}`, 'scanned', c.path, 'node_modules-scan', input.generatedAt, `${c.scope} copy @ ${c.version ?? U}`)),
+      remediation: [
+        rem('pin-version', 'remediation.duplicate-copy', `keep one copy of "${d.name}" in the profile (the copies are at ${cp.map((c) => `${c.scope}:${c.version ?? U}`).join(', ')}); a delegating plugin should declare it under peerDependencies instead of dependencies${unk > 0 ? `; ${unk} copy has no readable version, so the pair is reported from the known ones only` : ''}`, { name: d.name, versions: vers }),
+        rem('report', 'remediation.report', 'two physical copies of one module can evaluate its module-level state twice (identity split), which fails only at call time'),
+      ],
+      missingEvidence: EMPTY, generatedAt: input.generatedAt,
+    })
   }
   return out
-}
-
-function dedupeRemediation(remediation: readonly Remediation[]): readonly Remediation[] {
-  const seen = new Set<string>()
-  const out: Remediation[] = []
-  for (const item of remediation) {
-    const key = `${item.kind}|${item.command ?? ''}|${item.note}`
-    if (seen.has(key)) continue
-    seen.add(key)
-    out.push(item)
-  }
-  return out.sort((a, b) => a.kind.localeCompare(b.kind) || a.note.localeCompare(b.note))
-}
-
-/** Kept for callers that need the canonical reason ordering in tests. */
-export function reasonOrder(): readonly Reason[] {
-  return REASON_ORDER
 }
