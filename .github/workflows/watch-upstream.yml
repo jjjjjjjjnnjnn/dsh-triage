@@ -20,9 +20,7 @@
 name: watch-upstream
 
 on:
-  schedule:
-    # Every 6 hours at :17. GitHub's scheduler is best-effort and can be delayed; see BS-56.
-    - cron: '17 */6 * * *'
+  # Scheduled trigger disabled on 2026-12-08 (was cron: '17 */6 * * *'); run manually via workflow_dispatch when needed.
   workflow_dispatch:
 
 permissions:

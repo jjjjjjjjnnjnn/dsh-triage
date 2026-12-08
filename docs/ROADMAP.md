@@ -43,7 +43,7 @@ Ship the R3 performance optimizations and R3/M4 Phase-2 invariant hardening (`IN
 ## Phase 3 — Upstream DSH Tracking & Ecosystem Maintenance
 
 1. **Upstream Version Watch (`.github/workflows/watch-upstream.yml`)**
-   - Runs every 6 hours tracking `@deepseek-ai/dsh` `dist-tags.next` (`0.2.2-rc.5`), `dist-tags.latest` (`0.2.2-rc.5`), and `alpha` (`0.2.3-alpha.4`).
+   - Manual trigger only (`workflow_dispatch`; 6-hour `schedule` disabled on `2026-12-08`), tracking `@deepseek-ai/dsh` `dist-tags.next` (`0.2.2-rc.5`), `dist-tags.latest` (`0.2.2-rc.5`), and `alpha` (`0.2.3-alpha.4`).
    - Current `engines.dsh` (`>=0.2.0-rc.1 <0.3.0-0`) admits both `0.2.2-rc.5` and `0.2.3-alpha.4`. Re-evaluate `upgrade --to next` and `gate_inventory_contract` whenever upstream promotes `0.2.3` or `0.3.0-0`.
 2. **External Listings & Discussions (Passive Monitoring — Zero Spam)**
    - Monitor `walkinglabs/awesome-deepseek-harness-plugins#140` (`OPEN`, `MERGEABLE`) and upstream discussions `#11813`, `#13608`, `#13730`, `#14013` without unsolicited follow-up pings.
